@@ -1,0 +1,3581 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="night">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>মৌ বাজার — অল-ইন-ওয়ান ড্যাশবোর্ড</title>
+  <!-- Google Fonts: Hind Siliguri for crisp Bangla typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ================================
+       1. High-Contrast Theme Variables
+    ================================= */
+    :root,
+    html[data-theme="night"] {
+      --bg: #07101f;
+      --card: #0f1b31;
+      --card-2: #0a1426;
+      --border: rgba(148, 163, 184, 0.22);
+      --border-strong: rgba(251, 191, 36, 0.45);
+      --text: #f8fafc;
+      --text-muted: #cbd5e1;
+      --input-bg: #081222;
+      --input-text: #ffffff;
+      --accent: #38bdf8;
+      --gold: #fbbf24;
+      --emerald: #34d399;
+      --rose: #fb7185;
+      --violet: #c084fc;
+      --gold-soft: rgba(251, 191, 36, 0.16);
+      --sky-soft: rgba(56, 189, 248, 0.16);
+      --emerald-soft: rgba(52, 211, 153, 0.16);
+      --rose-soft: rgba(251, 113, 133, 0.16);
+      --violet-soft: rgba(192, 132, 252, 0.16);
+      --chart-bg: #060e1c;
+      --chart-grid: rgba(148, 163, 184, 0.14);
+      --chart-line: #ffb703;
+      --chart-glow: rgba(255, 183, 3, 0.55);
+      --chart-fill-top: rgba(255, 183, 3, 0.28);
+      --chart-fill-bottom: rgba(255, 183, 3, 0.02);
+      --chart-label: #cbd5e1;
+      --shadow-card: 0 10px 26px -10px rgba(0, 0, 0, 0.6);
+    }
+
+    html[data-theme="light"] {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --card-2: #f8fafc;
+      --border: rgba(15, 23, 42, 0.14);
+      --border-strong: rgba(5, 150, 105, 0.4);
+      --text: #0f172a;
+      --text-muted: #475569;
+      --input-bg: #f1f5f9;
+      --input-text: #0f172a;
+      --accent: #0284c7;
+      --gold: #d97706;
+      --emerald: #059669;
+      --rose: #e11d48;
+      --violet: #7c3aed;
+      --gold-soft: rgba(217, 119, 6, 0.12);
+      --sky-soft: rgba(2, 132, 199, 0.12);
+      --emerald-soft: rgba(5, 150, 105, 0.12);
+      --rose-soft: rgba(225, 29, 72, 0.12);
+      --violet-soft: rgba(124, 58, 237, 0.12);
+      --chart-bg: #f8fafc;
+      --chart-grid: rgba(15, 23, 42, 0.09);
+      --chart-line: #059669;
+      --chart-glow: rgba(5, 150, 105, 0.35);
+      --chart-fill-top: rgba(16, 185, 129, 0.25);
+      --chart-fill-bottom: rgba(16, 185, 129, 0.02);
+      --chart-label: #334155;
+      --shadow-card: 0 8px 20px -8px rgba(15, 23, 42, 0.12);
+    }
+
+    html[data-theme="emerald"] {
+      --bg: #041712;
+      --card: #0a2920;
+      --card-2: #061d17;
+      --border: rgba(52, 211, 153, 0.24);
+      --border-strong: rgba(52, 211, 153, 0.5);
+      --text: #ecfdf5;
+      --text-muted: #a7f3d0;
+      --input-bg: #051813;
+      --input-text: #ffffff;
+      --accent: #34d399;
+      --gold: #fbbf24;
+      --emerald: #34d399;
+      --rose: #fb7185;
+      --violet: #c084fc;
+      --gold-soft: rgba(251, 191, 36, 0.16);
+      --sky-soft: rgba(56, 189, 248, 0.16);
+      --emerald-soft: rgba(52, 211, 153, 0.18);
+      --rose-soft: rgba(251, 113, 133, 0.16);
+      --violet-soft: rgba(192, 132, 252, 0.16);
+      --chart-bg: #03120e;
+      --chart-grid: rgba(52, 211, 153, 0.14);
+      --chart-line: #34d399;
+      --chart-glow: rgba(52, 211, 153, 0.5);
+      --chart-fill-top: rgba(52, 211, 153, 0.28);
+      --chart-fill-bottom: rgba(52, 211, 153, 0.02);
+      --chart-label: #a7f3d0;
+      --shadow-card: 0 10px 26px -10px rgba(0, 0, 0, 0.65);
+    }
+
+    html[data-theme="ocean"] {
+      --bg: #051324;
+      --card: #0c233d;
+      --card-2: #08192d;
+      --border: rgba(56, 189, 248, 0.24);
+      --border-strong: rgba(56, 189, 248, 0.5);
+      --text: #f0f9ff;
+      --text-muted: #bae6fd;
+      --input-bg: #061426;
+      --input-text: #ffffff;
+      --accent: #38bdf8;
+      --gold: #facc15;
+      --emerald: #34d399;
+      --rose: #fb7185;
+      --violet: #c084fc;
+      --gold-soft: rgba(250, 204, 21, 0.16);
+      --sky-soft: rgba(56, 189, 248, 0.18);
+      --emerald-soft: rgba(52, 211, 153, 0.16);
+      --rose-soft: rgba(251, 113, 133, 0.16);
+      --violet-soft: rgba(192, 132, 252, 0.16);
+      --chart-bg: #04101f;
+      --chart-grid: rgba(56, 189, 248, 0.14);
+      --chart-line: #38bdf8;
+      --chart-glow: rgba(56, 189, 248, 0.52);
+      --chart-fill-top: rgba(56, 189, 248, 0.28);
+      --chart-fill-bottom: rgba(56, 189, 248, 0.02);
+      --chart-label: #bae6fd;
+      --shadow-card: 0 10px 26px -10px rgba(0, 0, 0, 0.65);
+    }
+
+    html[data-theme="warm"] {
+      --bg: #1c120b;
+      --card: #2c1c11;
+      --card-2: #21140c;
+      --border: rgba(251, 191, 36, 0.24);
+      --border-strong: rgba(251, 191, 36, 0.52);
+      --text: #fefce8;
+      --text-muted: #fde68a;
+      --input-bg: #1a1009;
+      --input-text: #ffffff;
+      --accent: #fbbf24;
+      --gold: #facc15;
+      --emerald: #4ade80;
+      --rose: #fb7185;
+      --violet: #c084fc;
+      --gold-soft: rgba(251, 191, 36, 0.18);
+      --sky-soft: rgba(56, 189, 248, 0.16);
+      --emerald-soft: rgba(74, 222, 128, 0.16);
+      --rose-soft: rgba(251, 113, 133, 0.16);
+      --violet-soft: rgba(192, 132, 252, 0.16);
+      --chart-bg: #160d07;
+      --chart-grid: rgba(251, 191, 36, 0.14);
+      --chart-line: #f59e0b;
+      --chart-glow: rgba(245, 158, 11, 0.52);
+      --chart-fill-top: rgba(245, 158, 11, 0.3);
+      --chart-fill-bottom: rgba(245, 158, 11, 0.02);
+      --chart-label: #fde68a;
+      --shadow-card: 0 10px 26px -10px rgba(0, 0, 0, 0.65);
+    }
+
+    /* ================================
+       2. Base Reset & Explicit Text Contrast
+    ================================= */
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: "Hind Siliguri", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, p, span, div, label, td, th, button, input, select {
+      color: inherit;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    /* ================================
+       3. Density, Card Style & View Modes
+    ================================= */
+    #scale-root {
+      transform-origin: top center;
+      transition: zoom 0.15s ease;
+    }
+
+    .dashboard {
+      max-width: 1460px;
+      margin: 0 auto;
+      padding: 12px 12px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    body[data-density="compact"] .dashboard { padding: 8px 8px 16px; gap: 8px; }
+    body[data-density="compact"] .kpi-card { padding: 9px 11px; }
+    body[data-density="compact"] .panel,
+    body[data-density="compact"] .control-panel,
+    body[data-density="compact"] .sub-panel { padding: 10px 11px; gap: 8px; }
+    body[data-density="compact"] .kpi-value { font-size: 1.28rem; }
+
+    body[data-density="large"] .dashboard { padding: 16px 16px 28px; gap: 16px; }
+    body[data-density="large"] .kpi-card { padding: 16px 18px; }
+    body[data-density="large"] .panel,
+    body[data-density="large"] .control-panel,
+    body[data-density="large"] .sub-panel { padding: 16px 18px; gap: 13px; }
+    body[data-density="large"] .kpi-value { font-size: 1.75rem; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow-card);
+      color: var(--text);
+    }
+
+    body[data-card-style="flat"] .card {
+      box-shadow: none;
+    }
+
+    body[data-card-style="border"] .card {
+      box-shadow: none;
+      border: 2px solid var(--border-strong);
+    }
+
+    body[data-view="focus"] .kpi-grid,
+    body[data-view="focus"] .bottom-grid {
+      display: none;
+    }
+
+    /* ================================
+       4. Top Header Bar
+    ================================= */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.45rem;
+      line-height: 1.08;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .brand-sub {
+      margin: 0;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .icon-btn {
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--gold);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* ================================
+       5. Collapsible Style & Size Drawer
+    ================================= */
+    .style-drawer {
+      display: none;
+      padding: 12px 14px;
+    }
+
+    .style-drawer.open {
+      display: block;
+    }
+
+    .style-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .style-group {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .style-group-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .style-group-title strong {
+      color: var(--gold);
+    }
+
+    .range-slider {
+      width: 100%;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+
+    .seg-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .seg-btn {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+      flex: 1 1 auto;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .seg-btn.active {
+      background: var(--gold);
+      color: #0f172a;
+      border-color: var(--gold);
+    }
+
+    .swatch-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .swatch-btn {
+      font-size: 0.74rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .swatch-btn.active {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px var(--gold-soft);
+    }
+
+    .swatch-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ================================
+       6. Top 4 KPI Cards
+    ================================= */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .kpi-card {
+      padding: 12px 13px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+    }
+
+    .kpi-gold::before { background: var(--gold); }
+    .kpi-sky::before { background: var(--accent); }
+    .kpi-emerald::before { background: var(--emerald); }
+    .kpi-violet::before { background: var(--violet); }
+
+    .kpi-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .kpi-gold .kpi-icon { background: var(--gold-soft); }
+    .kpi-sky .kpi-icon { background: var(--sky-soft); }
+    .kpi-emerald .kpi-icon { background: var(--emerald-soft); }
+    .kpi-violet .kpi-icon { background: var(--violet-soft); }
+
+    .kpi-body {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .kpi-title {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .kpi-value {
+      font-size: 1.48rem;
+      font-weight: 700;
+      line-height: 1.15;
+      margin-top: 2px;
+      color: var(--text);
+    }
+
+    .kpi-gold .kpi-value { color: var(--gold); }
+    .kpi-sky .kpi-value { color: var(--accent); }
+    .kpi-emerald .kpi-value { color: var(--emerald); }
+    .kpi-violet .kpi-value { color: var(--violet); }
+
+    .kpi-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .trend-chip {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .trend-up { background: var(--emerald-soft); color: var(--emerald); }
+    .trend-down { background: var(--rose-soft); color: var(--rose); }
+    .trend-flat { background: var(--sky-soft); color: var(--accent); }
+
+    /* ================================
+       7. Main Grid: Chart + Resizer + Controls
+    ================================= */
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(280px, var(--split-left, 65fr)) 10px minmax(280px, var(--split-right, 35fr));
+      gap: 6px;
+      align-items: stretch;
+    }
+
+    .split-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: col-resize;
+      border-radius: 999px;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .split-divider:hover,
+    .split-divider.dragging {
+      background: var(--gold-soft);
+    }
+
+    .split-divider::after {
+      content: "";
+      width: 4px;
+      height: 52px;
+      border-radius: 999px;
+      background: var(--border-strong);
+    }
+
+    .panel,
+    .control-panel,
+    .sub-panel {
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .chart-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .speed-toggle {
+      display: inline-flex;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .speed-btn {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .speed-btn.active {
+      background: var(--gold);
+      color: #0f172a;
+    }
+
+    /* Explicit height so canvas is NEVER blank */
+    .chart-box {
+      position: relative;
+      width: 100%;
+      height: var(--chart-height, 260px);
+      min-height: 180px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--chart-bg);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      min-height: 160px;
+    }
+
+    #market-chart {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .chart-resize-handle {
+      height: 16px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: ns-resize;
+      background: var(--card-2);
+      border-top: 1px solid var(--border);
+      touch-action: none;
+      user-select: none;
+    }
+
+    .chart-resize-handle:hover,
+    .chart-resize-handle.dragging {
+      background: var(--gold-soft);
+    }
+
+    .chart-resize-handle::after {
+      content: "";
+      width: 48px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--border-strong);
+    }
+
+    /* ================================
+       8. Control Panel
+    ================================= */
+    .wood-banner {
+      background: linear-gradient(180deg, #7c3f12 0%, #4d2508 100%);
+      border: 2px solid #c67d30;
+      border-radius: 12px;
+      padding: 9px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .wood-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fef3c7;
+    }
+
+    .wood-sub {
+      font-size: 0.74rem;
+      color: #fde68a;
+    }
+
+    .result-banner {
+      display: none;
+      padding: 8px 11px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-align: center;
+      border: 1px solid transparent;
+    }
+
+    .result-banner.show { display: block; }
+    .result-banner.win { background: var(--emerald-soft); color: var(--emerald); border-color: var(--emerald); }
+    .result-banner.lose { background: var(--rose-soft); color: var(--rose); border-color: var(--rose); }
+    .result-banner.tie { background: var(--sky-soft); color: var(--accent); border-color: var(--accent); }
+    .result-banner.warn { background: var(--gold-soft); color: var(--gold); border-color: var(--gold); }
+
+    .round-box {
+      display: none;
+      flex-direction: column;
+      gap: 7px;
+      background: var(--card-2);
+      border: 1.5px solid var(--gold);
+      border-radius: 12px;
+      padding: 10px 11px;
+    }
+
+    .round-box.active {
+      display: flex;
+    }
+
+    .round-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .round-meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      text-align: center;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      background: var(--card);
+      border-radius: 8px;
+      padding: 6px;
+    }
+
+    .round-meta strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .progress-track {
+      height: 7px;
+      width: 100%;
+      background: rgba(148, 163, 184, 0.25);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #fbbf24, #22c55e);
+      border-radius: 999px;
+      transition: width 0.3s linear;
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .control-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .control-hint {
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .control-hint strong {
+      color: var(--gold);
+    }
+
+    .stepper {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 5px;
+    }
+
+    .step-btn {
+      width: 42px;
+      height: 38px;
+      border-radius: 9px;
+      border: none;
+      color: #ffffff;
+      font-size: 1.4rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-btn:active { transform: translateY(2px); }
+    .step-red { background: linear-gradient(180deg, #f87171, #dc2626); box-shadow: 0 3px 0 #7f1d1d; }
+    .step-green { background: linear-gradient(180deg, #4ade80, #16a34a); box-shadow: 0 3px 0 #14532d; }
+    .step-purple { background: linear-gradient(180deg, #c084fc, #7e22ce); box-shadow: 0 3px 0 #4c1d95; }
+
+    .stepper-val {
+      flex: 1;
+      text-align: center;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--input-text);
+    }
+
+    .quick-chips {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+    }
+
+    .chip-btn {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 2px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-action {
+      position: relative;
+      overflow: hidden;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #ffffff;
+      padding: 13px 8px;
+      border-radius: 14px;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-action::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 44%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0.02));
+      pointer-events: none;
+    }
+
+    .btn-action:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-down {
+      background: linear-gradient(180deg, #ff5f5f, #ef4444 55%, #b91c1c);
+      box-shadow: 0 5px 0 #7f1d1d, 0 8px 16px rgba(239, 68, 68, 0.32);
+    }
+
+    .btn-up {
+      background: linear-gradient(180deg, #4ade80, #22c55e 55%, #15803d);
+      box-shadow: 0 5px 0 #14532d, 0 8px 16px rgba(34, 197, 94, 0.32);
+    }
+
+    .reset-btn {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px solid #fde68a;
+      background: linear-gradient(180deg, #ffd166 0%, #f59e0b 100%);
+      color: #1e1b18;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #92400e;
+    }
+
+    .reset-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #92400e;
+    }
+
+    /* ================================
+       9. Bottom 3-Column Section
+    ================================= */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .leader-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .leader-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: var(--card-2);
+      border: 1px solid transparent;
+      font-size: 0.84rem;
+      color: var(--text);
+    }
+
+    .leader-item.is-user {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+    }
+
+    .leader-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .rank-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(148, 163, 184, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .leader-pts {
+      font-weight: 700;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      max-height: 215px;
+      overflow-y: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+      color: var(--text);
+    }
+
+    th {
+      text-align: left;
+      padding: 6px;
+      color: var(--text-muted);
+      font-weight: 700;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+      position: sticky;
+      top: 0;
+      background: var(--card);
+    }
+
+    td {
+      padding: 6px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+      color: var(--text);
+    }
+
+    .text-right { text-align: right; }
+    .c-win { color: var(--emerald); font-weight: 700; }
+    .c-lose { color: var(--rose); font-weight: 700; }
+    .c-tie { color: var(--accent); font-weight: 700; }
+
+    .empty-state {
+      text-align: center;
+      padding: 22px 8px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .badge-item {
+      padding: 8px 9px;
+      border-radius: 10px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      opacity: 0.65;
+      color: var(--text);
+    }
+
+    .badge-item.unlocked {
+      opacity: 1;
+      background: var(--gold-soft);
+      border-color: var(--gold);
+    }
+
+    .badge-item.ready {
+      opacity: 1;
+      border: 2px dashed var(--gold);
+      cursor: pointer;
+    }
+
+    .mou-menu-list button:disabled { opacity: 0.6; cursor: default; }
+
+    .live-result { margin-top: 8px; text-align: center; font-size: 1.1rem; font-weight: 800; }
+    .round-box.final { animation: finalFlash 0.5s ease-in-out infinite alternate; }
+    @keyframes finalFlash { to { box-shadow: 0 0 0 3px #ef4444, 0 0 18px #ef4444; } }
+    @media (prefers-reduced-motion: reduce) { .round-box.final { animation: none; box-shadow: 0 0 0 3px #ef4444; } }
+
+    .badge-emoji { font-size: 1.35rem; flex-shrink: 0; }
+    .badge-title { font-size: 0.8rem; font-weight: 700; color: var(--text); }
+    .badge-desc { font-size: 0.7rem; color: var(--text-muted); }
+
+    .footer {
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      padding-top: 2px;
+    }
+
+    /* Animations */
+    @keyframes floatBee {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-4px) rotate(3deg); }
+    }
+    .bee-float { animation: floatBee 2.6s ease-in-out infinite; }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1120px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .style-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .main-grid { grid-template-columns: 1fr; gap: 12px; }
+      .split-divider { display: none; }
+      .bottom-grid { grid-template-columns: 1fr 1fr; }
+      .bottom-grid .sub-panel:last-child { grid-column: 1 / -1; }
+      .badges-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 680px) {
+      .dashboard { padding: 8px 9px 18px; gap: 10px; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .kpi-value { font-size: 1.25rem; }
+      .kpi-icon { width: 34px; height: 34px; font-size: 1.05rem; }
+      .style-grid { grid-template-columns: 1fr; }
+      .bottom-grid { grid-template-columns: 1fr; }
+      .badges-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  
+    .topbar { position: relative; z-index: 20; }
+    .mou-menu { position: relative; margin-left: auto; }
+    .mou-menu-list { position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; width: max-content; padding: 6px; background: var(--card); border: 1px solid var(--accent); border-radius: 12px; }
+    .mou-menu-list:not([hidden]) { display: grid; gap: 4px; }
+    .mou-menu-list button { font: inherit; font-weight: 700; text-align: left; padding: 11px 14px; border: 0; border-radius: 8px; background: var(--card-2); color: var(--text); cursor: pointer; }
+    .mou-dialog { width: min(560px, 94vw); max-height: 85vh; margin: auto; padding: 10px; overflow: auto; background: var(--card-2); color: var(--text); border: 1px solid var(--accent); border-radius: 16px; }
+    .mou-dialog::backdrop { background: rgba(0,0,0,.6); }
+    .mou-close { margin: 0 0 8px auto; display: block; }
+  
+    .topbar { flex-wrap: nowrap; gap: 4px; padding-inline: 8px; }
+    .topbar .brand { gap: 6px; min-width: 0; }
+    .topbar .brand svg { width: 32px; height: 32px; flex: none; }
+    .topbar .brand-title { font-size: 1.2rem; white-space: nowrap; }
+    .topbar .brand-sub { font-size: 0.65rem; }
+    .topbar-actions { flex-wrap: nowrap; gap: 4px; margin-left: auto; order: 1; }
+    .mou-menu { order: 2; margin-left: 0; }
+    .topbar .icon-btn { width: 34px; height: 34px; padding: 0; gap: 0; justify-content: center; flex: none; }
+    #theme-label { display: none; }
+  
+    .chart-type-select { font: inherit; font-size: 0.75rem; font-weight: 700; padding: 6px 4px; border-radius: 10px; border: 1px solid var(--border); background: var(--card-2); color: var(--text); }
+    div:has(> #chart-type-btns) { display: none; }
+    .wood-banner { display: none !important; }
+    .type-input { width: 100%; box-sizing: border-box; font: inherit; font-size: 1.2rem; font-weight: 700; text-align: center; padding: 10px; border-radius: 12px; border: 1px solid var(--border); background: var(--card-2); color: var(--text); }
+    .type-input:focus { outline: 2px solid var(--accent); }
+
+    .pair-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .pair-row .control-label { gap: 4px; font-size: 0.8rem; white-space: nowrap; }
+    .pair-row .control-hint { font-size: 0.68rem; }
+    .pair-row .stepper { gap: 3px; padding: 3px; }
+    .pair-row .step-btn { width: 32px; height: 34px; flex: none; padding: 0; font-size: 1.25rem; }
+    .pair-row .type-input { flex: 1; min-width: 0; padding: 4px 0; font-size: 1.05rem; border: 0; background: transparent; color: var(--input-text); }
+    .points-chip { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; padding: 3px 9px; border-radius: 999px; font-size: 0.85rem; background: var(--gold-soft); border: 1px solid var(--gold); color: var(--gold); }
+  
+.die-stage{height:130px;perspective:500px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.die{width:64px;height:64px;position:relative;transform-style:preserve-3d;transform:rotateX(-25deg) rotateY(-35deg);transition:transform .35s cubic-bezier(.2,1.4,.4,1);margin-bottom:22px}
+.df{position:absolute;inset:0;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:7px;border-radius:10px;background:radial-gradient(circle at 30% 25%,#fff,#e8e2d4 70%,#c9c0ac);box-shadow:inset 0 0 6px #0004}
+.df i{width:11px;height:11px;border-radius:50%;place-self:center;background:#1f2937;box-shadow:inset 0 2px 3px #000}
+.df1 i{background:#dc2626}
+.df1{transform:translateZ(32px)}.df6{transform:rotateY(180deg) translateZ(32px)}
+.df2{transform:rotateY(90deg) translateZ(32px)}.df5{transform:rotateY(-90deg) translateZ(32px)}
+.df3{transform:rotateX(90deg) translateZ(32px)}.df4{transform:rotateX(-90deg) translateZ(32px)}
+.die-shadow{width:70px;height:12px;border-radius:50%;background:#0008;filter:blur(6px)}
+.die.rolling{animation:tumble .4s linear infinite}
+.die.rolling+.die-shadow{animation:shade .2s ease-in-out infinite alternate}
+@keyframes tumble{0%{transform:translateY(0) rotate3d(1,1,.4,0deg)}50%{transform:translateY(-40px) rotate3d(1,1,.4,180deg)}100%{transform:translateY(0) rotate3d(1,1,.4,360deg)}}
+@keyframes shade{to{transform:scale(.55);opacity:.4}}
+
+/* রেফারেন্সের মতো পিন গুটি: পিন স্থির থাকবে, শুধু নিচের চাক্কা ঘুরবে */
+#ludo #lu-board[data-s="6"] .pc{
+  position:relative;
+  width:82% !important;
+  height:100% !important;
+  overflow:visible !important;
+  transform:translateZ(2px) !important;
+  transform-origin:center center;
+  filter:drop-shadow(0 2px 2px rgba(0,0,0,.22));
+  z-index:4;
+}
+#ludo #lu-board[data-s="6"] .pc::before{
+  content:"";
+  position:absolute;
+  top:2% !important;
+  left:50% !important;
+  right:auto !important;
+  width:72% !important;
+  height:auto !important;
+  aspect-ratio:64/78 !important;
+  transform:translateX(-50%) !important;
+  margin:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  clip-path:none !important;
+  box-shadow:none !important;
+  background-color:transparent !important;
+  background-image:
+    radial-gradient(ellipse at 37% 29%,rgba(255,255,255,.98) 0 5%,rgba(255,255,255,.55) 6% 8%,transparent 9%),
+    radial-gradient(circle at 50% 39%,color-mix(in srgb,var(--c),white 18%) 0 20%,color-mix(in srgb,var(--c),black 10%) 21% 25%,color-mix(in srgb,var(--c),black 42%) 26% 29%,transparent 30%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 78'%3E%3Cdefs%3E%3ClinearGradient id='p' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%23fff'/%3E%3Cstop offset='.62' stop-color='%23f1f5f9'/%3E%3Cstop offset='1' stop-color='%23cbd5e1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M32 2C15.5 2 3 14.5 3 30c0 18 22 37 29 45 7-8 29-27 29-45C61 14.5 48.5 2 32 2z' fill='url(%23p)' stroke='%23a1a1aa' stroke-width='2'/%3E%3Cpath d='M32 4C17 4 5 16 5 30c0 15 18 32 27 42 9-10 27-27 27-42C59 16 47 4 32 4z' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:center;
+  background-size:100% 100%;
+  z-index:2;
+  pointer-events:none;
+}
+#ludo #lu-board[data-s="6"] .pc::after{
+  content:"";
+  position:absolute;
+  left:50% !important;
+  right:auto !important;
+  bottom:9% !important;
+  width:68% !important;
+  height:auto !important;
+  aspect-ratio:1 !important;
+  transform:translateX(-50%);
+  border-radius:50% !important;
+  clip-path:none !important;
+  background:
+    radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--c),white 10%) 0 39%,color-mix(in srgb,var(--c),black 35%) 41% 49%,color-mix(in srgb,var(--c),white 20%) 51% 63%,color-mix(in srgb,var(--c),black 28%) 65% 100%);
+  border:2px solid color-mix(in srgb,var(--c),black 25%) !important;
+  box-shadow:0 3px 0 color-mix(in srgb,var(--c),black 48%),
+    0 4px 6px rgba(0,0,0,.24),inset 0 2px 3px rgba(255,255,255,.35) !important;
+  box-sizing:border-box;
+  z-index:1;
+  animation:luBaseSpin 3s linear infinite;
+  pointer-events:none;
+}
+#ludo #lu-board[data-s="6"] .pc.can{
+  z-index:9;
+  filter:drop-shadow(0 0 3px rgba(255,255,255,.9)) drop-shadow(0 2px 3px rgba(0,0,0,.3));
+}
+#ludo #lu-board[data-s="6"] .pc.can::before{
+  animation:none !important;
+}
+#ludo #lu-board[data-s="6"] .pc.can::after{
+  animation:luBaseSpin 1.5s linear infinite;
+}
+@keyframes luBaseSpin{
+  from{rotate:0deg}
+  to{rotate:360deg}
+}
+
+
+/* FINAL: পিনের ডগা চাক্কার ঠিক মাঝখানে বসবে; শুধু চাক্কা ঘুরবে */
+#ludo #lu-board[data-s="6"] .pc,
+#ludo #lu-board[data-s="6"] .pc.can{
+  width:82% !important;
+  height:100% !important;
+  overflow:visible !important;
+  transform:none !important;
+  animation:none !important;
+  translate:none !important;
+  rotate:none !important;
+  filter:drop-shadow(0 2px 2px rgba(0,0,0,.22)) !important;
+  z-index:5;
+}
+#ludo #lu-board[data-s="6"] .pc::before{
+  top:19% !important;
+  left:50% !important;
+  right:auto !important;
+  width:55% !important;
+  height:auto !important;
+  aspect-ratio:64/78 !important;
+  transform:translateX(-50%) !important;
+  animation:none !important;
+  z-index:3;
+}
+#ludo #lu-board[data-s="6"] .pc::after{
+  left:50% !important;
+  right:auto !important;
+  bottom:3% !important;
+  width:54% !important;
+  height:auto !important;
+  aspect-ratio:1 !important;
+  transform:translateX(-50%) !important;
+  transform-origin:center center !important;
+  animation:luBaseSpin 2.8s linear infinite !important;
+  z-index:1;
+}
+#ludo #lu-board[data-s="6"] .pc.can::before{
+  animation:none !important;
+}
+#ludo #lu-board[data-s="6"] .pc.can::after{
+  animation:luBaseSpin 1.5s linear infinite !important;
+}
+
+</style>
+</head>
+<body data-density="normal" data-card-style="glow" data-view="all">
+  <div id="scale-root" class="dashboard">
+
+    <!-- HEADER -->
+    <header class="card topbar">
+      <div class="brand">
+        <svg class="bee-float" width="42" height="42" viewBox="0 0 64 64" fill="none" aria-label="মৌমাছি">
+          <ellipse cx="26" cy="19" rx="10" ry="7" transform="rotate(-25 26 19)" fill="#e0f2fe" fill-opacity="0.92" stroke="#7dd3fc" stroke-width="1.5"/>
+          <ellipse cx="38" cy="19" rx="9" ry="6" transform="rotate(25 38 19)" fill="#e0f2fe" fill-opacity="0.88" stroke="#7dd3fc" stroke-width="1.5"/>
+          <ellipse cx="33" cy="36" rx="17" ry="13" fill="#ffb703" stroke="#78350f" stroke-width="2"/>
+          <path d="M27 24C25 31 25 41 27 48" stroke="#1e1b18" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M36 24C34 31 34 41 36 48" stroke="#1e1b18" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M44 27C43 32 43 39 44 45" stroke="#1e1b18" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M50 36L56 36L50 32V40L56 36Z" fill="#1e1b18"/>
+          <circle cx="20" cy="33" r="3" fill="#1e1b18"/>
+          <circle cx="19" cy="32" r="1.1" fill="#ffffff"/>
+          <path d="M18 39C20 41 23 41 24 39" stroke="#1e1b18" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="23" cy="37.5" r="2.2" fill="#fb7185" fill-opacity="0.65"/>
+          <path d="M18 25C15 19 12 18 10 19" stroke="#78350f" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="10" cy="19" r="2.2" fill="#ffb703" stroke="#78350f" stroke-width="1.2"/>
+        </svg>
+        <div class="lu-open" role="button" tabindex="0" style="cursor:pointer" onkeydown="if(event.key==='Enter')this.click()">
+          <h1 class="brand-title">মৌ বাজার <span style="font-size:.7em;background:#fde047;color:#1f2937;border-radius:8px;padding:2px 8px;white-space:nowrap">🎲 লুডু ⇄</span></h1>
+          <p class="brand-sub">খেলার পয়েন্ট, টাকা নয়</p>
+        </div>
+      </div>
+
+      <div class="mou-menu">
+        <button type="button" class="icon-btn" id="mou-menu-btn" aria-label="মেনু" aria-expanded="false" onclick="toggleMouMenu()">☰</button>
+        <div class="mou-menu-list" id="mou-menu-list" hidden>
+          <button type="button" id="gift-btn" onclick="claimGift()">🎁 আজকের উপহার</button>
+          <button type="button" id="mission-btn" onclick="claimMission()">🎯 আজকের মিশন</button>
+          <button type="button" onclick="openMouDialog('cards')">📊 আমার হিসাব</button>
+          <button type="button" onclick="openMouDialog('badges')">🎁 পুরস্কার ও ব্যাজ</button>
+          <button type="button" onclick="openMouDialog('history')">🕒 সাম্প্রতিক ইতিহাস</button>
+          <button type="button" onclick="openMouDialog('rank')">🏆 র‍্যাংকিং</button>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="icon-btn" title="স্টাইল ও সাইজ" aria-label="স্টাইল ও সাইজ" onclick="toggleStyleDrawer()">🎨</button>
+        <button class="icon-btn" onclick="toggleSound()" title="শব্দ চালু/বন্ধ"><span id="sound-icon">🔊</span></button>
+        <button class="icon-btn" onclick="toggleTheme()"><span id="theme-icon">☀️</span> <span id="theme-label">লাইট থিম</span></button>
+      </div>
+    </header>
+
+    <!-- COLLAPSIBLE STYLE & SIZE DRAWER -->
+    <section id="style-drawer" class="card style-drawer" aria-label="স্টাইল ও সাইজ">
+      <div class="style-grid">
+        <div class="style-group">
+          <div class="style-group-title"><span>🔍 সাইজ / জুম</span><strong id="scale-label">১০০%</strong></div>
+          <input id="scale-slider" class="range-slider" type="range" min="75" max="130" step="5" value="100" oninput="setScale(this.value)" />
+          <div class="seg-row">
+            <button class="seg-btn" onclick="setScale(85)">৮৫%</button>
+            <button class="seg-btn" onclick="setScale(100)">১০০%</button>
+            <button class="seg-btn" onclick="setScale(115)">১১৫%</button>
+            <button class="seg-btn" onclick="resetStyles()">রিসেট</button>
+          </div>
+        </div>
+
+        <div class="style-group">
+          <div class="style-group-title"><span>📐 ডেনসিটি ও ভিউ</span></div>
+          <div class="seg-row" id="density-btns">
+            <button class="seg-btn" data-val="compact" onclick="setDensity('compact')">কমপ্যাক্ট</button>
+            <button class="seg-btn active" data-val="normal" onclick="setDensity('normal')">স্বাভাবিক</button>
+            <button class="seg-btn" data-val="large" onclick="setDensity('large')">বড়</button>
+          </div>
+          <div class="seg-row" id="view-btns">
+            <button class="seg-btn active" data-val="all" onclick="setViewMode('all')">সব দেখুন</button>
+            <button class="seg-btn" data-val="focus" onclick="setViewMode('focus')">শুধু গেম</button>
+          </div>
+        </div>
+
+        <div class="style-group">
+          <div class="style-group-title"><span>↕️ চার্টের উচ্চতা</span><strong id="chart-height-label">২৬০px</strong></div>
+          <input id="chart-height-slider" class="range-slider" type="range" min="180" max="520" step="10" value="260" oninput="setChartHeight(this.value)" />
+          <div class="seg-row">
+            <button class="seg-btn" onclick="setChartHeight(200)">ছোট</button>
+            <button class="seg-btn" onclick="setChartHeight(260)">মাঝারি</button>
+            <button class="seg-btn" onclick="setChartHeight(380)">বড়</button>
+          </div>
+        </div>
+
+        <div class="style-group">
+          <div class="style-group-title"><span>↔️ প্যানেল প্রস্থ</span></div>
+          <div class="seg-row" id="split-btns">
+            <button class="seg-btn active" data-val="65" onclick="setSplit(65)">স্বাভাবিক</button>
+            <button class="seg-btn" data-val="74" onclick="setSplit(74)">বড় চার্ট</button>
+            <button class="seg-btn" data-val="52" onclick="setSplit(52)">বড় কন্ট্রোল</button>
+          </div>
+        </div>
+
+        <div class="style-group" style="grid-column: span 2;">
+          <div class="style-group-title"><span>🎨 রং / থিম স্টাইল</span></div>
+          <div class="swatch-row" id="theme-swatches">
+            <button class="swatch-btn active" data-val="night" onclick="setTheme('night')"><span class="swatch-dot" style="background:#0f1b31; border:1px solid #fbbf24;"></span>নাইট</button>
+            <button class="swatch-btn" data-val="light" onclick="setTheme('light')"><span class="swatch-dot" style="background:#f8fafc; border:1px solid #059669;"></span>লাইট</button>
+            <button class="swatch-btn" data-val="emerald" onclick="setTheme('emerald')"><span class="swatch-dot" style="background:#064e3b; border:1px solid #34d399;"></span>এমারেল্ড</button>
+            <button class="swatch-btn" data-val="ocean" onclick="setTheme('ocean')"><span class="swatch-dot" style="background:#0c4a6e; border:1px solid #38bdf8;"></span>ওশান</button>
+            <button class="swatch-btn" data-val="warm" onclick="setTheme('warm')"><span class="swatch-dot" style="background:#451a03; border:1px solid #fbbf24;"></span>ওয়ার্ম</button>
+          </div>
+        </div>
+
+        <div class="style-group">
+          <div class="style-group-title"><span>📊 চার্ট স্টাইল</span></div>
+          <div class="seg-row" id="chart-type-btns">
+            <button class="seg-btn active" data-val="line" onclick="setChartType('line')">লাইন</button>
+            <button class="seg-btn" data-val="candle" onclick="setChartType('candle')">ক্যান্ডেল</button>
+            <button class="seg-btn" data-val="bar" onclick="setChartType('bar')">বার</button>
+          </div>
+        </div>
+
+        <div class="style-group">
+          <div class="style-group-title"><span>🃏 কার্ড স্টাইল</span></div>
+          <div class="seg-row" id="card-style-btns">
+            <button class="seg-btn active" data-val="glow" onclick="setCardStyle('glow')">গ্লো</button>
+            <button class="seg-btn" data-val="flat" onclick="setCardStyle('flat')">ফ্ল্যাট</button>
+            <button class="seg-btn" data-val="border" onclick="setCardStyle('border')">বর্ডার</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN SECTION: CHART + RESIZER + CONTROLS -->
+    <section class="main-grid" id="main-grid">
+      <div class="card panel">
+        <div class="panel-header">
+          <h2 class="panel-title"><span>🐝</span><span>বাজারের দর পরিবর্তন</span></h2>
+          <span class="points-chip" title="আপনার পয়েন্ট">⭐ <strong id="chart-points">১০০.০০</strong></span>
+          <div class="chart-controls">
+            <span id="chart-trend-badge" class="trend-chip trend-flat">● স্থির</span>
+            <div class="speed-toggle">
+              <button id="speed-normal" class="speed-btn active" onclick="setSpeed('normal')">স্বাভাবিক</button>
+              <button id="speed-fast" class="speed-btn" onclick="setSpeed('fast')">দ্রুত</button>
+            </div>
+            <select id="chart-type-select" class="chart-type-select" aria-label="চার্ট স্টাইল" onchange="setChartType(this.value)">
+              <option value="line">📊 লাইন</option>
+              <option value="candle">📊 ক্যান্ডেল</option>
+              <option value="bar">📊 বার</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="chart-container" class="chart-box">
+          <div class="canvas-wrap" id="canvas-wrap">
+            <canvas id="market-chart"></canvas>
+          </div>
+          <div id="chart-resize-handle" class="chart-resize-handle" title="টেনে চার্টের উচ্চতা পরিবর্তন করুন"></div>
+        </div>
+      </div>
+
+      <div id="split-divider" class="split-divider" title="টেনে প্যানেলের প্রস্থ পরিবর্তন করুন"></div>
+
+      <aside class="card control-panel">
+        <div class="wood-banner">
+          <div>
+            <h2 class="wood-title">দর কমবে, না বাড়বে?</h2>
+            <div class="wood-sub">সঠিক পূর্বাভাসে ১.৯× পয়েন্ট</div>
+          </div>
+          <div style="font-size: 2rem; font-weight: 800; color: #fde047; line-height: 1;">?</div>
+        </div>
+
+        <div id="result-banner" class="result-banner"></div>
+
+        <div id="round-box" class="round-box">
+          <div class="round-top">
+            <span id="round-dir-label" style="color: var(--emerald);">▲ বাড়বে</span>
+            <span id="round-status-chip" class="trend-chip trend-up">জিতছেন!</span>
+          </div>
+          <div class="round-meta">
+            <div>এন্ট্রি<strong id="round-entry">৯৯.২২</strong></div>
+            <div>পরিমাণ<strong id="round-stake">১</strong></div>
+            <div>বাকি<strong id="round-left" style="color: var(--gold);">৩০ সে.</strong></div>
+          </div>
+          <div class="progress-track">
+            <div id="round-progress" class="progress-fill" style="width: 100%;"></div>
+          </div>
+          <div id="live-result" class="live-result" aria-live="polite"></div>
+        </div>
+
+        <div class="pair-row">
+          <div class="control-group">
+            <div class="control-label"><span>পরিমাণ</span><span class="control-hint">প্রাপ্তি: <strong id="potential-win">১.৯০</strong></span></div>
+            <div class="stepper">
+              <button type="button" class="step-btn step-red" aria-label="পরিমাণ কমান" onclick="stepValue('amount', -1)">−</button>
+              <input id="amount-display" class="type-input" type="text" inputmode="numeric" autocomplete="off" aria-label="পরিমাণ" oninput="typeValue('amount', this.value)" onfocus="this.select()" onblur="updateUI()" />
+              <button type="button" class="step-btn step-green" aria-label="পরিমাণ বাড়ান" onclick="stepValue('amount', 1)">+</button>
+            </div>
+          </div>
+          <div class="control-group">
+            <div class="control-label"><span>সময়</span><span class="control-hint">সেকেন্ড</span></div>
+            <div class="stepper">
+              <button type="button" class="step-btn step-red" aria-label="সময় কমান" onclick="stepValue('duration', -1)">−</button>
+              <input id="duration-display" class="type-input" type="text" inputmode="numeric" autocomplete="off" aria-label="সময়, সেকেন্ডে" oninput="typeValue('duration', this.value)" onfocus="this.select()" onblur="updateUI()" />
+              <button type="button" class="step-btn step-green" aria-label="সময় বাড়ান" onclick="stepValue('duration', 1)">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button id="btn-down" class="btn-action btn-down" onclick="placePrediction('down')">▼ কমবে</button>
+          <button id="btn-up" class="btn-action btn-up" onclick="placePrediction('up')">▲ বাড়বে</button>
+        </div>
+
+      </aside>
+    </section>
+
+    <footer class="footer">
+      মৌ বাজার — এটি শুধুমাত্র বিনোদনের জন্য তৈরি পয়েন্ট-ভিত্তিক গেম। এতে কোনো আসল টাকা জড়িত নয়।
+    </footer>
+  </div>
+
+    <dialog class="mou-dialog" id="mou-dialog-cards" aria-label="আমার হিসাব" onclick="if(event.target===this)this.close()">
+    <button type="button" class="icon-btn mou-close" onclick="this.parentNode.close()">✕ বন্ধ করুন</button>
+    <section class="kpi-grid">
+      <div class="card kpi-card kpi-gold">
+        <div class="kpi-icon">⭐</div>
+        <div class="kpi-body">
+          <div class="kpi-title"><span>আপনার পয়েন্ট</span></div>
+          <div id="kpi-points" class="kpi-value">১০০.০০</div>
+          <div id="kpi-points-sub" class="kpi-sub">শুরু: ১০০.০০ পয়েন্ট</div>
+        </div>
+      </div>
+
+      <div class="card kpi-card kpi-sky">
+        <div class="kpi-icon">📈</div>
+        <div class="kpi-body">
+          <div class="kpi-title"><span>বাজার দর</span><span id="kpi-trend" class="trend-chip trend-flat">● স্থির</span></div>
+          <div id="kpi-rate" class="kpi-value">৯৯.২২</div>
+          <div id="kpi-rate-diff" class="kpi-sub">পরিবর্তন: ০.০০</div>
+        </div>
+      </div>
+
+      <div class="card kpi-card kpi-emerald">
+        <div class="kpi-icon">🎯</div>
+        <div class="kpi-body">
+          <div class="kpi-title"><span>জয়ের হার</span></div>
+          <div id="kpi-winrate" class="kpi-value">০%</div>
+          <div id="kpi-wl" class="kpi-sub">জয় ০ • হার ০</div>
+        </div>
+      </div>
+
+      <div class="card kpi-card kpi-violet">
+        <div class="kpi-icon">🔥</div>
+        <div class="kpi-body">
+          <div class="kpi-title"><span>বর্তমান ধারা</span></div>
+          <div id="kpi-streak" class="kpi-value">০</div>
+          <div id="kpi-peak" class="kpi-sub">সেরা: ১০০.০০</div>
+        </div>
+      </div>
+    </section>
+  </dialog>
+  <dialog class="mou-dialog" id="mou-dialog-badges" aria-label="🎁 পুরস্কার ও ব্যাজ" onclick="if(event.target===this)this.close()">
+    <button type="button" class="icon-btn mou-close" onclick="this.parentNode.close()">✕ বন্ধ করুন</button>
+      <div class="card sub-panel">
+        <div class="panel-header">
+          <h3 class="panel-title"><span>🎁</span><span>পুরস্কার ও ব্যাজ</span></h3>
+          <span id="badge-count" class="control-hint">০ / ৯ আনলক</span>
+        </div>
+        <div class="progress-track">
+          <div id="badge-progress-bar" class="progress-fill" style="width: 0%;"></div>
+        </div>
+        <div id="badges-grid" class="badges-grid"></div>
+      </div>
+  </dialog>
+  <dialog class="mou-dialog" id="mou-dialog-history" aria-label="🕒 সাম্প্রতিক ইতিহাস" onclick="if(event.target===this)this.close()">
+    <button type="button" class="icon-btn mou-close" onclick="this.parentNode.close()">✕ বন্ধ করুন</button>
+      <div class="card sub-panel">
+        <div class="panel-header">
+          <h3 class="panel-title"><span>🕒</span><span>সাম্প্রতিক ইতিহাস</span></h3>
+          <span id="history-count" class="control-hint">০টি রাউন্ড</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>দিক</th>
+                <th>এন্ট্রি → শেষ</th>
+                <th>পরিমাণ</th>
+                <th class="text-right">ফলাফল</th>
+              </tr>
+            </thead>
+            <tbody id="history-tbody"></tbody>
+          </table>
+          <div id="history-empty" class="empty-state">এখনো কোনো রাউন্ড খেলা হয়নি।<br /><strong>কমবে</strong> বা <strong>বাড়বে</strong> বাটনে চাপ দিন!</div>
+        </div>
+      </div>
+  </dialog>
+  <dialog class="mou-dialog" id="mou-dialog-rank" aria-label="🏆 র‍্যাংকিং" onclick="if(event.target===this)this.close()">
+    <button type="button" class="icon-btn mou-close" onclick="this.parentNode.close()">✕ বন্ধ করুন</button>
+      <div class="card sub-panel">
+        <div class="panel-header">
+          <h3 class="panel-title"><span>🏆</span><span>র‍্যাংকিং</span></h3>
+          <span class="control-hint">শীর্ষ খেলোয়াড়</span>
+        </div>
+        <div id="leaderboard-list" class="leader-list"></div>
+      </div>
+  </dialog>
+  <script>
+    function toggleMouMenu(show) {
+      const list = document.getElementById('mou-menu-list');
+      const open = typeof show === 'boolean' ? show : list.hidden;
+      list.hidden = !open;
+      document.getElementById('mou-menu-btn').setAttribute('aria-expanded', open);
+    }
+    function openMouDialog(key) {
+      toggleMouMenu(false);
+      document.getElementById('mou-dialog-' + key).showModal();
+    }
+    document.addEventListener('click', e => {
+      if (!e.target.closest('.mou-menu')) toggleMouMenu(false);
+      if (!e.target.closest('#style-drawer, button[aria-label="স্টাইল ও সাইজ"]')) {
+        document.getElementById('style-drawer').classList.remove('open');
+      }
+    });
+  </script>
+  <script>
+    /* ================================
+       1. Utilities & Safe Audio
+    ================================= */
+    const BN_DIGITS = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+    const STORAGE_KEY = 'mou_bazar_v3';
+    const DURATIONS = [15, 30, 60];
+
+    function toBn(num, decimals = null) {
+      const str = decimals !== null ? Number(num).toFixed(decimals) : String(num);
+      return str.replace(/\d/g, (d) => BN_DIGITS[d]);
+    }
+
+    let audioCtx = null;
+    function playSound(type) {
+      if (!state.soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (!audioCtx) return;
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        if (type === 'click') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(300, now + 0.06);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.07);
+        } else if (type === 'win') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.09);
+          osc.frequency.setValueAtTime(783.99, now + 0.18);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.35);
+        } else if (type === 'lose') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(210, now);
+          osc.frequency.exponentialRampToValueAtTime(110, now + 0.25);
+          gain.gain.setValueAtTime(0.05, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.27);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.28);
+        }
+      } catch (e) {
+        // Ignore audio errors in sandboxed WebViews
+      }
+    }
+
+    /* ================================
+       2. State & Safe localStorage
+    ================================= */
+    const state = {
+      points: 100.0,
+      amount: 1,
+      duration: 30,
+      theme: 'night',
+      soundEnabled: true,
+      speed: 'normal',
+      scale: 100,
+      density: 'normal',
+      chartHeight: 260,
+      splitPct: 65,
+      chartType: 'line',
+      cardStyle: 'glow',
+      viewMode: 'all',
+      totalGames: 0,
+      totalWins: 0,
+      totalLosses: 0,
+      winStreak: 0,
+      bestStreak: 0,
+      highestPoints: 100.0,
+      maxStakePlaced: 0,
+      history: [],
+      currentRate: 99.22,
+      prevRate: 99.18,
+      rateHistory: [],
+      maxHistoryPoints: 45,
+      activeRound: null,
+      claimed: [],
+      daily: { date: '', rounds: 0, mission: false, giftDate: '', streak: 0 },
+    };
+
+    const STEPS = [
+      { at: 120, reward: 2, emoji: '🍯' },
+      { at: 340, reward: 4, emoji: '🐝' },
+      { at: 560, reward: 6, emoji: '🌟' },
+      { at: 780, reward: 8, emoji: '🎖️' },
+      { at: 1000, reward: 10, emoji: '👑' },
+    ];
+
+    const MOCK_PLAYERS = [
+      { name: 'রাফি আহমেদ', points: 245.5 },
+      { name: 'তানভীর হাসান', points: 198.2 },
+      { name: 'সাদিয়া ইসলাম', points: 164.8 },
+      { name: 'মাহমুদুল করিম', points: 132.0 },
+      { name: 'নুসরাত জাহান', points: 88.4 },
+    ];
+
+    let marketTimer = null;
+    let bannerTimer = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const s = JSON.parse(raw);
+        if (!s || typeof s !== 'object') return;
+        if (Number.isFinite(s.points)) state.points = s.points;
+        state.amount = 1;
+        if (Number.isInteger(s.duration) && s.duration >= 1 && s.duration <= 600) state.duration = Math.max(30, s.duration);
+        if (['night', 'light', 'emerald', 'ocean', 'warm'].includes(s.theme)) state.theme = s.theme;
+        if (typeof s.soundEnabled === 'boolean') state.soundEnabled = s.soundEnabled;
+        if (s.speed === 'fast' || s.speed === 'normal') state.speed = s.speed;
+        if (Number.isFinite(s.scale)) state.scale = Math.max(75, Math.min(130, s.scale));
+        if (['compact', 'normal', 'large'].includes(s.density)) state.density = s.density;
+        if (Number.isFinite(s.chartHeight)) state.chartHeight = Math.max(180, Math.min(520, s.chartHeight));
+        if (Number.isFinite(s.splitPct)) state.splitPct = Math.max(42, Math.min(78, s.splitPct));
+        if (['line', 'candle', 'bar'].includes(s.chartType)) state.chartType = s.chartType;
+        if (['glow', 'flat', 'border'].includes(s.cardStyle)) state.cardStyle = s.cardStyle;
+        if (s.viewMode === 'focus' || s.viewMode === 'all') state.viewMode = s.viewMode;
+        state.totalGames = s.totalGames || 0;
+        state.totalWins = s.totalWins || 0;
+        state.totalLosses = s.totalLosses || 0;
+        state.winStreak = s.winStreak || 0;
+        state.bestStreak = s.bestStreak || 0;
+        state.highestPoints = Math.max(s.highestPoints || 100, state.points);
+        state.maxStakePlaced = s.maxStakePlaced || 0;
+        state.history = Array.isArray(s.history) ? s.history.slice(0, 30) : [];
+        state.claimed = Array.isArray(s.claimed) ? s.claimed : [];
+        if (s.daily) Object.assign(state.daily, s.daily);
+      } catch (e) {
+        // Ignore storage errors
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          points: state.points,
+          amount: state.amount,
+          duration: state.duration,
+          theme: state.theme,
+          soundEnabled: state.soundEnabled,
+          speed: state.speed,
+          scale: state.scale,
+          density: state.density,
+          chartHeight: state.chartHeight,
+          splitPct: state.splitPct,
+          chartType: state.chartType,
+          cardStyle: state.cardStyle,
+          viewMode: state.viewMode,
+          totalGames: state.totalGames,
+          totalWins: state.totalWins,
+          totalLosses: state.totalLosses,
+          winStreak: state.winStreak,
+          bestStreak: state.bestStreak,
+          highestPoints: state.highestPoints,
+          maxStakePlaced: state.maxStakePlaced,
+          history: state.history.slice(0, 30),
+          claimed: state.claimed,
+          daily: state.daily,
+        }));
+      } catch (e) {
+        // Ignore storage errors
+      }
+    }
+
+    function seedRateHistory() {
+      state.rateHistory = [];
+      let p = 99.10;
+      for (let i = 0; i < state.maxHistoryPoints; i++) {
+        p += (Math.random() - 0.49) * 0.22;
+        p = Math.max(98.45, Math.min(100.15, p));
+        state.rateHistory.push(Number(p.toFixed(2)));
+      }
+      state.currentRate = state.rateHistory[state.rateHistory.length - 1];
+      state.prevRate = state.rateHistory[state.rateHistory.length - 2];
+    }
+
+    /* ================================
+       3. Theme, Styles & Controls
+    ================================= */
+    function markActive(containerId, val) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      el.querySelectorAll('[data-val]').forEach((btn) => {
+        btn.classList.toggle('active', String(btn.dataset.val) === String(val));
+      });
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', state.theme);
+      const isLight = state.theme === 'light';
+      document.getElementById('theme-icon').textContent = isLight ? '🌙' : '☀️';
+      document.getElementById('theme-label').textContent = isLight ? 'নাইট থিম' : 'লাইট থিম';
+      markActive('theme-swatches', state.theme);
+    }
+
+    function applyAllStyles() {
+      applyTheme();
+      document.body.setAttribute('data-density', state.density);
+      document.body.setAttribute('data-card-style', state.cardStyle);
+      document.body.setAttribute('data-view', state.viewMode);
+
+      const scaleRoot = document.getElementById('scale-root');
+      if (scaleRoot) scaleRoot.style.zoom = (state.scale / 100).toFixed(2);
+      document.getElementById('scale-label').textContent = `${toBn(state.scale)}%`;
+      document.getElementById('scale-slider').value = state.scale;
+
+      document.documentElement.style.setProperty('--chart-height', `${state.chartHeight}px`);
+      document.getElementById('chart-height-label').textContent = `${toBn(state.chartHeight)}px`;
+      document.getElementById('chart-height-slider').value = state.chartHeight;
+
+      document.documentElement.style.setProperty('--split-left', `${state.splitPct}fr`);
+      document.documentElement.style.setProperty('--split-right', `${100 - state.splitPct}fr`);
+
+      markActive('density-btns', state.density);
+      markActive('view-btns', state.viewMode);
+      markActive('split-btns', state.splitPct);
+      markActive('chart-type-btns', state.chartType);
+      document.getElementById('chart-type-select').value = state.chartType;
+      markActive('card-style-btns', state.cardStyle);
+
+      resizeCanvas();
+      drawChart();
+    }
+
+    function toggleStyleDrawer() {
+      playSound('click');
+      document.getElementById('style-drawer').classList.toggle('open');
+      setTimeout(() => { resizeCanvas(); drawChart(); }, 40);
+    }
+
+    function setTheme(theme) {
+      playSound('click');
+      state.theme = theme;
+      applyTheme();
+      saveState();
+      drawChart();
+    }
+
+    function toggleTheme() {
+      playSound('click');
+      state.theme = state.theme === 'light' ? 'night' : 'light';
+      applyTheme();
+      saveState();
+      drawChart();
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      document.getElementById('sound-icon').textContent = state.soundEnabled ? '🔊' : '🔇';
+      if (state.soundEnabled) playSound('click');
+      saveState();
+    }
+
+    function setScale(val) {
+      state.scale = Math.max(75, Math.min(130, Number(val)));
+      applyAllStyles();
+      saveState();
+    }
+
+    function setDensity(mode) {
+      playSound('click');
+      state.density = mode;
+      applyAllStyles();
+      saveState();
+    }
+
+    function setChartHeight(val) {
+      state.chartHeight = Math.max(180, Math.min(520, Math.round(Number(val))));
+      applyAllStyles();
+      saveState();
+    }
+
+    function setSplit(pct) {
+      playSound('click');
+      state.splitPct = Math.max(42, Math.min(78, Math.round(Number(pct))));
+      applyAllStyles();
+      saveState();
+    }
+
+    function setChartType(type) {
+      playSound('click');
+      state.chartType = type;
+      markActive('chart-type-btns', type);
+      document.getElementById('chart-type-select').value = state.chartType;
+      saveState();
+      drawChart();
+    }
+
+    function setCardStyle(style) {
+      playSound('click');
+      state.cardStyle = style;
+      document.body.setAttribute('data-card-style', style);
+      markActive('card-style-btns', style);
+      saveState();
+    }
+
+    function setViewMode(mode) {
+      playSound('click');
+      state.viewMode = mode;
+      document.body.setAttribute('data-view', mode);
+      markActive('view-btns', mode);
+      saveState();
+      setTimeout(() => { resizeCanvas(); drawChart(); }, 40);
+    }
+
+    function resetStyles() {
+      playSound('click');
+      state.scale = 100;
+      state.density = 'normal';
+      state.chartHeight = 260;
+      state.splitPct = 65;
+      state.chartType = 'line';
+      state.cardStyle = 'glow';
+      state.viewMode = 'all';
+      applyAllStyles();
+      saveState();
+    }
+
+    function setSpeed(mode) {
+      playSound('click');
+      state.speed = mode;
+      document.getElementById('speed-normal').classList.toggle('active', mode === 'normal');
+      document.getElementById('speed-fast').classList.toggle('active', mode === 'fast');
+      startMarketLoop();
+      saveState();
+    }
+
+    function showBanner(msg, type = 'tie') {
+      const el = document.getElementById('result-banner');
+      el.className = `result-banner show ${type}`;
+      el.textContent = msg;
+      clearTimeout(bannerTimer);
+      bannerTimer = setTimeout(() => el.classList.remove('show'), 3600);
+    }
+
+    /* ================================
+       4. Game Logic
+    ================================= */
+    function setTyped(id, value) {
+      const el = document.getElementById(id);
+      if (el !== document.activeElement) el.value = toBn(value);
+    }
+
+    function typeValue(key, text) {
+      const n = parseInt(text.replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/\D/g, ''), 10);
+      if (!n) return;
+      const max = key === 'amount' ? Math.max(1, Math.floor(state.points)) : 600;
+      state[key] = Math.min(max, key === 'duration' ? Math.max(30, n) : n);
+      updateUI();
+      saveState();
+    }
+
+    function stepValue(key, dir) {
+      if (document.activeElement) document.activeElement.blur();
+      const max = key === 'amount' ? Math.max(1, Math.floor(state.points)) : 600;
+      const v = state[key];
+      const next = dir > 0 ? (Math.floor(v / 5) + 1) * 5 : (Math.ceil(v / 5) - 1) * 5;
+      state[key] = Math.max(key === 'duration' ? 30 : 1, Math.min(max, next));
+      playSound('click');
+      updateUI();
+      saveState();
+    }
+
+    function placePrediction(direction) {
+      if (state.activeRound) return;
+      if (state.points < state.amount || state.amount <= 0) {
+        playSound('lose');
+        showBanner('পর্যাপ্ত পয়েন্ট নেই!', 'warn');
+        return;
+      }
+
+      playSound('click');
+      state.points = Number((state.points - state.amount).toFixed(2));
+      state.maxStakePlaced = Math.max(state.maxStakePlaced, state.amount);
+
+      const duration = state.duration;
+      state.activeRound = {
+        direction,
+        stake: state.amount,
+        entryRate: state.currentRate,
+        duration,
+        remaining: duration,
+      };
+
+      showBanner(`রাউন্ড শুরু: ${direction === 'up' ? 'বাড়বে ▲' : 'কমবে ▼'} (${toBn(state.amount)} পয়েন্ট)`, 'tie');
+      updateUI();
+      drawChart();
+      saveState();
+    }
+
+    function finishRound() {
+      const r = state.activeRound;
+      if (!r) return;
+
+      const exitRate = state.currentRate;
+      let result = 'tie';
+      let deltaText = '';
+
+      if (exitRate === r.entryRate) {
+        state.points = Number((state.points + r.stake).toFixed(2));
+        result = 'tie';
+        deltaText = `ফেরত ${toBn(r.stake)}`;
+        showBanner(`দর সমান! ${toBn(r.stake, 2)} পয়েন্ট ফেরত।`, 'tie');
+      } else if (
+        (r.direction === 'up' && exitRate > r.entryRate) ||
+        (r.direction === 'down' && exitRate < r.entryRate)
+      ) {
+        const payout = Number((r.stake * 1.9).toFixed(2));
+        const profit = Number((payout - r.stake).toFixed(2));
+        state.points = Number((state.points + payout).toFixed(2));
+        state.totalWins++;
+        state.winStreak++;
+        state.bestStreak = Math.max(state.bestStreak, state.winStreak);
+        state.highestPoints = Math.max(state.highestPoints, state.points);
+        result = 'win';
+        deltaText = `+${toBn(profit, 2)}`;
+        playSound('win');
+        showBanner(`🎉 জিতেছেন! +${toBn(profit, 2)} পয়েন্ট লাভ।`, 'win');
+      } else {
+        state.totalLosses++;
+        state.winStreak = 0;
+        result = 'lose';
+        deltaText = `−${toBn(r.stake, 2)}`;
+        playSound('lose');
+        showBanner(`হার হয়েছে। −${toBn(r.stake, 2)} পয়েন্ট।`, 'lose');
+      }
+
+      state.totalGames++;
+      today().rounds++;
+      state.history.unshift({
+        roundNo: state.totalGames,
+        direction: r.direction,
+        stake: r.stake,
+        entryRate: r.entryRate,
+        exitRate,
+        result,
+        deltaText,
+      });
+      if (state.history.length > 30) state.history.pop();
+
+      state.activeRound = null;
+      state.amount = 1;
+      if (state.amount > state.points && state.points >= 1) {
+        state.amount = Math.floor(state.points);
+      }
+
+      saveState();
+      updateUI();
+      renderSecondaryPanels();
+      drawChart();
+    }
+
+    function resetGame() {
+      playSound('click');
+      state.points = 100.0;
+      state.amount = 1;
+      state.activeRound = null;
+      showBanner('১০০.০০ পয়েন্ট দিয়ে আবার শুরু করা হয়েছে!', 'warn');
+      saveState();
+      updateUI();
+      renderLeaderboard();
+      drawChart();
+    }
+
+    function tickMarket() {
+      state.prevRate = state.currentRate;
+      let delta = (Math.random() - 0.5) * 0.24;
+      if (state.currentRate > 100.45) delta -= 0.08;
+      if (state.currentRate < 98.55) delta += 0.08;
+
+      state.currentRate = Number((state.currentRate + delta).toFixed(2));
+      state.rateHistory.push(state.currentRate);
+      if (state.rateHistory.length > state.maxHistoryPoints) state.rateHistory.shift();
+
+      if (state.activeRound) {
+        state.activeRound.remaining -= 1;
+        if (state.activeRound.remaining <= 0) {
+          finishRound();
+          return;
+        }
+      }
+
+      updateUI();
+      if (state.activeRound && state.activeRound.remaining <= 5) playSound('click');
+      drawChart();
+    }
+
+    function renderLive() {
+      const r = state.activeRound;
+      document.getElementById('round-box').classList.toggle('final', !!r && r.remaining <= 5);
+      if (!r) return;
+      const ahead = r.direction === 'up' ? state.currentRate > r.entryRate : state.currentRate < r.entryRate;
+      const el = document.getElementById('live-result');
+      const text = ahead ? '🟢 এখন আপনি এগিয়ে' : '🔴 এখন আপনি পিছিয়ে';
+      el.textContent = r.remaining <= 5 ? `⏰ ${toBn(r.remaining)}! ${text}` : text;
+    }
+
+    function startMarketLoop() {
+      if (marketTimer) clearInterval(marketTimer);
+      marketTimer = setInterval(tickMarket, state.speed === 'fast' ? 500 : 1000);
+    }
+
+    /* ================================
+       5. UI & Secondary Panels
+    ================================= */
+    function updateUI() {
+      renderLive();
+      document.getElementById('kpi-points').textContent = toBn(state.points, 2);
+      document.getElementById('chart-points').textContent = toBn(state.points, 2);
+      const diffStart = state.points - 100;
+      document.getElementById('kpi-points-sub').textContent = `পরিবর্তন: ${diffStart >= 0 ? '+' : ''}${toBn(diffStart, 2)}`;
+
+      document.getElementById('kpi-rate').textContent = toBn(state.currentRate, 2);
+      const rDiff = state.currentRate - state.prevRate;
+      document.getElementById('kpi-rate-diff').textContent = `পরিবর্তন: ${rDiff > 0 ? '+' : ''}${toBn(rDiff, 2)}`;
+
+      let tText = '● স্থির', tClass = 'trend-chip trend-flat';
+      if (rDiff > 0.001) { tText = '▲ বাড়ছে'; tClass = 'trend-chip trend-up'; }
+      else if (rDiff < -0.001) { tText = '▼ কমছে'; tClass = 'trend-chip trend-down'; }
+
+      const kTrend = document.getElementById('kpi-trend');
+      const cTrend = document.getElementById('chart-trend-badge');
+      kTrend.textContent = tText; kTrend.className = tClass;
+      cTrend.textContent = tText; cTrend.className = tClass;
+
+      const decided = state.totalWins + state.totalLosses;
+      const winPct = decided > 0 ? Math.round((state.totalWins / decided) * 100) : 0;
+      document.getElementById('kpi-winrate').textContent = `${toBn(winPct)}%`;
+      document.getElementById('kpi-wl').textContent = `জয় ${toBn(state.totalWins)} • হার ${toBn(state.totalLosses)}`;
+
+      document.getElementById('kpi-streak').textContent = toBn(state.winStreak);
+      document.getElementById('kpi-peak').textContent = `সেরা: ${toBn(state.highestPoints, 2)}`;
+
+      setTyped('amount-display', state.amount);
+      document.getElementById('potential-win').textContent = toBn(state.amount * 1.9, 2);
+      setTyped('duration-display', state.duration);
+
+      const roundBox = document.getElementById('round-box');
+      const btnUp = document.getElementById('btn-up');
+      const btnDown = document.getElementById('btn-down');
+
+      if (state.activeRound) {
+        const r = state.activeRound;
+        roundBox.classList.add('active');
+        btnUp.disabled = true;
+        btnDown.disabled = true;
+        const dirEl = document.getElementById('round-dir-label');
+        dirEl.textContent = r.direction === 'up' ? '▲ বাড়বে' : '▼ কমবে';
+        dirEl.style.color = r.direction === 'up' ? 'var(--emerald)' : 'var(--rose)';
+        document.getElementById('round-entry').textContent = toBn(r.entryRate, 2);
+        document.getElementById('round-stake').textContent = toBn(r.stake);
+        document.getElementById('round-left').textContent = `${toBn(r.remaining)} সে.`;
+        document.getElementById('round-progress').style.width = `${Math.max(0, (r.remaining / r.duration) * 100)}%`;
+
+        const chip = document.getElementById('round-status-chip');
+        if (state.currentRate === r.entryRate) {
+          chip.textContent = 'সমান'; chip.className = 'trend-chip trend-flat';
+        } else if (
+          (r.direction === 'up' && state.currentRate > r.entryRate) ||
+          (r.direction === 'down' && state.currentRate < r.entryRate)
+        ) {
+          chip.textContent = 'জিতছেন!'; chip.className = 'trend-chip trend-up';
+        } else {
+          chip.textContent = 'হারছেন!'; chip.className = 'trend-chip trend-down';
+        }
+      } else {
+        roundBox.classList.remove('active');
+        btnUp.disabled = false;
+        btnDown.disabled = false;
+      }
+    }
+
+    function renderLeaderboard() {
+      const players = [
+        ...MOCK_PLAYERS,
+        { name: 'আপনি (আপনার নাম)', points: state.points, isUser: true },
+      ].sort((a, b) => b.points - a.points);
+
+      document.getElementById('leaderboard-list').innerHTML = players
+        .map((p, idx) => {
+          const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : toBn(idx + 1);
+          return `
+            <div class="leader-item ${p.isUser ? 'is-user' : ''}">
+              <div class="leader-left">
+                <span class="rank-badge">${medal}</span>
+                <span style="font-weight:${p.isUser ? '700' : '600'}; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${p.name}</span>
+              </div>
+              <span class="leader-pts">${toBn(p.points, 2)}</span>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function renderHistory() {
+      const tbody = document.getElementById('history-tbody');
+      const empty = document.getElementById('history-empty');
+      document.getElementById('history-count').textContent = `${toBn(state.totalGames)}টি রাউন্ড`;
+      if (state.history.length === 0) {
+        tbody.innerHTML = '';
+        empty.style.display = 'block';
+        return;
+      }
+      empty.style.display = 'none';
+      tbody.innerHTML = state.history.map((h) => {
+        const dirHtml = h.direction === 'up' ? '<span class="c-win">▲ বাড়বে</span>' : '<span class="c-lose">▼ কমবে</span>';
+        const resClass = h.result === 'win' ? 'c-win' : h.result === 'lose' ? 'c-lose' : 'c-tie';
+        return `
+          <tr>
+            <td>${toBn(h.roundNo)}</td>
+            <td>${dirHtml}</td>
+            <td>${toBn(h.entryRate, 2)} → ${toBn(h.exitRate, 2)}</td>
+            <td>${toBn(h.stake)}</td>
+            <td class="text-right ${resClass}">${h.deltaText}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderBadges() {
+      const badges = [
+        { emoji: '🏆', title: 'প্রথম জয়', desc: '১টি রাউন্ড জিতুন', ok: state.totalWins >= 1 },
+        { emoji: '🔥', title: 'হ্যাটট্রিক', desc: 'টানা ৩টি জয়', ok: state.bestStreak >= 3 },
+        { emoji: '⚡', title: 'সাহসী বাজি', desc: '২৫+ পয়েন্টের বাজি', ok: state.maxStakePlaced >= 25 },
+        { emoji: '💎', title: 'বাজার গুরু', desc: '১০টি রাউন্ড খেলুন', ok: state.totalGames >= 10 },
+      ];
+      badges.forEach((b) => {
+        const done = state.claimed.includes(b.title);
+        b.ready = !done && b.ok;
+        b.at = b.title;
+        if (b.ready) b.desc = '👆 ক্লিক করে +২ নিন';
+        else if (!done) b.desc += ' · +২';
+        b.doneText = '✅ +২ পেয়েছেন';
+        b.ok = done;
+      });
+      STEPS.forEach((step) => {
+        const done = state.claimed.includes(step.at);
+        const ready = !done && state.highestPoints >= step.at;
+        badges.push({
+          emoji: step.emoji,
+          title: `${toBn(step.at)} পয়েন্ট`,
+          desc: ready ? `👆 ক্লিক করে +${toBn(step.reward)} নিন` : `পুরস্কার +${toBn(step.reward)} পয়েন্ট`,
+          doneText: `✅ +${toBn(step.reward)} পেয়েছেন`,
+          ok: done,
+          ready,
+          at: step.at,
+        });
+      });
+      const count = badges.filter((b) => b.ok).length;
+      document.getElementById('badge-count').textContent = `${toBn(count)} / ${toBn(badges.length)} আনলক`;
+      document.getElementById('badge-progress-bar').style.width = `${(count / badges.length) * 100}%`;
+      document.getElementById('badges-grid').innerHTML = badges.map((b) => `
+        <div class="badge-item ${b.ok ? 'unlocked' : ''} ${b.ready ? 'ready' : ''}" ${b.ready ? `role="button" tabindex="0" onclick="claimStep(${typeof b.at === 'string' ? `'${b.at}'` : b.at})" onkeydown="if(event.key==='Enter')this.click()"` : ''}>
+          <span class="badge-emoji">${b.emoji}</span>
+          <div>
+            <div class="badge-title">${b.title}</div>
+            <div class="badge-desc">${b.ok ? (b.doneText || '✅ আনলকড') : b.desc}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function dayKey(offset = 0) {
+      const d = new Date();
+      d.setDate(d.getDate() + offset);
+      return d.toDateString();
+    }
+
+    function today() {
+      const d = state.daily;
+      if (d.date !== dayKey()) Object.assign(d, { date: dayKey(), rounds: 0, mission: false });
+      return d;
+    }
+
+    function addReward(n, text) {
+      state.points = Number((state.points + n).toFixed(2));
+      state.highestPoints = Math.max(state.highestPoints, state.points);
+      playSound('win');
+      showBanner(`${text} +${toBn(n)} পয়েন্ট!`, 'win');
+      saveState();
+      updateUI();
+      renderSecondaryPanels();
+    }
+
+    function claimGift() {
+      const d = today();
+      if (d.giftDate === dayKey()) return;
+      d.streak = d.giftDate === dayKey(-1) ? d.streak + 1 : 1;
+      d.giftDate = dayKey();
+      const week = d.streak % 7 === 0;
+      addReward(week ? 10 : 2, week ? '🎉 টানা ৭ দিনের বোনাস!' : '🎁 আজকের উপহার!');
+    }
+
+    function claimMission() {
+      const d = today();
+      if (d.mission || d.rounds < 3) return;
+      d.mission = true;
+      addReward(3, '🎯 মিশন সম্পন্ন!');
+    }
+
+    function renderDaily() {
+      const d = today();
+      const got = d.giftDate === dayKey();
+      const alive = got || d.giftDate === dayKey(-1);
+      const streak = alive ? d.streak : 0;
+      const gift = document.getElementById('gift-btn');
+      gift.disabled = got;
+      gift.textContent = got
+        ? `✅ উপহার নেওয়া হয়েছে · টানা ${toBn(streak)} দিন`
+        : `🎁 আজকের উপহার নিন +${toBn((streak + 1) % 7 === 0 ? 10 : 2)}`;
+      const m = document.getElementById('mission-btn');
+      m.disabled = d.mission || d.rounds < 3;
+      m.textContent = d.mission
+        ? '✅ আজকের মিশন সম্পন্ন'
+        : `🎯 ৩টি রাউন্ড খেলুন (${toBn(Math.min(d.rounds, 3))}/৩) · +৩`;
+    }
+
+    function claimStep(at) {
+      const basic = {
+        'প্রথম জয়': state.totalWins >= 1,
+        'হ্যাটট্রিক': state.bestStreak >= 3,
+        'সাহসী বাজি': state.maxStakePlaced >= 25,
+        'বাজার গুরু': state.totalGames >= 10,
+      };
+      const step = basic[at] ? { reward: 2 } : STEPS.find((x) => x.at === at && state.highestPoints >= at);
+      if (!step || state.claimed.includes(at)) return;
+      state.claimed.push(at);
+      state.points = Number((state.points + step.reward).toFixed(2));
+      state.highestPoints = Math.max(state.highestPoints, state.points);
+      playSound('win');
+      showBanner(`🎁 +${toBn(step.reward)} পয়েন্ট পুরস্কার পেলেন!`, 'win');
+      saveState();
+      updateUI();
+      renderSecondaryPanels();
+    }
+
+    function renderSecondaryPanels() {
+      renderLeaderboard();
+      renderHistory();
+      renderBadges();
+      renderDaily();
+    }
+
+    /* ================================
+       6. Bulletproof HTML5 Canvas Chart
+    ================================= */
+    const canvas = document.getElementById('market-chart');
+    const ctx = canvas.getContext('2d');
+    let canvasW = 320;
+    let canvasH = 260;
+
+    function resizeCanvas() {
+      const wrap = document.getElementById('canvas-wrap') || canvas.parentElement;
+      if (!wrap) return;
+      const rect = wrap.getBoundingClientRect();
+      const w = Math.max(100, Math.round(rect.width || wrap.clientWidth || 320));
+      const h = Math.max(120, Math.round(rect.height || wrap.clientHeight || 260));
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      canvasW = w;
+      canvasH = h;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    let lavaTip = null;
+    const drops = [];
+    const lavaCanvas = document.createElement('canvas');
+    lavaCanvas.style.cssText = 'position:absolute;pointer-events:none;';
+
+    function animateLava() {
+      requestAnimationFrame(animateLava);
+      if (!lavaTip) return;
+      if (!lavaCanvas.parentElement) {
+        canvas.parentElement.style.position = 'relative';
+        canvas.parentElement.appendChild(lavaCanvas);
+      }
+      if (lavaCanvas.width !== canvasW || lavaCanvas.height !== canvasH) {
+        lavaCanvas.width = canvasW;
+        lavaCanvas.height = canvasH;
+      }
+      lavaCanvas.style.left = `${canvas.offsetLeft}px`;
+      lavaCanvas.style.top = `${canvas.offsetTop}px`;
+      lavaCanvas.style.width = `${canvas.offsetWidth}px`;
+      lavaCanvas.style.height = `${canvas.offsetHeight}px`;
+
+      const g = lavaCanvas.getContext('2d');
+      g.clearRect(0, 0, canvasW, canvasH);
+      if (drops.length < 45) {
+        drops.push({ x: lavaTip.x, y: lavaTip.y, vx: (Math.random() - 0.65) * 2.2, vy: -Math.random() * 2.4, life: 1, size: 1 + Math.random() * 2.6 });
+      }
+      for (let i = drops.length - 1; i >= 0; i--) {
+        const d = drops[i];
+        d.x += d.vx;
+        d.y += d.vy;
+        d.vy += 0.09;
+        d.life -= 0.022;
+        if (d.life <= 0) { drops.splice(i, 1); continue; }
+        g.globalAlpha = d.life;
+        g.fillStyle = d.life > 0.65 ? '#ffe566' : d.life > 0.35 ? '#ff7a00' : '#d62800';
+        g.beginPath();
+        g.arc(d.x, d.y, d.size * d.life + 0.5, 0, Math.PI * 2);
+        g.fill();
+      }
+      g.globalAlpha = 1;
+    }
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(animateLava);
+
+    function drawChart() {
+      const w = canvasW;
+      const h = canvasH;
+      if (!ctx || w <= 0 || h <= 0) return;
+
+      const css = getComputedStyle(document.documentElement);
+      const gridColor = css.getPropertyValue('--chart-grid').trim() || 'rgba(148,163,184,0.14)';
+      const lineColor = css.getPropertyValue('--chart-line').trim() || '#ffb703';
+      const glowColor = css.getPropertyValue('--chart-glow').trim() || 'rgba(255,183,3,0.5)';
+      const fillTop = css.getPropertyValue('--chart-fill-top').trim() || 'rgba(255,183,3,0.28)';
+      const fillBottom = css.getPropertyValue('--chart-fill-bottom').trim() || 'rgba(255,183,3,0.02)';
+      const labelColor = css.getPropertyValue('--chart-label').trim() || '#cbd5e1';
+
+      ctx.clearRect(0, 0, w, h);
+
+      const data = state.rateHistory;
+      if (!data || data.length < 2) return;
+
+      const padL = 12;
+      const padR = 56;
+      const padT = 18;
+      const padB = 18;
+      const plotW = Math.max(40, w - padL - padR);
+      const plotH = Math.max(40, h - padT - padB);
+
+      let minVal = Math.min(...data);
+      let maxVal = Math.max(...data);
+      if (state.activeRound) {
+        minVal = Math.min(minVal, state.activeRound.entryRate);
+        maxVal = Math.max(maxVal, state.activeRound.entryRate);
+      }
+      const pad = Math.max(0.18, (maxVal - minVal) * 0.22);
+      minVal -= pad;
+      maxVal += pad;
+      const range = maxVal - minVal || 1;
+
+      const getX = (i) => padL + (i / (data.length - 1)) * plotW;
+      const getY = (val) => padT + plotH - ((val - minVal) / range) * plotH;
+
+      ctx.font = '600 11.5px "Hind Siliguri", system-ui, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+
+      const steps = 4;
+      for (let i = 0; i <= steps; i++) {
+        const val = minVal + (range * (steps - i)) / steps;
+        const y = padT + (plotH * i) / steps;
+        ctx.strokeStyle = gridColor;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(padL, y);
+        ctx.lineTo(w - padR + 4, y);
+        ctx.stroke();
+
+        ctx.fillStyle = labelColor;
+        ctx.fillText(toBn(val, 2), w - padR + 8, y);
+      }
+
+      if (state.activeRound) {
+        const entryY = getY(state.activeRound.entryRate);
+        const liveY = getY(state.currentRate);
+        const isWinning =
+          (state.activeRound.direction === 'up' && state.currentRate >= state.activeRound.entryRate) ||
+          (state.activeRound.direction === 'down' && state.currentRate <= state.activeRound.entryRate);
+
+        ctx.fillStyle = isWinning ? 'rgba(34, 197, 94, 0.14)' : 'rgba(239, 68, 68, 0.14)';
+        ctx.fillRect(padL, Math.min(entryY, liveY), plotW, Math.max(2, Math.abs(liveY - entryY)));
+
+        ctx.save();
+        ctx.setLineDash([6, 4]);
+        ctx.strokeStyle = isWinning ? '#22c55e' : '#ef4444';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(padL, entryY);
+        ctx.lineTo(padL + plotW, entryY);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      if (state.chartType === 'line') {
+        const grad = ctx.createLinearGradient(0, padT, 0, padT + plotH);
+        grad.addColorStop(0, fillTop);
+        grad.addColorStop(1, fillBottom);
+
+        ctx.beginPath();
+        ctx.moveTo(getX(0), padT + plotH);
+        for (let i = 0; i < data.length; i++) {
+          ctx.lineTo(getX(i), getY(data[i]));
+        }
+        ctx.lineTo(getX(data.length - 1), padT + plotH);
+        ctx.closePath();
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        ctx.save();
+        ctx.beginPath();
+        for (let i = 0; i < data.length; i++) {
+          const x = getX(i);
+          const y = getY(data[i]);
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.lineJoin = 'round';
+        ctx.lineCap = 'round';
+        [['#d62800', 7, 18], ['#ff7a00', 4, 8], ['#ffe566', 1.6, 0]].forEach(([color, width, blur]) => {
+          ctx.strokeStyle = color;
+          ctx.lineWidth = width;
+          ctx.shadowColor = '#ff4500';
+          ctx.shadowBlur = blur;
+          ctx.stroke();
+        });
+        ctx.restore();
+      } else if (state.chartType === 'candle') {
+        const barW = Math.max(4, (plotW / data.length) * 0.62);
+        for (let i = 1; i < data.length; i++) {
+          const open = data[i - 1];
+          const close = data[i];
+          const up = close >= open;
+          const color = up ? '#22c55e' : '#ef4444';
+          const x = getX(i);
+          const yOpen = getY(open);
+          const yClose = getY(close);
+          ctx.strokeStyle = color;
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(x, getY(Math.max(open, close) + 0.04));
+          ctx.lineTo(x, getY(Math.min(open, close) - 0.04));
+          ctx.stroke();
+
+          ctx.fillStyle = color;
+          ctx.fillRect(x - barW / 2, Math.min(yOpen, yClose), barW, Math.max(3, Math.abs(yClose - yOpen)));
+        }
+      } else if (state.chartType === 'bar') {
+        const barW = Math.max(3, (plotW / data.length) * 0.68);
+        for (let i = 0; i < data.length; i++) {
+          const prev = i > 0 ? data[i - 1] : data[i];
+          const up = data[i] >= prev;
+          const x = getX(i) - barW / 2;
+          const y = getY(data[i]);
+          ctx.fillStyle = up ? 'rgba(52, 211, 153, 0.78)' : 'rgba(251, 113, 133, 0.78)';
+          ctx.fillRect(x, y, barW, Math.max(2, padT + plotH - y));
+        }
+      }
+
+      const lastX = getX(data.length - 1);
+      const lastY = getY(data[data.length - 1]);
+      lavaTip = { x: lastX, y: lastY };
+      ctx.beginPath();
+      ctx.arc(lastX, lastY, 5.5, 0, Math.PI * 2);
+      ctx.fillStyle = lineColor;
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = state.theme === 'light' ? '#ffffff' : '#07101f';
+      ctx.stroke();
+
+      ctx.fillStyle = lineColor;
+      ctx.beginPath();
+      ctx.roundRect(w - padR + 5, lastY - 10, 48, 20, 5);
+      ctx.fill();
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '700 10.5px "Hind Siliguri", system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(toBn(state.currentRate, 2), w - padR + 29, lastY + 0.5);
+    }
+
+    /* ================================
+       7. Drag Resizers & Init
+    ================================= */
+    function initDragResizers() {
+      const chHandle = document.getElementById('chart-resize-handle');
+      let chDragging = false, chStartY = 0, chStartH = 260;
+
+      const onChMove = (y) => {
+        if (!chDragging) return;
+        const nextH = Math.max(180, Math.min(520, Math.round(chStartH + (y - chStartY))));
+        state.chartHeight = nextH;
+        document.documentElement.style.setProperty('--chart-height', `${nextH}px`);
+        document.getElementById('chart-height-label').textContent = `${toBn(nextH)}px`;
+        document.getElementById('chart-height-slider').value = nextH;
+        resizeCanvas();
+        drawChart();
+      };
+      const stopChDrag = () => {
+        if (!chDragging) return;
+        chDragging = false;
+        chHandle.classList.remove('dragging');
+        saveState();
+      };
+
+      chHandle.addEventListener('mousedown', (e) => {
+        chDragging = true; chStartY = e.clientY; chStartH = state.chartHeight;
+        chHandle.classList.add('dragging'); e.preventDefault();
+      });
+      chHandle.addEventListener('touchstart', (e) => {
+        chDragging = true; chStartY = e.touches[0].clientY; chStartH = state.chartHeight;
+        chHandle.classList.add('dragging');
+      }, { passive: true });
+      window.addEventListener('mousemove', (e) => onChMove(e.clientY));
+      window.addEventListener('touchmove', (e) => { if (chDragging) onChMove(e.touches[0].clientY); }, { passive: true });
+      window.addEventListener('mouseup', stopChDrag);
+      window.addEventListener('touchend', stopChDrag);
+
+      const splitHandle = document.getElementById('split-divider');
+      const mainGrid = document.getElementById('main-grid');
+      let spDragging = false;
+
+      const onSpMove = (x) => {
+        if (!spDragging || !mainGrid) return;
+        const rect = mainGrid.getBoundingClientRect();
+        if (!rect.width) return;
+        const pct = Math.max(42, Math.min(78, Math.round(((x - rect.left) / rect.width) * 100)));
+        state.splitPct = pct;
+        document.documentElement.style.setProperty('--split-left', `${pct}fr`);
+        document.documentElement.style.setProperty('--split-right', `${100 - pct}fr`);
+        resizeCanvas();
+        drawChart();
+      };
+      const stopSpDrag = () => {
+        if (!spDragging) return;
+        spDragging = false;
+        splitHandle.classList.remove('dragging');
+        saveState();
+      };
+
+      splitHandle.addEventListener('mousedown', (e) => {
+        spDragging = true; splitHandle.classList.add('dragging'); e.preventDefault();
+      });
+      window.addEventListener('mousemove', (e) => onSpMove(e.clientX));
+      window.addEventListener('mouseup', stopSpDrag);
+
+      if (window.ResizeObserver) {
+        const ro = new ResizeObserver(() => {
+          resizeCanvas();
+          drawChart();
+        });
+        const wrap = document.getElementById('canvas-wrap');
+        if (wrap) ro.observe(wrap);
+      }
+      window.addEventListener('resize', () => {
+        resizeCanvas();
+        drawChart();
+      });
+    }
+
+    window.mouPoints = {
+      get: () => state.points,
+      add(n) {
+        state.points = Number((state.points + n).toFixed(2));
+        state.highestPoints = Math.max(state.highestPoints, state.points);
+        saveState(); updateUI(); renderSecondaryPanels();
+      }
+    };
+
+    function init() {
+      loadState();
+      seedRateHistory();
+      applyAllStyles();
+      document.getElementById('sound-icon').textContent = state.soundEnabled ? '🔊' : '🔇';
+      document.getElementById('speed-normal').classList.toggle('active', state.speed === 'normal');
+      document.getElementById('speed-fast').classList.toggle('active', state.speed === 'fast');
+      updateUI();
+      renderSecondaryPanels();
+      resizeCanvas();
+      drawChart();
+      initDragResizers();
+      startMarketLoop();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  </script>
+<div id="ludo" hidden>
+<div class="lu-head"><button type="button" class="lu-title">মৌ বাজার ⇄</button> <button type="button" id="lu-again" aria-label="নতুন করে খেলোয়াড় বাছুন">⟲</button> <button type="button" id="lu-names-open" aria-label="নাম লিখুন">✏️</button> <button type="button" id="lu-style" aria-label="গুটির ডিজাইন বদলান">🎨</button> <button type="button" id="lu-sound">🔊</button> <button type="button" id="lu-giveup" hidden aria-label="হার মানি">🏳️</button></div>
+<div id="lu-msg" aria-live="polite"></div>
+<span id="lu-clock" hidden></span>
+<div id="lu-ask" role="dialog" aria-label="নতুন খেলা" hidden><div><p>নতুন করে খেলা শুরু করবেন?<br><small>চলতি খেলার ফি ফেরত আসবে না।</small></p><button type="button" id="lu-yes">হ্যাঁ</button><button type="button" id="lu-no">না</button></div></div>
+<div id="lu-net" hidden>
+<p id="lu-net-msg" role="status"></p>
+<div id="lu-net-form"><label>⭐ <b id="lu-bal"></b> পয়েন্ট। খেলার ফি: <select id="lu-fee"><option value="0">ফ্রি</option><option value="5">৫</option><option value="10" selected>১০</option><option value="20">২০</option></select></label><br><label>কয় জন খেলবেন? <select id="lu-size"><option value="2">২ জন</option><option value="3">৩ জন</option><option value="4">৪ জন</option></select></label><br>
+<button type="button" id="lu-make">👫 বন্ধুদের জন্য রুম বানান</button><br>
+<input id="lu-code" inputmode="numeric" maxlength="6" placeholder="রুম কোড" aria-label="রুম কোড"> <button type="button" id="lu-join">যোগ দিন</button><br>
+<button type="button" id="lu-find">🔍 খেলোয়াড় খুঁজুন</button></div>
+<button type="button" id="lu-net-close">ফিরে যান</button></div>
+<div id="lu-whobox" role="dialog" aria-label="কে হার মানবেন" hidden><div><p>কে হার মানবেন?</p><div id="lu-who"></div><button type="button" id="lu-who-no">বাতিল</button></div></div>
+<div id="lu-allnames" role="dialog" aria-label="খেলোয়াড়দের নাম" hidden><div><p>খেলোয়াড়দের নাম</p><div id="lu-fields"></div><button type="button" id="lu-all-ok">সেভ</button><button type="button" id="lu-all-no">বাতিল</button></div></div>
+<div id="lu-namebox" role="dialog" aria-label="খেলোয়াড়ের নাম" hidden><div><label>খেলোয়াড়ের নাম<br><input id="lu-name-in" maxlength="12"></label><br><button type="button" id="lu-name-ok">সেভ</button><button type="button" id="lu-name-no">বাতিল</button></div></div>
+<div id="lu-panel" hidden><div><b>গুটি</b><br><button type="button" data-g="0">📍 পিন</button><button type="button" data-g="1">♟️ পন</button><button type="button" data-g="2">💎 হীরা</button><button type="button" data-g="3">❤️ হার্ট</button></div><div><b>বোর্ড</b><br><button type="button" data-bd="0">ক্লাসিক</button><button type="button" data-bd="1">নাইট</button><button type="button" data-bd="2">কাঠ</button><button type="button" data-bd="3">সবুজ</button><button type="button" data-bd="4">গোলাপি</button></div><button type="button" id="lu-close">ঠিক আছে</button></div>
+<div id="lu-pick"><button type="button" data-n="1"><span class="lu-ic"><svg viewBox="0 0 64 44" aria-hidden="true"><rect width="64" height="44" rx="10" fill="#eef2ff"/><g transform="translate(7 9)" fill="#2563eb" stroke="#fff" stroke-width="1.5"><circle cx="12" cy="7" r="6"/><path d="M1 28v-3c0-6 5-10 11-10s11 4 11 10v3z"/></g><g transform="translate(33 11)"><rect x="1" y="1" width="23" height="16" rx="2.5" fill="#334155" stroke="#fff" stroke-width="1.5"/><rect x="3.5" y="3.5" width="18" height="11" rx="1" fill="#60a5fa"/><rect x="9.5" y="17" width="6" height="4" fill="#334155"/><rect x="6" y="21" width="13" height="2.5" rx="1.2" fill="#334155"/></g></svg></span></button><button type="button" data-n="multi"><span class="lu-ic"><svg viewBox="0 0 64 44" aria-hidden="true"><rect width="64" height="44" rx="10" fill="#eef2ff"/><g transform="translate(11 9)" fill="#2563eb" stroke="#fff" stroke-width="1.5"><circle cx="12" cy="7" r="6"/><path d="M1 28v-3c0-6 5-10 11-10s11 4 11 10v3z"/></g><g transform="translate(29 9)" fill="#dc2626" stroke="#fff" stroke-width="1.5"><circle cx="12" cy="7" r="6"/><path d="M1 28v-3c0-6 5-10 11-10s11 4 11 10v3z"/></g></svg></span></button><button type="button" class="lu-multi" data-n="2"><span class="lu-ic"><svg viewBox="0 0 64 44" aria-hidden="true"><rect width="64" height="44" rx="10" fill="#eef2ff"/><g transform="translate(11 9)" fill="#2563eb" stroke="#fff" stroke-width="1.5"><circle cx="12" cy="7" r="6"/><path d="M1 28v-3c0-6 5-10 11-10s11 4 11 10v3z"/></g><g transform="translate(29 9)" fill="#dc2626" stroke="#fff" stroke-width="1.5"><circle cx="12" cy="7" r="6"/><path d="M1 28v-3c0-6 5-10 11-10s11 4 11 10v3z"/></g></svg></span></button><button type="button" class="lu-multi" data-n="3"><span class="lu-ic"><svg viewBox="0 0 64 44" aria-hidden="true"><rect width="64" height="44" rx="10" fill="#eef2ff"/><g transform="translate(5 6)" fill="#2563eb" stroke="#fff" stroke-width="1.5"><circle cx="12" cy="7" r="6"/><path d="M1 28v-3c0-6 5-10 11-10s11 4 11 10v3z"/></g><g transform="translate(35 6)" fill="#16a34a" stroke="#fff" stroke-width="1.5"><circle cx="12" cy="7" r="6"/><path d="M1 28v-3c0-6 5-10 11-10s11 4 11 10v3z"/></g><g transform="translate(20 11)" fill="#dc2626" stroke="#fff" stroke-width="1.5"><circle cx="12" cy="7" r="6"/><path d="M1 28v-3c0-6 5-10 11-10s11 4 11 10v3z"/></g></svg></span></button><button type="button" class="lu-multi" data-n="4"><span class="lu-ic"><svg viewBox="0 0 64 44" aria-hidden="true"><rect width="64" height="44" rx="10" fill="#eef2ff"/><g transform="translate(9 2)" fill="#2563eb" stroke="#fff" stroke-width="1.5"><circle cx="12" cy="7" r="6"/><path d="M1 28v-3c0-6 5-10 11-10s11 4 11 10v3z"/></g><g transform="translate(31 2)" fill="#dc2626" stroke="#fff" stroke-width="1.5"><circle cx="12" cy="7" r="6"/><path d="M1 28v-3c0-6 5-10 11-10s11 4 11 10v3z"/></g><g transform="translate(1 13)" fill="#16a34a" stroke="#fff" stroke-width="1.5"><circle cx="12" cy="7" r="6"/><path d="M1 28v-3c0-6 5-10 11-10s11 4 11 10v3z"/></g><g transform="translate(39 13)" fill="#d97706" stroke="#fff" stroke-width="1.5"><circle cx="12" cy="7" r="6"/><path d="M1 28v-3c0-6 5-10 11-10s11 4 11 10v3z"/></g></svg></span></button><button type="button" class="lu-multi" data-n="team"><span class="lu-ic"><svg viewBox="0 0 64 44" aria-hidden="true"><rect width="64" height="44" rx="10" fill="#eef2ff"/><g transform="translate(0 4)" fill="#2563eb" stroke="#fff" stroke-width="1.5"><circle cx="12" cy="7" r="6"/><path d="M1 28v-3c0-6 5-10 11-10s11 4 11 10v3z"/></g><g transform="translate(7 13)" fill="#2563eb" stroke="#fff" stroke-width="1.5"><circle cx="12" cy="7" r="6"/><path d="M1 28v-3c0-6 5-10 11-10s11 4 11 10v3z"/></g><g transform="translate(40 4)" fill="#dc2626" stroke="#fff" stroke-width="1.5"><circle cx="12" cy="7" r="6"/><path d="M1 28v-3c0-6 5-10 11-10s11 4 11 10v3z"/></g><g transform="translate(33 13)" fill="#dc2626" stroke="#fff" stroke-width="1.5"><circle cx="12" cy="7" r="6"/><path d="M1 28v-3c0-6 5-10 11-10s11 4 11 10v3z"/></g></svg></span></button><button type="button" id="lu-online">🌐</button><button type="button" class="lu-bot" data-n="c2"><span class="lu-ic"><svg viewBox="0 0 64 44" aria-hidden="true"><rect width="64" height="44" rx="10" fill="#eef2ff"/><g transform="translate(11 9)" fill="#2563eb" stroke="#fff" stroke-width="1.5"><circle cx="12" cy="7" r="6"/><path d="M1 28v-3c0-6 5-10 11-10s11 4 11 10v3z"/></g><g transform="translate(29 9)" fill="#dc2626" stroke="#fff" stroke-width="1.5"><circle cx="12" cy="7" r="6"/><path d="M1 28v-3c0-6 5-10 11-10s11 4 11 10v3z"/></g></svg></span></button><button type="button" class="lu-bot" data-n="c3"><span class="lu-ic"><svg viewBox="0 0 64 44" aria-hidden="true"><rect width="64" height="44" rx="10" fill="#eef2ff"/><g transform="translate(5 6)" fill="#2563eb" stroke="#fff" stroke-width="1.5"><circle cx="12" cy="7" r="6"/><path d="M1 28v-3c0-6 5-10 11-10s11 4 11 10v3z"/></g><g transform="translate(35 6)" fill="#16a34a" stroke="#fff" stroke-width="1.5"><circle cx="12" cy="7" r="6"/><path d="M1 28v-3c0-6 5-10 11-10s11 4 11 10v3z"/></g><g transform="translate(20 11)" fill="#dc2626" stroke="#fff" stroke-width="1.5"><circle cx="12" cy="7" r="6"/><path d="M1 28v-3c0-6 5-10 11-10s11 4 11 10v3z"/></g></svg></span></button><button type="button" class="lu-bot" data-n="c4"><span class="lu-ic"><svg viewBox="0 0 64 44" aria-hidden="true"><rect width="64" height="44" rx="10" fill="#eef2ff"/><g transform="translate(9 2)" fill="#2563eb" stroke="#fff" stroke-width="1.5"><circle cx="12" cy="7" r="6"/><path d="M1 28v-3c0-6 5-10 11-10s11 4 11 10v3z"/></g><g transform="translate(31 2)" fill="#dc2626" stroke="#fff" stroke-width="1.5"><circle cx="12" cy="7" r="6"/><path d="M1 28v-3c0-6 5-10 11-10s11 4 11 10v3z"/></g><g transform="translate(1 13)" fill="#16a34a" stroke="#fff" stroke-width="1.5"><circle cx="12" cy="7" r="6"/><path d="M1 28v-3c0-6 5-10 11-10s11 4 11 10v3z"/></g><g transform="translate(39 13)" fill="#d97706" stroke="#fff" stroke-width="1.5"><circle cx="12" cy="7" r="6"/><path d="M1 28v-3c0-6 5-10 11-10s11 4 11 10v3z"/></g></svg></span></button><button type="button" class="lu-bot" data-n="back"></button><button type="button" class="lu-multi" data-n="back"></button></div>
+<div id="lu-top" class="lu-slot"></div>
+<div class="lu-wrap"><div id="lu-board"></div></div>
+<div id="lu-bot" class="lu-slot">
+<button type="button" id="lu-roll" class="die-stage" aria-label="ছক্কা চালুন"><div id="lu-die" class="die"><div class="df df1"><i style="grid-area:2/2"></i></div><div class="df df2"><i style="grid-area:1/1"></i><i style="grid-area:3/3"></i></div><div class="df df3"><i style="grid-area:1/1"></i><i style="grid-area:2/2"></i><i style="grid-area:3/3"></i></div><div class="df df4"><i style="grid-area:1/1"></i><i style="grid-area:1/3"></i><i style="grid-area:3/1"></i><i style="grid-area:3/3"></i></div><div class="df df5"><i style="grid-area:1/1"></i><i style="grid-area:1/3"></i><i style="grid-area:2/2"></i><i style="grid-area:3/1"></i><i style="grid-area:3/3"></i></div><div class="df df6"><i style="grid-area:1/1"></i><i style="grid-area:1/3"></i><i style="grid-area:2/1"></i><i style="grid-area:2/3"></i><i style="grid-area:3/1"></i><i style="grid-area:3/3"></i></div></div><div class="die-shadow"></div></button>
+</div>
+</div>
+<style>
+#ludo{position:fixed;inset:0;z-index:9999;background:radial-gradient(circle at 50% 35%,#7a4a24,#2b160a);color:#fff;overflow:auto;text-align:center;padding:12px 4px}
+#ludo[hidden]{display:none}
+#lu-giveup[hidden]{display:none}
+#ludo>button,#ludo>div>button{font:inherit;font-weight:700;padding:10px 18px;border:0;border-radius:10px;background:#fde047;color:#1f2937;cursor:pointer;box-shadow:0 4px 0 #a16207}
+#ludo button:disabled{opacity:.5}
+#lu-msg{margin:10px;min-height:1.6em}
+.lu-slot{height:118px;display:flex;width:min(96vw,60vh,500px);margin:auto}
+#ludo button.die-stage{width:120px;height:118px;border:0;cursor:pointer;padding:0;background:none;box-shadow:none;color:inherit}
+#ludo button.die-stage:disabled{opacity:1}
+#lu-die{transform:rotateX(-62deg) rotateY(-10deg)}
+#lu-pick[hidden]{display:none}
+#ludo #lu-pick .lu-bot,#ludo #lu-pick .lu-multi,#ludo #lu-pick.bot button,#ludo #lu-pick.multi button{display:none}
+#ludo #lu-pick.bot .lu-bot,#ludo #lu-pick.multi .lu-multi{display:inline-block}
+#ludo #lu-pick button{vertical-align:top}
+#ludo #lu-pick .lu-ic{display:flex;justify-content:center;align-items:center;gap:2px;margin-bottom:4px}
+#ludo #lu-pick .lu-ic svg{width:48px;height:33px}
+#ludo #lu-pick button{font:inherit;font-weight:700;margin:4px;padding:10px 14px;border:0;border-radius:10px;background:#fff;color:#1f2937}
+#ludo:not([hidden]){display:flex;flex-direction:column;justify-content:safe center;height:100vh;height:100dvh;box-sizing:border-box;padding:4px}
+#ludo>*{flex-shrink:0}
+#ludo #lu-msg{margin:4px}
+#ludo:not([hidden]){justify-content:safe center;padding:110px 4px}
+#ludo .lu-head,#ludo #lu-msg,#ludo #lu-pick{position:absolute;left:0;right:0;margin:0;z-index:3}
+#ludo .lu-head{top:4px}
+#ludo #lu-msg{top:66px}
+#ludo #lu-pick{top:96px}
+#ludo #lu-board{width:min(92vw,calc(100vh - 450px),480px);width:min(92vw,calc(100dvh - 450px),480px)}
+#ludo:not([hidden]){padding:60px 0}
+#ludo .lu-head button{padding:3px 8px;font-size:12px;border-radius:6px;box-shadow:0 2px 0 #a16207}
+#ludo #lu-msg{top:34px;font-size:14px}
+#ludo #lu-pick{top:62px}
+#ludo #lu-board{box-sizing:border-box;border-width:4px;width:min(95vw,calc(100vh - 340px));width:min(95vw,calc(100dvh - 340px));transform:rotateX(16deg)}
+#ludo #lu-board .pc{width:130%;height:215%;transform:translateY(-32%) translateZ(4px) rotateX(-16deg)}
+#lu-board[data-s]:not([data-s="0"]) .pc::before{display:none}
+#lu-board[data-s]:not([data-s="0"]) .pc::after{width:100%;height:auto;aspect-ratio:1;bottom:8%}
+#lu-board[data-s="1"] .pc::after{border-radius:50%;clip-path:none;box-shadow:0 3px 0 #0007,inset 0 0 0 3px #fff9}
+#lu-board[data-s="2"] .pc::after{clip-path:polygon(50% 0,100% 40%,50% 100%,0 40%)}
+#lu-board[data-s="3"] .pc::after{clip-path:polygon(50% 0,63% 34%,100% 37%,71% 61%,81% 98%,50% 77%,19% 98%,29% 61%,0 37%,37% 34%)}
+#lu-board[data-s="4"] .pc::after{clip-path:polygon(0 15%,25% 45%,50% 0,75% 45%,100% 15%,88% 90%,12% 90%)}
+#lu-board .pc.hop{animation:hop 1s ease-in-out infinite alternate;z-index:4}
+@keyframes hop{to{translate:0 -15%}}
+#ludo #lu-board[data-s="5"] .pc::after{border-radius:50%;clip-path:none;box-shadow:0 3px 0 #0007,inset 0 0 0 2px #fff}
+#ludo #lu-board[data-s="5"] .pc::before{content:"🐝";display:block;top:auto;bottom:14%;width:100%;aspect-ratio:1;background:none;box-shadow:none;text-align:center;display:grid;place-items:center;font-size:calc(min(95vw,100vh - 340px)/18);font-size:calc(min(95vw,100dvh - 340px)/18);z-index:2}
+#ludo #lu-board .pc.can{animation:hop 1s ease-in-out infinite alternate}
+#ludo #lu-board .pc.can{transform:translateY(-32%) translateZ(18px) rotateX(-16deg)}
+#ludo #lu-board{transform:none;width:min(99vw,calc(100vh - 360px));width:min(99vw,calc(100dvh - 360px));border-width:2px}
+#ludo #lu-board .pc,#ludo #lu-board .pc.can{width:88%;height:100%;transform:translateZ(3px)}
+#ludo #lu-board .pc.can{transform:translateZ(8px)}
+#ludo #lu-board[data-s="5"] .pc::before{font-size:calc(min(99vw,100dvh - 360px)/24)}
+#ludo:not([hidden]){overflow:hidden}
+#lu-win{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:#0009;overflow:hidden;cursor:pointer}
+#lu-win div{padding:22px 34px;border-radius:18px;background:#fffaf0;border:6px solid;font-size:26px;font-weight:800;color:#1f2937;text-align:center}
+#lu-win div span{display:block;font-size:64px}
+#lu-win i{position:absolute;width:7px;height:7px;border-radius:50%}
+.lu-wrap{perspective:1100px}
+#lu-board{display:grid;grid-template:repeat(15,1fr)/repeat(15,1fr);width:min(92vw,58vh,480px);aspect-ratio:1;margin:auto;background:#fffaf0;border:8px solid #b97a3f;border-radius:10px;transform:rotateX(28deg);transform-style:preserve-3d;box-shadow:0 8px 0 #7c4a1e,0 14px 0 #5b3413,0 28px 30px #000a}
+#lu-board b{box-shadow:inset 0 0 0 .5px #0004}
+#lu-board .yard{box-shadow:inset 0 0 0 14px var(--c),inset 0 0 14px 16px #0004}
+#lu-board .mid{background:conic-gradient(from 45deg,#eab308 25%,#2563eb 0 50%,#dc2626 0 75%,#16a34a 0)}
+#lu-board .pc{z-index:2;position:relative;place-self:center;width:80%;height:135%;padding:0;border:0;background:none;transform-origin:bottom;transform:translateY(-30%) rotateX(-28deg)}
+.pc::before,.pc::after{content:"";position:absolute;left:0;right:0;margin:auto;background:radial-gradient(circle at 35% 25%,#fff 0,var(--c) 35%,#0009 140%),var(--c)}
+.pc::after{bottom:0;width:100%;height:65%;clip-path:polygon(35% 0,65% 0,100% 85%,85% 100%,15% 100%,0 85%)}
+.pc::before{top:0;width:72%;aspect-ratio:1;border-radius:50%;z-index:1;box-shadow:0 2px 3px #0008}
+.pc.can{filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 6px #fff);animation:bob .5s ease-in-out infinite alternate}
+@keyframes bob{to{margin-top:-8px}}
+
+#ludo #lu-board[data-s="6"] .pc{
+  width:112%; height:145%; overflow:visible;
+  transform:translateY(-18%) translateZ(5px); transform-origin:bottom center;
+  filter:drop-shadow(0 3px 3px rgba(0,0,0,.28));
+}
+#ludo #lu-board[data-s="6"] .pc::after{
+  content:""; position:absolute; left:50%; right:auto; bottom:-1%;
+  width:88%; height:auto; aspect-ratio:1; transform:translateX(-50%);
+  border-radius:50%; clip-path:none;
+  background:repeating-conic-gradient(from -8deg,
+    color-mix(in srgb,var(--c),white 25%) 0deg 18deg,
+    color-mix(in srgb,var(--c),black 18%) 18deg 36deg);
+  border:5px solid color-mix(in srgb,var(--c),black 28%);
+  box-shadow:0 7px 0 color-mix(in srgb,var(--c),black 48%),
+    0 10px 13px rgba(0,0,0,.32),inset 0 3px 5px rgba(255,255,255,.35),
+    inset 0 -5px 7px rgba(0,0,0,.24);
+  box-sizing:border-box; z-index:1;
+}
+#ludo #lu-board[data-s="6"] .pc::before{
+  content:""; position:absolute; left:50%; right:auto; top:-13%; margin:0;
+  width:94%; height:auto; aspect-ratio:64/78; transform:translateX(-50%);
+  border:0; border-radius:0; clip-path:none; box-shadow:none;
+  filter:drop-shadow(0 3px 2px rgba(0,0,0,.32)); background-color:transparent;
+  background-image:
+    radial-gradient(ellipse at 37% 30%,rgba(255,255,255,.95) 0 5%,rgba(255,255,255,.5) 5.5% 8%,transparent 8.5%),
+    radial-gradient(circle at 50% 39%,color-mix(in srgb,var(--c),white 22%) 0 20%,color-mix(in srgb,var(--c),black 12%) 21% 25%,color-mix(in srgb,var(--c),black 45%) 26% 28%,transparent 29%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 78'%3E%3Cdefs%3E%3ClinearGradient id='pin' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='.55' stop-color='%23f8fafc'/%3E%3Cstop offset='1' stop-color='%23cbd5e1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M32 3C16.5 3 4 15.5 4 31c0 18.5 22 36 28 43 6-7 28-24.5 28-43C60 15.5 47.5 3 32 3z' fill='url(%23pin)' stroke='%23ffffff' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M32 5C17.5 5 6 16.5 6 31c0 16 18 31 26 40 8-9 26-24 26-40C58 16.5 46.5 5 32 5z' fill='none' stroke='%2394a3b8' stroke-opacity='.45' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:center; background-size:100% 100%; z-index:2;
+}
+#ludo #lu-board[data-s="6"] .pc.can{
+  animation:luPinFloat .65s ease-in-out infinite alternate;
+  filter:drop-shadow(0 0 5px rgba(255,255,255,.9)) drop-shadow(0 4px 4px rgba(0,0,0,.35));
+  z-index:6;
+}
+#ludo #lu-board[data-s="6"] .pc.can::after{
+  animation:luSpin 2.2s linear infinite;
+  box-shadow:0 7px 0 color-mix(in srgb,var(--c),black 48%),0 0 0 3px rgba(255,255,255,.55),
+    0 0 12px color-mix(in srgb,var(--c),white 20%);
+}
+@keyframes luPinFloat{
+  from{transform:translateY(-18%) translateZ(5px)}
+  to{transform:translateY(-25%) translateZ(12px)}
+}
+@keyframes luSpin{from{rotate:0deg}to{rotate:360deg}}
+
+#ludo #lu-board[data-s="6"] button.pc,
+#ludo #lu-board[data-s="6"] button.pc.can{
+  position:relative !important;
+  width:78% !important;
+  height:100% !important;
+  margin:0 !important;
+  transform:none !important;
+  translate:none !important;
+  rotate:none !important;
+  animation:none !important;
+  overflow:visible !important;
+  transform-origin:50% 50% !important;
+  z-index:5 !important;
+}
+#ludo #lu-board[data-s="6"] button.pc::before{
+  display:block !important;
+  position:absolute !important;
+  left:50% !important;
+  right:auto !important;
+  top:2% !important;
+  bottom:auto !important;
+  width:54% !important;
+  height:auto !important;
+  aspect-ratio:64 / 78 !important;
+  margin:0 !important;
+  transform:translateX(-50%) !important;
+  border:0 !important;
+  border-radius:0 !important;
+  clip-path:none !important;
+  box-shadow:none !important;
+  z-index:3 !important;
+  animation:none !important;
+}
+#ludo #lu-board[data-s="6"] button.pc::after{
+  display:block !important;
+  position:absolute !important;
+  left:50% !important;
+  right:auto !important;
+  bottom:2% !important;
+  top:auto !important;
+  width:48% !important;
+  height:auto !important;
+  aspect-ratio:1 / 1 !important;
+  margin:0 !important;
+  transform:translateX(-50%) !important;
+  transform-origin:50% 50% !important;
+  border-radius:50% !important;
+  clip-path:none !important;
+  z-index:1 !important;
+  animation:luBaseSpin 2.6s linear infinite !important;
+}
+#ludo #lu-board[data-s="6"] button.pc.can{
+  filter:drop-shadow(0 0 3px #fff) drop-shadow(0 2px 3px #0006) !important;
+}
+#ludo #lu-board[data-s="6"] button.pc.can::before{
+  animation:none !important;
+}
+#ludo #lu-board[data-s="6"] button.pc.can::after{
+  animation:luBaseSpin 1.4s linear infinite !important;
+}
+@keyframes luBaseSpin{
+  from{rotate:0deg}
+  to{rotate:360deg}
+}
+
+#ludo #lu-board[data-s="6"] .pc{
+  width:100% !important;
+  height:100% !important;
+  position:relative !important;
+  transform:none !important;
+  translate:none !important;
+  rotate:none !important;
+  animation:none !important;
+  overflow:visible !important;
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,.24)) !important;
+}
+#ludo #lu-board[data-s="6"] .pc::before{
+  content:"" !important;
+  display:block !important;
+  position:absolute !important;
+  left:50% !important;
+  top:0% !important;
+  right:auto !important;
+  bottom:auto !important;
+  width:58% !important;
+  height:auto !important;
+  aspect-ratio:64 / 78 !important;
+  margin:0 !important;
+  transform:translateX(-50%) !important;
+  z-index:3 !important;
+  pointer-events:none !important;
+}
+#ludo #lu-board[data-s="6"] .pc::after{
+  content:"" !important;
+  display:block !important;
+  position:absolute !important;
+  left:50% !important;
+  right:auto !important;
+  top:auto !important;
+  bottom:1% !important;
+  width:52% !important;
+  height:auto !important;
+  aspect-ratio:1 / 1 !important;
+  margin:0 !important;
+  transform:translateX(-50%) !important;
+  transform-origin:50% 50% !important;
+  z-index:1 !important;
+  border-radius:50% !important;
+  clip-path:none !important;
+  animation:luBaseSpin 2.5s linear infinite !important;
+  pointer-events:none !important;
+}
+#ludo #lu-board[data-s="6"] .pc.can{
+  z-index:9 !important;
+  filter:drop-shadow(0 0 3px #fff) drop-shadow(0 2px 3px rgba(0,0,0,.25)) !important;
+}
+#ludo #lu-board[data-s="6"] .pc.can::before{
+  animation:none !important;
+}
+#ludo #lu-board[data-s="6"] .pc.can::after{
+  animation:luBaseSpin 1.35s linear infinite !important;
+}
+
+#ludo #lu-board[data-g] .pc{filter:drop-shadow(0 0 1px #fff) drop-shadow(0 2px 2px #0006)}
+#ludo #lu-board[data-g] .pc::before,#ludo #lu-board[data-g] .pc::after{content:"";display:block;position:absolute;left:0;right:0;margin:auto;border:0;box-shadow:none;clip-path:none}
+#ludo #lu-board[data-g] .pc::before{top:-42%;bottom:auto;width:80%;height:112%;aspect-ratio:auto;border-radius:0;z-index:2;background:radial-gradient(circle at 36% 22%,#fff 0 6%,var(--c) 26%,color-mix(in srgb,var(--c),black 45%));-webkit-mask:var(--m) center bottom/contain no-repeat;mask:var(--m) center bottom/contain no-repeat}
+#ludo #lu-board[data-g] .pc::after{top:auto;bottom:0;width:72%;height:auto;aspect-ratio:1;border-radius:50%;z-index:1;background:radial-gradient(circle,#fff 0 18%,transparent 19%),repeating-conic-gradient(var(--c) 0 30deg,#fff 30deg 60deg);box-shadow:0 0 0 2px #222,0 3px 0 2px #0007;animation:none!important}
+#ludo #lu-board[data-g] .pc.can::after{animation:luBaseSpin .8s linear infinite!important}
+#lu-board[data-g="0"]{--m:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2040%2060%27%3E%3Cpath%20d%3D%27M20%2060C14%2042%202%2033%202%2019a18%2018%200%201%201%2036%200c0%2014-12%2023-18%2041z%27/%3E%3C/svg%3E")}
+#lu-board[data-g="1"]{--m:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2040%2060%27%3E%3Cpath%20d%3D%27M20%200a13%2013%200%200%201%208%2023l8%205H29L22%2060h-4L11%2028H4l8-5A13%2013%200%200%201%2020%200z%27/%3E%3C/svg%3E")}
+#lu-board[data-g="2"]{--m:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2040%2060%27%3E%3Cpath%20d%3D%27M9%202h22l9%2016L20%2060%200%2018z%27/%3E%3C/svg%3E")}
+#lu-board[data-g="3"]{--m:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2040%2060%27%3E%3Cpath%20d%3D%27M20%2060C9%2044%201%2031%201%2017a10%2010%200%200%201%2019-5%2010%2010%200%200%201%2019%205c0%2014-8%2027-19%2043z%27/%3E%3C/svg%3E")}
+#ludo #lu-board[data-bd="0"]{background:#fffaf0;border-color:#b97a3f;border-width:5px}
+#lu-board[data-bd="0"] b[style*="255, 250, 240"]{background:#fffaf0!important}
+#ludo #lu-board[data-bd="1"]{background:#1e293b;border-color:#475569;border-width:5px}
+#lu-board[data-bd="1"] b[style*="255, 250, 240"]{background:#1e293b!important}
+#ludo #lu-board[data-bd="2"]{background:#e8c48f;border-color:#6b3f1d;border-width:5px}
+#lu-board[data-bd="2"] b[style*="255, 250, 240"]{background:#e8c48f!important}
+#ludo #lu-board[data-bd="3"]{background:#dcfce7;border-color:#166534;border-width:5px}
+#lu-board[data-bd="3"] b[style*="255, 250, 240"]{background:#dcfce7!important}
+#ludo #lu-board[data-bd="4"]{background:#fce7f3;border-color:#be185d;border-width:5px}
+#lu-board[data-bd="4"] b[style*="255, 250, 240"]{background:#fce7f3!important}
+#lu-panel{position:absolute;left:8px;right:8px;top:62px;z-index:15;background:#fffaf0;color:#1f2937;border-radius:14px;padding:10px;box-shadow:0 8px 24px #000a}
+#lu-allnames[hidden],#lu-whobox[hidden],#lu-namebox[hidden],#lu-panel[hidden],#lu-ask[hidden],#lu-net[hidden],#lu-net-form[hidden]{display:none}
+#lu-net{position:absolute;left:8px;right:8px;top:62px;z-index:16;background:#fffaf0;color:#1f2937;border-radius:14px;padding:12px;box-shadow:0 8px 24px #000a}
+#ludo #lu-net button{font:inherit;font-weight:700;margin:5px;padding:9px 14px;border:0;border-radius:9px;background:#fde047;color:#1f2937}
+#lu-net input,#lu-net select{font:inherit;padding:8px;border:2px solid #d1d5db;border-radius:8px}
+#lu-code{width:9ch}
+#lu-allnames{position:fixed;inset:0;z-index:26;display:grid;place-items:start center;padding-top:60px;background:#0009}
+#lu-allnames>div{background:#fffaf0;color:#1f2937;border-radius:14px;padding:14px 18px;font-weight:700}
+#lu-allnames input{display:block;font:inherit;padding:8px;margin:7px auto;border:3px solid;border-radius:8px}
+#ludo #lu-allnames button{font:inherit;font-weight:700;margin:4px;padding:8px 22px;border:0;border-radius:9px;background:#fde047;color:#1f2937}
+#lu-whobox{position:fixed;inset:0;z-index:25;display:grid;place-items:center;background:#0009}
+#lu-whobox>div{background:#fffaf0;color:#1f2937;border-radius:14px;padding:14px 18px;font-weight:700;max-width:90vw}
+#ludo #lu-whobox button{font:inherit;font-weight:700;margin:5px;padding:10px 18px;border:0;border-radius:10px;background:#e5e7eb;color:#1f2937}
+#lu-pot{grid-area:7/7/span 3/span 3;place-self:center;z-index:3;pointer-events:none;background:#fffaf0;color:#1f2937;border:2px solid #ca8a04;border-radius:12px;padding:2px 6px;font-size:13px;font-weight:800;line-height:1.2;white-space:nowrap}
+#lu-pot[hidden]{display:none}
+#ludo #lu-board .lu-name[data-fee]{border-radius:12px;line-height:1.3}
+#ludo #lu-board .lu-name[data-fee]::after{content:attr(data-fee);display:block;font-size:12px;color:#1f2937}
+#ludo:has(#lu-pick:not([hidden])) #lu-roll{visibility:hidden}
+#ludo #lu-pick{background:#2b160af2;border-radius:14px;padding:8px 4px}
+#ludo .lu-head button{padding:6px 11px;font-size:18px;border-radius:9px}
+#ludo #lu-msg{top:52px}
+#ludo #lu-pick{top:80px}
+#ludo:not([hidden]){padding:76px 0 44px}
+@media (max-width:380px){#ludo .lu-head button{padding:5px 7px;font-size:16px}}
+#ludo #lu-roll{position:relative;overflow:visible}
+#lu-roll .puff{display:none;position:absolute;top:0;width:40px;height:40px;margin-left:-20px;border-radius:50%;background:radial-gradient(circle,#fff 0 25%,#e5e7ebe6 45%,#cbd5e100 72%);pointer-events:none;z-index:5}
+#lu-roll.smoke .puff{display:block;animation:puff 1.8s ease-out infinite backwards}
+#ludo #lu-bot #lu-roll .puff{top:auto;bottom:0;width:30px;height:30px;margin-left:-15px}
+#ludo #lu-bot #lu-roll.smoke .puff{animation-name:puffdown}
+@keyframes puffdown{0%{opacity:0;transform:translate3d(0,-6px,90px) scale(.4)}15%{opacity:1}65%{opacity:.8}100%{opacity:0;transform:translate3d(14px,34px,90px) scale(1.4)}}
+@keyframes puff{0%{opacity:0;transform:translate3d(0,14px,90px) scale(.5)}15%{opacity:1}65%{opacity:.85}100%{opacity:0;transform:translate3d(12px,-90px,90px) scale(2.2)}}
+#ludo #lu-clock{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);white-space:nowrap;line-height:1.5;pointer-events:none;z-index:6;background:#fde047;color:#1f2937;border-radius:8px;padding:1px 8px;font-weight:700;font-size:14px}
+#ludo #lu-clock[hidden]{display:none}
+#lu-pot small{display:block;font-size:10px}
+.lu-coin{position:fixed;z-index:30;width:22px;height:22px;font-size:20px;line-height:22px;font-style:normal;pointer-events:none}
+#ludo #lu-board .lu-name{z-index:1;place-self:center;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:inherit;font-size:13px;font-weight:800;background:#fff;border:1px solid currentColor;border-radius:999px;padding:1px 8px;cursor:pointer}
+#lu-namebox{position:fixed;inset:0;z-index:26;display:grid;place-items:start center;padding-top:80px;background:#0009}
+#lu-namebox>div{background:#fffaf0;color:#1f2937;border-radius:14px;padding:16px;font-weight:700}
+#lu-name-in{font:inherit;padding:8px;margin:6px;border:2px solid #d1d5db;border-radius:8px}
+#ludo #lu-namebox button{font:inherit;font-weight:700;margin:4px;padding:8px 22px;border:0;border-radius:9px;background:#fde047;color:#1f2937}
+#lu-fee{font:inherit;padding:2px 6px;border-radius:6px}
+#lu-ask{position:fixed;inset:0;z-index:25;display:grid;place-items:center;background:#0009}
+#lu-ask>div{background:#fffaf0;color:#1f2937;border-radius:14px;padding:16px 22px;font-weight:700}
+#ludo #lu-ask button{font:inherit;font-weight:700;margin:4px 8px;padding:10px 28px;border:0;border-radius:10px;background:#e5e7eb;color:#1f2937}
+#ludo #lu-ask #lu-yes{background:#fde047}
+#ludo #lu-panel button{font:inherit;font-size:13px;margin:3px;padding:7px 10px;border:2px solid #d1d5db;border-radius:9px;background:#fff;color:#1f2937}
+#ludo #lu-panel button[aria-pressed="true"]{border-color:#ca8a04;background:#fde047;font-weight:700}
+</style>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const T = [];
+  const line = (r, c, dr, dc, n) => { for (let i = 0; i < n; i++) T.push([r + dr * i, c + dc * i]); };
+  line(6,1,0,1,5); line(5,6,-1,0,6); line(0,7,0,0,1); line(0,8,1,0,6); line(6,9,0,1,6); line(7,14,0,0,1); line(8,14,0,-1,6);
+  line(9,8,1,0,6); line(14,7,0,0,1); line(14,6,-1,0,6); line(8,5,0,-1,6); line(7,0,0,0,1); line(6,0,0,0,1);
+  const Y = (r, c) => [[r,c],[r,c+3],[r+3,c],[r+3,c+3]];
+  let seats = [0,1,2,3], humans = [3], partnerMode = false;
+  let muted = false;
+  const labels = [];
+  let names = {}, editing = 0, COLORS;
+  try { names = JSON.parse(localStorage.getItem('lu-names')) || {}; } catch (e) {}
+  const clean = t => String(t || '').replace(/[<>&"'`]/g, '').trim().slice(0, 12);
+  function showNames(remote) {
+    COLORS = COLORS || P.map(q => q.name);
+    P.forEach((q, p) => {
+      q.name = clean(remote ? remote[p] : names[p]) || COLORS[p];
+      if (labels[p]) { labels[p].textContent = q.name; labels[p].setAttribute('aria-label', `${q.name}: নাম বদলান`); }
+    });
+  }
+  function editName(p) {
+    if (!over) { say('খেলা চলার সময় নাম বদলানো যাবে না। ' + turnText()); return; }
+    if (pending || (online && p !== online.seat)) return;
+    editing = p;
+    $('lu-name-in').value = online ? clean(names[3]) : clean(names[p]);
+    $('lu-namebox').hidden = false; $('lu-name-in').focus();
+  }
+  let stake = null;
+  const bn = n => n.toLocaleString('bn-BD', { maximumFractionDigits: 2 });
+  const showBal = () => { $('lu-bal').textContent = bn(window.mouPoints.get()); };
+  const fee = () => Number($('lu-fee').value);
+  const enough = n => window.mouPoints.get() >= n;
+  function pay(n, size, seat) { stake = n ? { fee: n, size, seat } : null; if (n) window.mouPoints.add(-n); showPot(); }
+  function showPot() {
+    const e = $('lu-pot'); if (!e) return;
+    e.hidden = !stake;
+    labels.forEach((l, p) => { if (stake && seats.includes(p)) l.dataset.fee = `⭐ ${bn(stake.fee)}`; else delete l.dataset.fee; });
+    if (stake) e.innerHTML = `<small>মোট</small>⭐ ${bn(stake.fee * stake.size)}`;
+  }
+  function flyPot(p, amount) {
+    const from = $('lu-pot').getBoundingClientRect(), to = labels[p].getBoundingClientRect();
+    $('lu-pot').hidden = true;
+    labels.forEach(l => delete l.dataset.fee);
+    for (let i = 0; i < 16; i++) {
+      const c = document.createElement('i');
+      c.className = 'lu-coin'; c.textContent = '⭐';
+      c.style.left = `${from.left + from.width / 2 - 11}px`; c.style.top = `${from.top + from.height / 2 - 11}px`;
+      $('ludo').appendChild(c);
+      const dx = to.left + to.width / 2 - from.left - from.width / 2, dy = to.top + to.height / 2 - from.top - from.height / 2;
+      c.animate([{ translate: '0 0' }, { translate: `${dx / 2 + Math.random() * 120 - 60}px ${dy / 2 - 60 - Math.random() * 50}px`, scale: 1.4 }, { translate: `${dx}px ${dy}px`, scale: .8 }],
+        { duration: 900, delay: i * 60, easing: 'ease-in-out', fill: 'both' }).onfinish = () => { c.remove(); beep([880 + i * 30], .05); };
+    }
+    labels[p].textContent = `${P[p].name} +${bn(amount)}`;
+  }
+  try { muted = !!localStorage.getItem('lu-muted'); } catch (e) {}
+  let online = null;
+  const human = () => online ? turn === online.seat : humans.includes(turn);
+  const teamOf = p => (p === 0 || p === 2) ? 1 : 2;
+  const partnerOf = p => (p + 2) % 4;
+  const teamName = p => teamOf(p) === 1 ? 'দল ১ (লাল-হলুদ)' : 'দল ২ (নীল-সবুজ)';
+  const actor = () => (partnerMode && pos[turn].every(x => x === 56)) ? partnerOf(turn) : turn;
+  const P = [
+    { name: 'লাল', color: '#dc2626', start: 0, corner: [0,0], home: i => [7, 1+i], yard: Y(1,1), end: [7,6] },
+    { name: 'সবুজ', color: '#16a34a', start: 13, corner: [0,9], home: i => [1+i, 7], yard: Y(1,10), end: [6,7] },
+    { name: 'হলুদ', color: '#eab308', start: 26, corner: [9,9], home: i => [7, 13-i], yard: Y(10,10), end: [7,8] },
+    { name: 'নীল', color: '#2563eb', start: 39, corner: [9,0], home: i => [13-i, 7], yard: Y(10,1), end: [8,7] }
+  ];
+  const SAFE = [0,13,26,39];
+  let pos, turn, roll, moves, over, timer;
+  const at = (p, v) => (P[p].start + v) % 52;
+  const on = (q, a) => pos[q].map((w, j) => w >= 0 && w <= 50 && at(q, w) === a ? j : -1).filter(j => j >= 0);
+  const blocked = (v, p = turn) => {
+    for (let n = v + 1; n < v + roll && n <= 50; n++)
+      if (!SAFE.includes(at(p, n)) && P.some((_, q) => q !== p && !(partnerMode && teamOf(q) === teamOf(p)) && seats.includes(q) && on(q, at(p, n)).length > 1)) return true;
+    return false;
+  };
+  const can = (v, k, p = turn) => v < 0 ? roll === 6 : (mate(p, k) >= 0 ? v + roll / 2 <= 56 : v + roll <= 56 && !blocked(v, p));
+  const mate = (p, k) => {
+    const v = pos[p][k];
+    if (v < 0 || v > 50 || SAFE.includes(at(p, v))) return -1;
+    const same = pos[p].map((w, j) => w === v ? j : -1).filter(j => j >= 0);
+    const i = same.indexOf(k);
+    if (i < 0 || (same.length % 2 === 1 && i === same.length - 1)) return -1;
+    return same[i % 2 ? i - 1 : i + 1];
+  };
+
+  const pieces = {};
+  let built = false;
+  function draw() {
+    const b = $('lu-board');
+    const put = (el, [r, c]) => { el.style.gridArea = `${r+1}/${c+1}`; b.appendChild(el); };
+    const cell = (xy, bg, cls, span) => { const e = document.createElement('b'); e.style.background = bg; if (cls) e.className = cls; put(e, xy); if (span) e.style.gridArea = `${xy[0]+1}/${xy[1]+1}/span ${span}/span ${span}`; return e; };
+    if (!built) {
+    built = true;
+    T.forEach((xy, i) => { const own = P.find(q => q.start === i); const e = cell(xy, own ? own.color : '#fffaf0'); if (!own && SAFE.includes(i)) { e.textContent = '★'; e.style.color = '#92400e'; } });
+    cell([6,6], '', 'mid', 3);
+    P.forEach((pl, p) => {
+      const e = document.createElement('button');
+      e.type = 'button'; e.className = 'lu-name'; e.style.color = pl.color;
+      e.style.gridArea = `${pl.yard[0][0]+2}/${pl.yard[0][1]+1}/span 2/span 4`;
+      e.onclick = () => editName(p);
+      $('lu-board').appendChild(e);
+      labels[p] = e;
+    });
+    showNames();
+    const pot = document.createElement('div');
+    pot.id = 'lu-pot'; pot.hidden = true;
+    $('lu-board').appendChild(pot);
+    P.forEach(pl => {
+      cell(pl.corner, '#fffaf0', 'yard', 6).style.setProperty('--c', pl.color);
+      for (let i = 0; i < 5; i++) cell(pl.home(i), pl.color);
+    });
+    }
+    const seen = {}, total = {};
+    const where = (pl, p, v, k) => String(v < 0 ? pl.yard[k] : v <= 50 ? T[at(p, v)] : v < 56 ? pl.home(v-51) : pl.end);
+    P.forEach((pl, p) => seats.includes(p) && pos[p].forEach((v, k) => { const c = where(pl, p, v, k); total[c] = (total[c] || 0) + 1; }));
+    P.forEach((pl, p) => pos[p].forEach((v, k) => {
+      let t = pieces[p + '-' + k];
+      if (!t) {
+        t = pieces[p + '-' + k] = document.createElement('button');
+        t.type = 'button'; t.style.setProperty('--c', pl.color);
+        t.setAttribute('aria-label', `${pl.name} গুটি ${k+1}`);
+        b.appendChild(t);
+      }
+      const xy = v < 0 ? pl.yard[k] : v <= 50 ? T[at(p, v)] : v < 56 ? pl.home(v-51) : pl.end;
+      const x = t.offsetLeft, y = t.offsetTop, was = t.cell;
+      t.cell = `${xy[0]+1}/${xy[1]+1}`;
+      t.style.gridArea = t.cell;
+      t.style.display = seats.includes(p) ? '' : 'none';
+      const n = seen[xy] = (seen[xy] || 0) + 1;
+      const many = total[where(pl, p, v, k)] > 1 && seats.includes(p);
+      const slot = (n - 1) % 4;
+      t.style.scale = many ? '.78' : '1';
+      t.style.left = many ? `${slot % 2 ? 10 : -10}%` : '0';
+      t.style.top = many ? `${slot > 1 ? 10 : -10}%` : '0';
+      t.style.zIndex = String(4 + n);
+      const can = p === actor() && human() && moves.includes(k);
+      t.className = can ? 'pc can' : 'pc';
+      t.onclick = can ? () => act(k) : null;
+      t.style.pointerEvents = can ? 'auto' : 'none';
+      if (was && was !== t.cell && t.animate) {
+        const dx = x - t.offsetLeft, dy = y - t.offsetTop;
+        t.animate([{ translate: `${dx}px ${dy}px` }, { translate: `${dx/2}px ${dy/2 - 12}px` }, { translate: '0 0' }], { duration: 280, easing: 'ease-in-out' });
+      }
+    }));
+    const die = $('lu-roll'), slot = $(turn < 2 ? 'lu-top' : 'lu-bot');
+    if (die.parentNode !== slot) slot.appendChild(die);
+    die.style.marginLeft = turn === 1 || turn === 2 ? 'auto' : '0';
+    $('lu-roll').disabled = !over && (!human() || roll > 0);
+    $('lu-roll').classList.toggle('smoke', !online && !over && !roll && human() && $('lu-pick').hidden);
+    if (!$('lu-roll').querySelector('.puff')) for (let i = 0; i < 9; i++) { const e = document.createElement('span'); e.className = 'puff'; e.style.cssText = `left:${25 + (i * 23) % 55}%;animation-delay:${i * .2}s`; $('lu-roll').appendChild(e); }
+    $('lu-giveup').hidden = over || !$('lu-pick').hidden;
+  }
+  const say = m => $('lu-msg').textContent = m;
+
+  const turnText = () => partnerMode ? `${teamName(turn)} — ${P[turn].name}-এর পালা` + (actor() !== turn ? ` (পার্টনার ${P[actor()].name})` : '') : (!online && humans.length === 1 && human() ? `${P[3].name} — আপনার পালা` : `${P[turn].name}-এর পালা` + (online && human() ? ' (আপনি)' : ''));
+  function next(again) {
+    moving = -1;
+    if (!again) sixes = 0;
+    if (!again) do turn = (turn + 1) % 4; while (!seats.includes(turn));
+    roll = 0; moves = []; draw();
+    say(online ? turnText() : '');
+    if (!online && !human()) timer = setTimeout(throwDie, 700);
+  }
+  let sixes = 0, snap;
+  let ac;
+  function beep(freqs, gap = .07, type = 'triangle') {
+    if (muted) return;
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      ac.resume();
+      freqs.forEach((f, i) => {
+        const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + i * gap;
+        o.type = type; o.frequency.value = f;
+        g.gain.setValueAtTime(.25, t); g.gain.exponentialRampToValueAtTime(.001, t + gap * 1.5);
+        o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + gap * 1.5);
+      });
+    } catch (e) {}
+  }
+  function rattle() {
+    if (muted) return;
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      ac.resume();
+      let t = ac.currentTime;
+      for (let i = 0; i < 14; i++) {
+        const last = i === 13, len = Math.floor(ac.sampleRate * .035);
+        const buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0);
+        for (let n = 0; n < len; n++) d[n] = (Math.random() * 2 - 1) * Math.exp(-n / (len * .12));
+        const src = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+        src.buffer = buf; f.type = 'bandpass'; f.Q.value = 5;
+        f.frequency.value = last ? 1400 : 1800 + Math.random() * 1600;
+        g.gain.value = last ? 2.4 : .8 + Math.random();
+        src.connect(f); f.connect(g); g.connect(ac.destination); src.start(t);
+        t += i === 12 ? .12 : .035 + Math.random() * .04;
+      }
+    } catch (e) {}
+  }
+  function throwDie(value) {
+    rattle();
+    const die = $('lu-die'); die.classList.add('rolling');
+    roll = value || 1 + Math.floor(Math.random() * 6); draw();
+    timer = setTimeout(() => {
+      die.classList.remove('rolling');
+      if (roll === 6) { if (!sixes) snap = pos.map(a => [...a]); sixes++; } else sixes = 0;
+      const top = ['rotateX(90deg)','rotateZ(-90deg)','rotateX(0deg)','rotateX(180deg)','rotateZ(90deg)','rotateX(-90deg)'][roll - 1];
+      die.style.transform = `rotateX(-62deg) rotateY(-10deg) ${top}`;
+      const ap = actor();
+      moves = pos[ap].map((v, k) => can(v, k, ap) && (mate(ap, k) < 0 || roll % 2 === 0) ? k : -1).filter(k => k >= 0);
+      if (sixes === 3) {
+        pos = snap; moves = []; draw();
+        say(`${P[turn].name}: ৩ বার ছয়, সব বাদ!`);
+        beep([400,300,200,120], .18, 'sawtooth');
+        timer = setTimeout(() => next(false), 1400);
+        return;
+      }
+      say(`${P[turn].name}: ${roll.toLocaleString('bn-BD')}` + (ap !== turn ? ` (${P[ap].name}-এর চাল)` : '') + (moves.length ? '' : ' (চাল নেই)'));
+      draw();
+      if (!moves.length) timer = setTimeout(() => next(false), 900);
+      else if (human() && new Set(moves.map(k => `${pos[ap][k]}-${mate(ap, k) >= 0}`)).size === 1) timer = setTimeout(() => act(moves[0]), 600);
+      else if (!online && !human()) timer = setTimeout(() => move(moves.reduce((a, k) => worth(ap, k) > worth(ap, a) ? k : a)), 600);
+    }, 500);
+  }
+  const foe = (p, q) => q !== p && seats.includes(q) && !(partnerMode && teamOf(q) === teamOf(p));
+  const danger = (p, v) => {
+    if (v < 0 || v > 50 || SAFE.includes(at(p, v))) return false;
+    return pos.some((list, q) => foe(p, q) && list.some(w => {
+      if (w < 0 || w > 50) return false;
+      const d = (at(p, v) - at(q, w) + 52) % 52;
+      return d >= 1 && d <= 6 && w + d <= 50;
+    }));
+  };
+  const worth = (p, k) => {
+    const j = mate(p, k), v = pos[p][k], to = v < 0 ? 0 : v + (j >= 0 ? roll / 2 : roll);
+    let n = to * .3;
+    if (to === 56) n += 100;
+    else if (v <= 50 && to > 50) n += 45;
+    if (v < 0) n += 50;
+    if (to <= 50) {
+      if (SAFE.includes(at(p, to))) n += 25;
+      else {
+        pos.forEach((list, q) => {
+          if (!foe(p, q)) return;
+          const hit = on(q, at(p, to));
+          if (hit.length && (j < 0 ? hit.length % 2 === 1 : hit.length > 1)) n += 90 + list[hit[0]];
+        });
+        if (j < 0 && pos[p].some((w, i) => i !== k && w === to)) n += 20;
+      }
+    }
+    if (danger(p, v)) n += 20 + v * .6;
+    if (danger(p, to)) n -= 25 + to * .7;
+    return n;
+  };
+  let moving = -1;
+  function move(k) {
+    clearTimeout(timer);
+    moving = k;
+    const p = actor();
+    const j = mate(p, k);
+    const from = pos[p][k], to = from < 0 ? 0 : from + (j >= 0 ? roll / 2 : roll);
+    let again = roll === 6;
+    moves = [];
+    const step = () => {
+      beep([520 + pos[p][k] * 6], .09);
+      pos[p][k]++; if (j >= 0) pos[p][j] = pos[p][k]; draw();
+      if (pos[p][k] < to) { timer = setTimeout(step, 290); return; }
+      if (to <= 50 && !SAFE.includes(at(p, to)))
+        pos.forEach((list, q) => {
+          if (q === p || (partnerMode && teamOf(q) === teamOf(p))) return;
+          const hit = on(q, at(p, to));
+          if (!hit.length) return;
+          if (j < 0) {
+            if (hit.length % 2 === 1) {
+              beep([900,600,300,150], .1, 'sawtooth');
+              list[hit[hit.length - 1]] = -1;
+              again = true;
+            }
+            return;
+          }
+          if (hit.length < 2) return;
+          beep([900,600,300,150], .1, 'sawtooth');
+          hit.slice(0, 2).forEach(h => { list[h] = -1; again = true; });
+        });
+      const won = partnerMode
+        ? (pos[p].every(x => x === 56) && pos[partnerOf(p)].every(x => x === 56))
+        : pos[p].every(x => x === 56);
+      if (won) {
+        finish(p); return;
+      }
+      next(again);
+    };
+    step();
+  }
+  function finish(p) {
+    over = true; roll = 0; moves = []; moving = -1;
+    const total = stake ? stake.fee * stake.size : 0;
+    const prize = total && p === stake.seat ? total : 0;
+    if (total) { flyPot(p, total); timer = setTimeout(() => party(p), 2000); } else party(p);
+    stake = null; if (prize) window.mouPoints.add(prize);
+    beep([523,659,784,1047,784,1047], .15);
+    say(`${partnerMode ? teamName(p) : P[p].name} জিতেছে! 🎉${prize ? ` আপনি পেলেন ${bn(prize)} পয়েন্ট।` : ''} ছক্কায় চাপলে খেলোয়াড় বাছুন।`);
+    draw();
+  }
+  function surrender(p) {
+    if (over || !seats.includes(p)) return;
+    const name = P[p].name;
+    if (partnerMode) { clearTimeout(timer); $('lu-die').classList.remove('rolling'); finish(seats.find(q => teamOf(q) !== teamOf(p))); return; }
+    const mine = p === turn;
+    if (mine) { clearTimeout(timer); $('lu-die').classList.remove('rolling'); }
+    seats = seats.filter(q => q !== p);
+    if (!online && humans.length === 1 && p === humans[0]) { clearTimeout(timer); $('lu-die').classList.remove('rolling'); over = true; roll = 0; moves = []; draw(); say(`${name} হার মেনেছেন। কম্পিউটার জিতেছে। ছক্কায় চাপুন।`); return; }
+    humans = humans.filter(q => q !== p);
+    if (seats.length === 1) { clearTimeout(timer); $('lu-die').classList.remove('rolling'); finish(seats[0]); return; }
+    if (mine) next(false); else draw();
+    say(`${name} হার মেনেছেন। ` + turnText());
+  }
+  let show;
+  function stopParty() { clearInterval(show); document.getElementById('lu-win')?.remove?.(); }
+  function party(p) {
+    try {
+      const w = document.createElement('section');
+      w.id = 'lu-win';
+      w.innerHTML = `<div style="border-color:${P[p].color}"><span>🏅</span>${partnerMode ? teamName(p) : P[p].name} বিজয়ী! 🎉</div>`;
+      w.onclick = () => { leave(); choose(); };
+      $('ludo').appendChild(w);
+      const burst = () => {
+        const x = 10 + Math.random() * 80, y = 8 + Math.random() * 60, hue = Math.random() * 360;
+        for (let i = 0; i < 36; i++) {
+          const d = document.createElement('i'), a = i / 36 * 6.283, r = 60 + Math.random() * 70;
+          d.style.cssText = `left:${x}%;top:${y}%;background:hsl(${hue},100%,65%);box-shadow:0 0 8px hsl(${hue},100%,60%)`;
+          w.appendChild(d);
+          d.animate([{ translate: '0 0', opacity: 1 }, { translate: `${Math.cos(a) * r}px ${Math.sin(a) * r}px`, opacity: 1, offset: .7 }, { translate: `${Math.cos(a) * r}px ${Math.sin(a) * r + 40}px`, opacity: 0 }], { duration: 1100, easing: 'ease-out', fill: 'forwards' });
+          setTimeout(() => d.remove(), 1150);
+        }
+        beep([90, 60], .12, 'sawtooth');
+      };
+      let n = 0;
+      burst();
+      show = setInterval(() => { burst(); if (++n > 9) clearInterval(show); }, 550);
+    } catch (e) {}
+  }
+  function choose() {
+    stopParty();
+    clearTimeout(timer); over = true; roll = 0; moves = []; moving = -1; $('lu-whobox').hidden = true; stake = null; showBal(); showPot(); showNames(); document.querySelectorAll('.lu-coin').forEach(c => c.remove());
+    $('lu-die').classList.remove('rolling');
+    $('lu-pick').hidden = false; $('lu-pick').classList.remove('bot', 'multi'); say(''); draw();
+  }
+  function fresh() {
+    stopParty();
+    sixes = 0;
+    moving = -1;
+    clearTimeout(timer);
+    pos = P.map(() => [-1,-1,-1,-1]); turn = 3; roll = 0; moves = []; over = false;
+    $('lu-die').classList.remove('rolling');
+    say(''); $('lu-pick').hidden = true; $('lu-namebox').hidden = true; $('lu-allnames').hidden = true; draw();
+  }
+  $('lu-roll').onclick = () => { if (!$('lu-pick').hidden) return; if (over) { leave(); choose(); } else if (!roll) { if (!online) throwDie(); else if (human()) send({ r: 1 + Math.floor(Math.random() * 6) }); } };
+  document.querySelectorAll('.lu-title, .lu-open').forEach(e => e.addEventListener('click', () => { showBal(); $('ludo').hidden = !$('ludo').hidden; full(!$('ludo').hidden); }));
+  function full(on) {
+    try {
+      const r = on ? !document.fullscreenElement && document.documentElement.requestFullscreen?.() : document.fullscreenElement && document.exitFullscreen();
+      if (r) r.catch(() => {});
+    } catch (e) {}
+  }
+  const SETS = { 1: [[0,1,2,3],[3]], 2: [[1,3],[1,3]], 3: [[0,1,3],[0,1,3]], 4: [[0,1,2,3],[0,1,2,3]], team: [[0,1,2,3],[0,1,2,3]], c2: [[1,3],[3]], c3: [[0,1,3],[3]], c4: [[0,1,2,3],[3]] };
+  document.querySelectorAll('#lu-pick button[data-n]').forEach(e => e.onclick = () => { showBal(); const n = e.dataset.n; if (n === '1') { $('lu-pick').classList.remove('multi'); $('lu-pick').classList.add('bot'); say('কম্পিউটারের সাথে কয় জনের খেলা?'); return; } if (n === 'multi') { $('lu-pick').classList.remove('bot'); $('lu-pick').classList.add('multi'); say(''); return; } if (n === 'back') { $('lu-pick').classList.remove('bot', 'multi'); say(''); return; } $('lu-pick').classList.remove('bot', 'multi'); partnerMode = n === 'team'; [seats, humans] = SETS[n]; full(true); fresh(); });
+  let design = 6;
+  const look = { g: 0, bd: 0 };
+  try { Object.assign(look, JSON.parse(localStorage.getItem('lu-look'))); } catch (e) {}
+  const applyLook = () => {
+    for (const key in look) {
+      $('lu-board').setAttribute('data-' + key, look[key]);
+      document.querySelectorAll(`#lu-panel [data-${key}]`).forEach(e => e.setAttribute('aria-pressed', e.dataset[key] == look[key]));
+    }
+    try { localStorage.setItem('lu-look', JSON.stringify(look)); } catch (e) {}
+  };
+  document.querySelectorAll('#lu-panel [data-g], #lu-panel [data-bd]').forEach(e => e.onclick = () => { Object.assign(look, e.dataset); applyLook(); });
+  $('lu-style').onclick = () => { $('lu-panel').hidden = !$('lu-panel').hidden; };
+  $('lu-close').onclick = () => { $('lu-panel').hidden = true; };
+  applyLook();
+  const showSound = () => { const e = $('lu-sound'); e.textContent = muted ? '🔇' : '🔊'; e.setAttribute('aria-label', muted ? 'সাউন্ড চালু করুন' : 'সাউন্ড বন্ধ করুন'); };
+  $('lu-sound').onclick = () => { muted = !muted; try { localStorage.setItem('lu-muted', muted ? '1' : ''); } catch (e) {} showSound(); };
+  showSound();
+  const FIREBASE_CONFIG = window.LUDO_FIREBASE || null;
+  const SEATS = { 2: [3,1], 3: [3,0,1], 4: [3,0,1,2] };
+  const netSay = t => { $('lu-net-msg').textContent = t; };
+  const load = src => new Promise((ok, no) => { const e = document.createElement('script'); e.src = src; e.onload = ok; e.onerror = () => { e.remove(); no(new Error('load')); }; document.head.appendChild(e); });
+  let fb, pending = null;
+  async function connect() {
+    if (fb) return fb;
+    if (!FIREBASE_CONFIG) throw new Error('config');
+    if (!window.firebase?.database) for (const n of ['app', 'auth', 'database']) await load(`https://www.gstatic.com/firebasejs/10.12.2/firebase-${n}-compat.js`);
+    const app = window.firebase.apps?.find(a => a.name === 'ludo') || window.firebase.initializeApp(FIREBASE_CONFIG, 'ludo');
+    const user = (await app.auth().signInAnonymously()).user;
+    return fb = { db: app.database(), uid: user.uid };
+  }
+  const newCode = () => String(100000 + Math.floor(Math.random() * 900000));
+  async function makeRoom(size, f) {
+    for (let i = 0; i < 5; i++) {
+      const code = newCode(), ref = fb.db.ref('ludo/rooms/' + code);
+      const res = await ref.transaction(r => r ? undefined : { size, fee: f, players: [fb.uid] });
+      if (res.committed) return code;
+    }
+    throw new Error('code');
+  }
+  async function joinRoom(code) {
+    const res = await fb.db.ref('ludo/rooms/' + code).transaction(r => {
+      if (!r) return r;
+      if (Object.keys(r.left || {}).length || r.players.length >= r.size || r.players.includes(fb.uid) || !enough(r.fee || 0)) return;
+      r.players.push(fb.uid); return r;
+    });
+    return res.committed && !!res.snapshot.val();
+  }
+  function watch(code, open) {
+    const ref = fb.db.ref('ludo/rooms/' + code);
+    const me = pending = { code, ref, open };
+    ref.child('left/' + fb.uid).onDisconnect().set(true);
+    me.cb = snap => {
+      const r = snap.val();
+      if (!r) return;
+      const gone = r.left || {};
+      if (!online && Object.keys(gone).length) { leave(); choose(); $('lu-net').hidden = false; $('lu-net-form').hidden = false; netSay('একজন খেলোয়াড় চলে গেছেন। আবার চেষ্টা করুন।'); return; }
+      if (!online) {
+        if (r.players.length < r.size) { netSay((open ? 'খেলোয়াড় খোঁজা হচ্ছে… ' : `রুম কোড: ${code} — বন্ধুদের পাঠান। `) + `(${r.players.length}/${r.size})`); return; }
+        if (me.open) me.open.remove();
+        seats = [...SEATS[r.size]].sort(); partnerMode = false;
+        online = Object.assign(me, { seat: SEATS[r.size][r.players.indexOf(fb.uid)], seen: new Set(), queue: [], gone: new Set() });
+        online.tick = setInterval(pump, 120);
+        $('lu-net').hidden = true; fresh(); pay(r.fee || 0, r.size, online.seat); say(turnText() + (human() ? '। ছক্কায় চাপ দিন।' : ''));
+      }
+      const remote = {}; SEATS[r.size].forEach((seat, i) => { remote[seat] = r.names?.[r.players[i]]; });
+      showNames(remote);
+      if (!over && !roll) say(online ? turnText() : '');
+      if (!over && r.players.find(u => !gone[u]) === fb.uid) r.players.forEach((u, i) => {
+        const seat = SEATS[r.size][i];
+        if (gone[u] && !online.gone.has(seat)) { online.gone.add(seat); online.ref.child('log').push({ s: seat, q: 1 }); }
+      });
+      Object.keys(r.log || {}).sort().forEach(k => { if (!online.seen.has(k)) { online.seen.add(k); online.queue.push(r.log[k]); } });
+    };
+    ref.child('names/' + fb.uid).set(clean(names[3]));
+    ref.on('value', me.cb);
+  }
+  function pump() {
+    const a = online?.queue[0];
+    if (!a || over) return;
+    if (a.q) { if (moving === -1 && !$('lu-die').classList.contains('rolling')) { online.queue.shift(); surrender(a.s); } return; }
+    if (a.s !== turn) { online.queue.shift(); return; }
+    if (a.r && !roll) { online.queue.shift(); throwDie(a.r); }
+    else if (a.m !== undefined && roll && moves.includes(a.m)) { online.queue.shift(); move(a.m); }
+  }
+  let sent = '';
+  function send(a) {
+    const id = `${online.seen.size}:${a.r ? 'r' : 'm'}`;
+    if (sent === id || online.queue.length) return;
+    sent = id;
+    online.ref.child('log').push({ s: online.seat, ...a }).catch(() => { sent = ''; say('ইন্টারনেট সমস্যা, আবার চাপ দিন।'); });
+  }
+  function act(k) { if (online) send({ m: k }); else move(k); }
+  let clockKey = '', clockEnd = 0;
+  setInterval(() => {
+    const c = $('lu-clock'); if (c.parentNode !== $('lu-roll')) $('lu-roll').appendChild(c);
+    const rolling = $('lu-die').classList.contains('rolling');
+    if (!online || over || rolling || moving !== -1 || (roll && !moves.length)) { c.hidden = true; clockKey = ''; return; }
+    const key = `${online.ref.key}:${online.seen.size}:${turn}:${roll ? 'm' : 'r'}`;
+    if (key !== clockKey) { clockKey = key; clockEnd = Date.now() + 15000; }
+    const left = Math.max(0, Math.ceil((clockEnd - Date.now()) / 1000));
+    c.hidden = false; c.textContent = `⏱ ${left.toLocaleString('bn-BD')}`;
+    if (left || !human() || online.queue.length) return;
+    if (!roll) send({ r: 1 + Math.floor(Math.random() * 6) });
+    else send({ m: moves.reduce((x, k) => worth(actor(), k) > worth(actor(), x) ? k : x) });
+  }, 250);
+  function leave() {
+    const me = pending; if (!me) return;
+    pending = online = null; sent = ''; showNames();
+    clearInterval(me.tick);
+    me.ref.off('value', me.cb);
+    me.ref.child('left/' + fb.uid).onDisconnect().cancel();
+    me.ref.child('left/' + fb.uid).set(true);
+    if (me.open) me.open.remove();
+  }
+  async function start(how) {
+    const size = Number($('lu-size').value), f = fee();
+    if (how !== 'join' && !enough(f)) { netSay('যথেষ্ট পয়েন্ট নেই। ফি কমান।'); return; }
+    $('lu-net-form').hidden = true; netSay('সংযোগ হচ্ছে…');
+    try {
+      await connect(); leave();
+      if (how === 'join') {
+        const code = $('lu-code').value.trim();
+        if (!/^\d{6}$/.test(code) || !await joinRoom(code)) throw new Error('room');
+        watch(code);
+      } else if (how === 'make') watch(await makeRoom(size, f));
+      else {
+        const open = fb.db.ref(`ludo/open/${size}-${f}`), mine = await makeRoom(size, f);
+        for (let i = 0; i < 3; i++) {
+          const code = (await open.transaction(c => c || mine)).snapshot.val();
+          if (code === mine) { open.onDisconnect().remove(); watch(mine, open); return; }
+          if (await joinRoom(code)) { watch(code); return; }
+          await open.transaction(c => c === code ? null : c);
+        }
+        throw new Error('busy');
+      }
+    } catch (e) {
+      $('lu-net-form').hidden = false;
+      netSay(e.message === 'config' ? 'অনলাইন এখনো চালু হয়নি: Firebase config বসাতে হবে।' : e.message === 'room' ? 'কোড ভুল, রুম ভরে গেছে, বা পয়েন্ট কম।' : 'সংযোগ হয়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।');
+    }
+  }
+  $('lu-online').onclick = () => { showBal(); $('lu-net').hidden = false; $('lu-net-form').hidden = false; netSay(''); };
+  $('lu-net-close').onclick = () => { leave(); $('lu-net').hidden = true; };
+  $('lu-make').onclick = () => start('make');
+  $('lu-join').onclick = () => start('join');
+  $('lu-find').onclick = () => start('find');
+  $('lu-name-ok').onclick = () => {
+    const v = clean($('lu-name-in').value);
+    names[online ? 3 : editing] = v;
+    try { localStorage.setItem('lu-names', JSON.stringify(names)); } catch (e) {}
+    if (online) online.ref.child('names/' + fb.uid).set(v); else showNames();
+    $('lu-namebox').hidden = true;
+    if (!over && !roll) say(online ? turnText() : '');
+  };
+  $('lu-names-open').onclick = () => {
+    showNames();
+    $('lu-fields').replaceChildren(...P.map((q, p) => {
+      const e = document.createElement('input');
+      e.maxLength = 12; e.value = clean(names[p]); e.placeholder = COLORS[p]; e.dataset.p = p;
+      e.setAttribute('aria-label', `${COLORS[p]} খেলোয়াড়ের নাম`); e.style.borderColor = q.color;
+      return e;
+    }));
+    $('lu-allnames').hidden = false;
+  };
+  $('lu-all-ok').onclick = () => {
+    document.querySelectorAll('#lu-fields input').forEach(e => { names[e.dataset.p] = clean(e.value); });
+    try { localStorage.setItem('lu-names', JSON.stringify(names)); } catch (e) {}
+    showNames(); $('lu-allnames').hidden = true;
+  };
+  $('lu-all-no').onclick = () => { $('lu-allnames').hidden = true; };
+  $('lu-name-no').onclick = () => { $('lu-namebox').hidden = true; };
+  let asking = 'new', quitter = 3;
+  const ask = (kind, html) => { asking = kind; document.querySelector('#lu-ask p').innerHTML = html; $('lu-ask').hidden = false; };
+  $('lu-again').onclick = () => ask('new', 'নতুন করে খেলা শুরু করবেন?<br><small>চলতি খেলার বাজি ফেরত আসবে না।</small>');
+  $('lu-giveup').onclick = () => {
+    if (over) return;
+    if (!online && humans.length > 1) {
+      $('lu-who').replaceChildren(...seats.map(p => {
+        const e = document.createElement('button');
+        e.type = 'button'; e.textContent = P[p].name; e.style.cssText = `background:${P[p].color};color:#fff`;
+        e.onclick = () => { $('lu-whobox').hidden = true; ask('quit', `${P[p].name} কি হার মানবেন?`); quitter = p; };
+        return e;
+      }));
+      $('lu-whobox').hidden = false;
+      return;
+    }
+    quitter = online ? online.seat : humans[0];
+    ask('quit', 'আপনি কি হার মানবেন?<br><small>বাজির পয়েন্ট ফেরত আসবে না।</small>');
+  };
+  $('lu-who-no').onclick = () => { $('lu-whobox').hidden = true; };
+  $('lu-yes').onclick = () => {
+    $('lu-ask').hidden = true;
+    if (asking === 'new') { leave(); choose(); return; }
+    if (over) return;
+    if (online) { leave(); choose(); say('আপনি হার মেনেছেন।'); }
+    else surrender(quitter);
+  };
+  $('lu-no').onclick = () => { $('lu-ask').hidden = true; };
+  fresh(); choose(); showBal();
+})();
+</script>
+
+<script>
+/* Ludo admin bridge: sends non-sensitive game point telemetry to the parent admin UI.
+   Real cross-device sync must be implemented by a trusted backend. */
+(function(){
+  const KEY='ludo_local_player_id';
+  let uid=localStorage.getItem(KEY);
+  if(!uid){uid='LOCAL-'+Math.random().toString(36).slice(2,10).toUpperCase();localStorage.setItem(KEY,uid);}
+  function report(event, extra={}){
+    const payload={type:'LUDO_GAME_EVENT',event,userId:uid,at:new Date().toISOString(),...extra};
+    try{window.parent.postMessage(payload,location.origin);}catch(e){}
+    try{const k='ludo_local_events_v1',a=JSON.parse(localStorage.getItem(k)||'[]');a.push(payload);localStorage.setItem(k,JSON.stringify(a.slice(-300)));}catch(e){}
+  }
+  const attach=()=>{if(!window.mouPoints||window.mouPoints.__adminWrapped)return;
+    const original=window.mouPoints.add.bind(window.mouPoints);
+    window.mouPoints.add=function(n){const result=original(n);report('points_changed',{delta:Number(n)||0,balance:window.mouPoints.get()});return result;};
+    window.mouPoints.__adminWrapped=true;report('game_opened',{balance:window.mouPoints.get()});
+  };
+  let tries=0;const timer=setInterval(()=>{attach();if(window.mouPoints?.__adminWrapped||++tries>40)clearInterval(timer);},250);
+})();
+</script>
+
+</body>
+</html>
