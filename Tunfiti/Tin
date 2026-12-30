@@ -1,1843 +1,706 @@
-
 <!DOCTYPE html>
 <html lang="bn">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>কার্ড গেম হাব (Offline)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lucky Draw — User App</title>
   <style>
     :root {
-      --bg: #f4f6f5;
+      --bg: #f4f6f8;
       --surface: #ffffff;
-      --surface-alt: #f0f3f2;
-      --table-bg: #1e4d3b;
-      --table-border: #163a2c;
-      --text: #1c2826;
-      --muted: #5c6b68;
-      --primary: #1e6b52;
-      --primary-hover: #175440;
-      --danger: #b83227;
-      --border: #dce3e1;
-      --red: #c0392b;
-      --black: #1e272e;
-      --gold: #f1c40f;
-      --banner-bg: #e9f4ef;
-      --banner-border: #b8d8ca;
-      --banner-text: #164434;
-      --soon-bg: #eceff0;
-      --soon-border: #bcc7c4;
-      --shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-      --radius: 14px;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #0f766e;
+      --primary-light: #e6f4f1;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
     }
 
-    [data-theme="dark"] {
-      --bg: #121817;
-      --surface: #1b2422;
-      --surface-alt: #24302d;
-      --table-bg: #16382b;
-      --table-border: #0f291f;
-      --text: #e6ecea;
-      --muted: #9eb0ab;
-      --primary: #2a8567;
-      --primary-hover: #226d54;
-      --danger: #d1483d;
-      --border: #2c3a36;
-      --banner-bg: #1c332b;
-      --banner-border: #2e5749;
-      --banner-text: #cdebe0;
-      --soon-bg: #1e2826;
-      --soon-border: #33423e;
-      --shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Bengali", sans-serif;
-      background-color: var(--bg);
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
       color: var(--text);
-      min-height: 100dvh;
-      display: flex;
-      flex-direction: column;
-      transition: background-color 0.2s ease, color 0.2s ease;
+      padding-bottom: 72px;
+      line-height: 1.5;
     }
 
-    /* ---------- Top Bar ---------- */
-    .topbar {
+    header {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      padding: 10px 14px;
+      padding: 14px 16px;
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      align-items: center;
       position: sticky;
       top: 0;
       z-index: 10;
     }
-
-    .player-info { display: flex; align-items: center; gap: 9px; cursor: pointer; min-width: 0; }
-    .avatar {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: var(--banner-bg);
-      color: var(--primary);
-      display: grid;
-      place-items: center;
-      font-weight: 700;
-      font-size: 15px;
-      flex-shrink: 0;
-    }
-    .player-name { font-weight: 600; font-size: 14px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .player-sub { font-size: 11px; color: var(--muted); }
-    .topbar-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-    .icon-btn {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 6px 9px;
-      border-radius: 10px;
-      font-size: 12.5px;
+    header h1 { font-size: 18px; font-weight: 700; color: var(--primary); }
+    .net-badge {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--success-bg);
+      color: var(--success);
       font-weight: 600;
-      cursor: pointer;
+    }
+    .net-badge.offline {
+      background: var(--warning-bg);
+      color: var(--warning);
     }
 
-    /* ---------- Main Content ---------- */
-    main {
-      flex: 1;
+    main { max-width: 640px; margin: 0 auto; padding: 16px; }
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
       padding: 14px;
-      padding-bottom: 84px;
-      max-width: 780px;
-      width: 100%;
-      margin: 0 auto;
-    }
-
-    .screen { display: none; }
-    .screen.active { display: block; }
-    .section-title { font-size: 16px; font-weight: 700; margin-bottom: 12px; }
-
-    /* ---------- Resume Banner ---------- */
-    .resume-banner {
-      background: var(--banner-bg);
-      border: 1px solid var(--banner-border);
-      border-radius: var(--radius);
-      padding: 12px 14px;
       margin-bottom: 14px;
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
     }
-    .resume-banner.visible { display: flex; }
-    .resume-text { font-size: 13px; line-height: 1.4; color: var(--banner-text); }
 
-    /* ---------- Home Cards ---------- */
-    .game-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin-bottom: 16px;
+    .ticket-card {
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.1s ease;
     }
-    .game-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      box-shadow: var(--shadow);
+    .ticket-card:hover {
+      border-color: var(--primary);
+    }
+    .ticket-card:active {
+      transform: scale(0.99);
+    }
+    .tap-hint {
+      font-size: 12px;
+      color: var(--primary);
+      font-weight: 600;
+      margin-top: 6px;
+      display: inline-block;
+    }
+
+    .prize-header {
       display: flex;
-      flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 10px;
     }
-    .game-header { display: flex; align-items: center; gap: 12px; }
-    .game-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 12px;
-      background: var(--banner-bg);
-      display: grid;
-      place-items: center;
-      font-size: 24px;
+    .prize-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 10px;
+      background: var(--primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
       flex-shrink: 0;
     }
-    .game-title { font-size: 17px; font-weight: 700; }
-    .game-desc { font-size: 13px; color: var(--muted); margin-top: 2px; }
-
-    .btn-primary {
-      width: 100%;
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      border-radius: 10px;
-      padding: 11px 14px;
-      font-size: 14px;
+    .prize-title { font-size: 16px; font-weight: 700; }
+    .prize-meta { font-size: 13px; color: var(--muted); }
+    .countdown {
+      font-size: 12px;
       font-weight: 600;
-      cursor: pointer;
-    }
-    .btn-primary:hover { background: var(--primary-hover); }
-    .btn-primary.inline { width: auto; padding: 9px 14px; font-size: 13px; }
-    .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
-
-    .btn-danger {
-      background: var(--danger);
-      color: #fff;
-      border: none;
-      border-radius: 10px;
-      padding: 9px 14px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-danger:disabled { opacity: 0.45; cursor: not-allowed; }
-
-    .btn-secondary {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .btn-secondary:disabled { opacity: 0.45; cursor: not-allowed; }
-
-    .coming-soon {
-      background: var(--soon-bg);
-      border: 1px dashed var(--soon-border);
-      border-radius: var(--radius);
-      padding: 14px 16px;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.5;
-    }
-
-    /* ---------- Table ---------- */
-    .table-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
-    }
-    .round-badge {
-      background: var(--banner-bg);
-      color: var(--primary);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 99px;
-      margin-left: 6px;
-    }
-    .table-surface {
-      background: var(--table-bg);
-      border: 4px solid var(--table-border);
-      border-radius: 18px;
-      padding: 14px 10px;
-      color: #eef5f2;
-      box-shadow: inset 0 2px 12px rgba(0, 0, 0, 0.25);
-    }
-
-    .bots-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .bot-box {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 10px;
-      padding: 8px 6px;
-      text-align: center;
-      font-size: 12px;
-    }
-    .bot-box.active-turn { border-color: var(--gold); background: rgba(241, 196, 15, 0.15); }
-    .bot-stat { font-weight: 700; margin-top: 3px; font-size: 12px; color: #cde8dc; }
-    .bot-total { font-size: 11px; color: #f4df89; margin-top: 2px; }
-
-    /* ---------- Center Area ---------- */
-    .trick-area {
-      background: rgba(0, 0, 0, 0.18);
-      border-radius: 14px;
-      padding: 12px;
-      min-height: 126px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin-bottom: 12px;
-      text-align: center;
-    }
-    .trick-status { font-size: 13px; color: #e4f2ec; line-height: 1.4; }
-    .trick-cards { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
-    .trick-slot { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; color: #cde8dc; }
-
-    /* ---------- Crazy Eights Center ---------- */
-    .c8-board {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 18px;
-      flex-wrap: wrap;
-      margin-top: 4px;
-    }
-    .c8-pile {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      color: #d6ebe2;
-    }
-    .draw-back {
-      width: 54px;
-      height: 76px;
-      border-radius: 9px;
-      border: 2px solid #d5e6df;
-      background: repeating-linear-gradient(
-        45deg,
-        #174736,
-        #174736 6px,
-        #1f5c46 6px,
-        #1f5c46 12px
-      );
-      color: #ffffff;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.25);
-    }
-    .draw-back:disabled { opacity: 0.45; cursor: not-allowed; }
-    .suit-badge {
-      background: rgba(255, 255, 255, 0.95);
-      color: #1c2826;
-      border-radius: 99px;
-      padding: 4px 12px;
-      font-size: 13px;
-      font-weight: 700;
-    }
-    .suit-badge.red { color: var(--red); }
-    .suit-picker { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
-    .suit-btn {
-      background: #ffffff;
-      border: 1px solid #d5e6df;
-      border-radius: 10px;
-      padding: 8px 14px;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .suit-btn.red { color: var(--red); }
-    .suit-btn.black { color: var(--black); }
-
-    /* ---------- Bluff Center ---------- */
-    .bluff-info {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      font-size: 13px;
-    }
-    .bluff-pile-box {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin: 4px 0;
-    }
-    .bluff-rank-select {
-      padding: 8px 10px;
-      border-radius: 10px;
-      border: 1px solid #d5e6df;
-      background: #fff;
-      color: #1c2826;
-      font-weight: 700;
-      font-size: 13px;
-    }
-    .bluff-controls {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 4px;
-    }
-
-    /* ---------- Hazari 4 Sets Grid ---------- */
-    .hz-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; width: 100%; }
-    @media (max-width: 480px) { .hz-grid { grid-template-columns: 1fr; } }
-    .hz-set-box {
-      background: rgba(255, 255, 255, 0.08);
-      border: 2px solid rgba(255, 255, 255, 0.18);
-      border-radius: 12px;
-      padding: 8px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      min-height: 102px;
-    }
-    .hz-set-box.active-target { border-color: var(--gold); background: rgba(241, 196, 15, 0.12); }
-    .hz-set-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #d6ebe2; gap: 4px; }
-    .hz-set-rank {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #f4df89;
-      background: rgba(0, 0, 0, 0.25);
-      padding: 2px 7px;
-      border-radius: 99px;
+      color: var(--warning);
+      background: var(--warning-bg);
+      padding: 3px 8px;
+      border-radius: 6px;
       white-space: nowrap;
     }
-    .hz-set-cards { display: flex; gap: 5px; justify-content: center; align-items: center; flex-wrap: wrap; min-height: 60px; }
-    .hz-empty { font-size: 11.5px; color: rgba(255, 255, 255, 0.55); }
-    .hz-order-ok { font-size: 12px; color: #b7f5d2; font-weight: 600; }
-    .hz-order-warn { font-size: 12px; color: #ffd089; }
-    .hz-compare-list { width: 100%; display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
-    .hz-compare-row {
-      background: rgba(255, 255, 255, 0.96);
-      color: #1c2826;
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 12px;
-      text-align: left;
-      line-height: 1.5;
-    }
-    .hz-compare-title {
-      font-weight: 700;
-      color: #1e6b52;
-      margin-bottom: 3px;
-      display: flex;
-      justify-content: space-between;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
 
-    /* ---------- Bid Panel ---------- */
-    .bid-panel { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; }
-    .bid-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
-    .bid-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      border: 1px solid #d5e6df;
-      background: #ffffff;
-      color: #1e6b52;
-      font-weight: 700;
-      font-size: 15px;
-      cursor: pointer;
-    }
-    .bid-btn:hover { background: #e8f5ef; }
-
-    /* ---------- Score Summary ---------- */
-    .summary-table {
+    .btn {
       width: 100%;
-      border-collapse: collapse;
-      font-size: 12.5px;
-      margin-top: 6px;
-      background: rgba(255, 255, 255, 0.97);
-      color: #1c2826;
-      border-radius: 10px;
-      overflow: hidden;
+      padding: 11px;
+      border: none;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 8px;
     }
-    .summary-table th, .summary-table td { padding: 7px 5px; border-bottom: 1px solid #dce3e1; text-align: center; }
-    .summary-table th { background: #edf5f1; font-weight: 700; }
-    .summary-table tr.winner-row { background: #fff9db; font-weight: 700; }
-    .next-action-wrap { margin-top: 10px; display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+    .btn:active { opacity: 0.9; }
+    .btn:disabled { background: #94a3b8; cursor: not-allowed; }
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
 
-    /* ---------- Player Info & Hand ---------- */
-    .player-bar {
+    .ticket-num {
+      font-family: "Courier New", monospace;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--text);
+    }
+    .status-pill {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .status-pending { background: var(--warning-bg); color: var(--warning); }
+    .status-won { background: var(--success-bg); color: var(--success); }
+    .status-lost { background: var(--danger-bg); color: var(--danger); }
+
+    .row-between {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 12px;
-      color: #d6ebe2;
-      margin: 6px 4px 8px;
-      flex-wrap: wrap;
-      gap: 6px;
+      gap: 8px;
     }
-    .table-actions { display: flex; justify-content: center; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
-    .hand-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; min-height: 70px; }
 
-    /* ---------- Playing Cards ---------- */
-    .playing-card {
-      width: 48px;
-      height: 68px;
-      background: #f9fbfa;
-      border: 1px solid #d5dbd9;
-      border-radius: 8px;
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.22);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 4px 5px;
-      font-weight: 700;
-      user-select: none;
-      cursor: pointer;
-      transition: transform 0.12s ease, opacity 0.12s ease;
-    }
-    .playing-card.red { color: var(--red); }
-    .playing-card.black { color: var(--black); }
-    .playing-card.valid { box-shadow: 0 0 0 2px var(--gold), 0 4px 8px rgba(0, 0, 0, 0.28); }
-    .playing-card.valid:hover { transform: translateY(-6px); }
-    .playing-card.selected {
-      transform: translateY(-9px);
-      box-shadow: 0 0 0 2.5px var(--gold), 0 6px 12px rgba(0, 0, 0, 0.32);
-    }
-    .playing-card.disabled { opacity: 0.45; cursor: not-allowed; }
-    .playing-card.mini { width: 42px; height: 60px; }
-    .playing-card.featured { width: 54px; height: 76px; cursor: default; }
-
-    .card-top { font-size: 13px; line-height: 1; }
-    .card-center { font-size: 20px; line-height: 1; text-align: center; align-self: center; }
-    .card-bottom { font-size: 11px; line-height: 1; text-align: right; opacity: 0.7; }
-
-    /* ---------- Info / History ---------- */
-    .info-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px 16px;
-      margin-bottom: 10px;
-      box-shadow: var(--shadow);
+    .empty-state {
+      text-align: center;
+      color: var(--muted);
+      padding: 32px 16px;
       font-size: 14px;
-      line-height: 1.6;
     }
-    .info-card h3 { font-size: 15px; margin-bottom: 6px; }
 
-    /* ---------- Bottom Navigation ---------- */
-    .bottom-nav {
+    nav.bottom-nav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
       background: var(--surface);
       border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      height: 60px;
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 0;
       z-index: 10;
     }
-    .nav-btn {
+    nav.bottom-nav button {
       background: none;
       border: none;
       color: var(--muted);
       font-size: 12px;
       font-weight: 600;
+      cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 3px;
-      cursor: pointer;
+      gap: 2px;
+      padding: 4px 12px;
     }
-    .nav-btn.active { color: var(--primary); }
-    .nav-icon { font-size: 18px; line-height: 1; }
+    nav.bottom-nav button.active { color: var(--primary); }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 18px;
+      width: 100%;
+      max-width: 400px;
+      border: 1px solid var(--border);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal h3 { font-size: 16px; margin-bottom: 8px; }
+    .modal p { font-size: 14px; color: var(--muted); margin-bottom: 12px; }
+    .modal-actions { display: flex; gap: 8px; margin-top: 12px; }
+
+    /* Ticket Details View Styles */
+    .detail-hero {
+      background: var(--primary-light);
+      border: 1px solid #cceae4;
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .detail-number-box {
+      background: var(--bg);
+      border: 1px dashed var(--primary);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .detail-number-box .label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .detail-number-box .value {
+      font-family: "Courier New", monospace;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--primary);
+    }
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      gap: 12px;
+    }
+    .detail-row:last-child { border-bottom: none; }
+    .detail-row .k { color: var(--muted); flex-shrink: 0; }
+    .detail-row .v { font-weight: 600; text-align: right; color: var(--text); }
+
+    .winner-box {
+      margin-top: 12px;
+      background: var(--success-bg);
+      border: 1px solid #bbf7d0;
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .winner-box h4 {
+      font-size: 14px;
+      color: var(--success);
+      margin-bottom: 6px;
+    }
+    .winner-photo-placeholder {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 1px solid #bbf7d0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
   </style>
 </head>
 <body>
 
-  <!-- Top Bar -->
-  <header class="topbar">
-    <div class="player-info" id="editNameBtn" title="নাম পরিবর্তন করতে ট্যাপ করুন">
-      <div class="avatar" id="playerAvatar">প</div>
-      <div>
-        <div class="player-name" id="playerNameDisplay">প্লেয়ার ১</div>
-        <div class="player-sub">অফলাইন • নাম বদলাতে ট্যাপ</div>
-      </div>
-    </div>
-    <div class="topbar-actions">
-      <button class="icon-btn" id="themeToggleBtn" title="ডার্ক/লাইট মোড">🌙</button>
-      <button class="icon-btn" id="soundToggleBtn" title="সাউন্ড চালু/বন্ধ">🔊</button>
-    </div>
+  <header>
+    <h1>Lucky Draw</h1>
+    <span id="netStatus" class="net-badge">অনলাইন</span>
   </header>
 
   <main>
-    <!-- Home Screen -->
-    <section id="screen-home" class="screen active">
-      <div class="resume-banner" id="resumeBanner">
-        <div class="resume-text" id="resumeText">অসমাপ্ত কলব্রেক ম্যাচ পাওয়া গেছে।</div>
-        <button class="btn-primary inline" id="resumeGameBtn">ম্যাচ চালিয়ে যান</button>
-      </div>
-
-      <div class="section-title">খেলা বেছে নিন</div>
-
-      <div class="game-grid">
-        <div class="game-card">
-          <div class="game-header">
-            <div class="game-icon">♠️</div>
-            <div>
-              <div class="game-title">কলব্রেক (Call Bridge)</div>
-              <div class="game-desc">পূর্ণাঙ্গ ৫ রাউন্ড • Auto-Save • ৩টি AI বট</div>
-            </div>
-          </div>
-          <button class="btn-primary" data-start-game="callbridge">নতুন ম্যাচ শুরু করুন</button>
-        </div>
-
-        <div class="game-card">
-          <div class="game-header">
-            <div class="game-icon">♦️</div>
-            <div>
-              <div class="game-title">হাজারি (Hazari)</div>
-              <div class="game-desc">১০০০ পয়েন্ট ম্যাচ • ৩+৩+৩+৪ সেট • ৩টি AI বট</div>
-            </div>
-          </div>
-          <button class="btn-primary" data-start-game="hazari">নতুন ম্যাচ শুরু করুন</button>
-        </div>
-
-        <div class="game-card">
-          <div class="game-header">
-            <div class="game-icon">8️⃣</div>
-            <div>
-              <div class="game-title">ক্রেজি এইটস (Crazy Eights)</div>
-              <div class="game-desc">সহজ ও দ্রুত খেলা • ওয়াইল্ড 8 • ৩টি AI বট</div>
-            </div>
-          </div>
-          <button class="btn-primary" data-start-game="crazyeights">নতুন ম্যাচ শুরু করুন</button>
-        </div>
-
-        <div class="game-card">
-          <div class="game-header">
-            <div class="game-icon">🎭</div>
-            <div>
-              <div class="game-title">ব্লাফ / চিটিং (Bluff)</div>
-              <div class="game-desc">মুখ ঢেকে খেলা • ব্লাফ ধরা • ৩টি AI বট</div>
-            </div>
-          </div>
-          <button class="btn-primary" data-start-game="bluff">নতুন ম্যাচ শুরু করুন</button>
-        </div>
-      </div>
-
-      <div class="coming-soon">
-        <strong>পরবর্তী আপডেটে যুক্ত করা যাবে:</strong> রামি (Rummy), Capacitor APK বিল্ড ও লোকাল ওয়াই-ফাই মাল্টিপ্লেয়ার।
-      </div>
+    <!-- ট্যাব ১: চলমান পুরস্কার -->
+    <section id="tab-home" class="section active">
+      <div id="prizeList"></div>
     </section>
 
-    <!-- Game Table -->
-    <section id="screen-table" class="screen">
-      <div class="table-header">
-        <div>
-          <strong id="activeGameTitle">কলব্রেক</strong>
-          <span class="round-badge" id="roundBadge" style="display:none;">রাউন্ড 1/5</span>
-        </div>
-        <button class="btn-secondary" id="backHomeBtn">← হোমে ফিরুন</button>
-      </div>
-
-      <div class="table-surface">
-        <div class="bots-row">
-          <div class="bot-box" id="seat-1">
-            <div>বট ১ (বাম)</div>
-            <div class="bot-stat" id="bot1Stat">১৩ কার্ড</div>
-            <div class="bot-total" id="bot1Total"></div>
-          </div>
-          <div class="bot-box" id="seat-2">
-            <div>বট ২ (সামনে)</div>
-            <div class="bot-stat" id="bot2Stat">১৩ কার্ড</div>
-            <div class="bot-total" id="bot2Total"></div>
-          </div>
-          <div class="bot-box" id="seat-3">
-            <div>বট ৩ (ডান)</div>
-            <div class="bot-stat" id="bot3Stat">১৩ কার্ড</div>
-            <div class="bot-total" id="bot3Total"></div>
-          </div>
-        </div>
-
-        <div class="trick-area" id="trickArea">
-          <div class="trick-status" id="tableStatus">প্রস্তুত হচ্ছে...</div>
-          <div id="dynamicCenter" style="width:100%;"></div>
-        </div>
-
-        <div class="player-bar">
-          <span id="playerHandLabel">আপনার হাত</span>
-          <span id="playerScoreStat"></span>
-        </div>
-        <div class="hand-container" id="playerHand"></div>
-
-        <div class="table-actions" id="tableActions">
-          <button class="btn-secondary" id="dealAgainBtn">🔀 নতুন ম্যাচ</button>
-          <button class="btn-secondary" id="toggleSortBtn">↕️ সাজান (Sort)</button>
-          <button class="btn-secondary" id="hzAutoBtn" style="display:none;">⚡ অটো-সাজান</button>
-          <button class="btn-secondary" id="hzResetBtn" style="display:none;">↩️ রিসেট সেট</button>
+    <!-- ট্যাব ২: আমার টিকিট হিস্ট্রি (অফলাইন সাপোর্টেড) -->
+    <section id="tab-tickets" class="section">
+      <div class="card" style="background: var(--primary-light); border-color: #cceae4;">
+        <div style="font-size: 13px; color: var(--primary); font-weight: 600;">
+          ইন্টারনেট বন্ধ থাকলেও আপনার কেনা টিকিটের হিস্ট্রি এখানে সংরক্ষিত থাকে। বিস্তারিত দেখতে যেকোনো টিকিটে ক্লিক করুন।
         </div>
       </div>
+      <div id="ticketList"></div>
     </section>
 
-    <!-- History Screen -->
-    <section id="screen-history" class="screen">
-      <div class="section-title">ম্যাচ হিস্ট্রি (লোকাল)</div>
-      <div id="historyList"></div>
-    </section>
-
-    <!-- Rules Screen -->
-    <section id="screen-rules" class="screen">
-      <div class="section-title">সংক্ষিপ্ত নিয়মাবলী</div>
-      <div class="info-card">
-        <h3>কলব্রেক (Call Bridge) — ৫ রাউন্ড</h3>
-        ৪ জন খেলোয়াড় ১৩টি করে তাস পান। প্রতি রাউন্ডে ১–৮ পর্যন্ত কল করতে হয়। স্পেড (♠) সবসময় ট্রাম্প। কল পূরণ হলে <strong>কল + ০.১ × অতিরিক্ত হাত</strong>, না হলে <strong>−কল</strong> পয়েন্ট।
-      </div>
-      <div class="info-card">
-        <h3>হাজারি (Hazari) — ১০০০ পয়েন্ট</h3>
-        ১৩টি তাস দিয়ে ৩+৩+৩+৪ হিসেবে ৪টি সেট বানাতে হয়: ট্রয় → কালার রান → রান → কালার → পেয়ার → হাই কার্ড। যে আগে <strong>১০০০ পয়েন্ট</strong> করবে, সে জয়ী।
-      </div>
-      <div class="info-card">
-        <h3>ক্রেজি এইটস (Crazy Eights)</h3>
-        সবাই ৭টি করে তাস পায়। মাঝখানের খোলা তাসের <strong>রং (স্যুট)</strong> বা <strong>নম্বর</strong> মিলিয়ে তাস ফেলতে হয়। <strong>8</strong> হলো ওয়াইল্ড কার্ড—যে কোনো সময় ফেলে নতুন স্যুট ঠিক করা যায়।
-      </div>
-      <div class="info-card">
-        <h3>ব্লাফ / চিটিং (Bluff)</h3>
-        সবাই ১৩টি করে তাস পায়। ১–৪টি তাস মুখ ঢেকে (উল্টো করে) নির্দিষ্ট র‍্যাংক ঘোষণা করে খেলতে হয়। কেউ মিথ্যা বলেছে মনে হলে <strong>“ব্লাফ! (ধরুন)”</strong> চাপুন। যে মিথ্যা বলেছে (বা ভুল অভিযোগ করেছে), সে পুরো পাইলটি তুলে নেবে।
-      </div>
+    <!-- ট্যাব ৩: বিজয়ীদের তালিকা -->
+    <section id="tab-winners" class="section">
+      <div id="winnerList"></div>
     </section>
   </main>
 
-  <!-- Bottom Navigation -->
   <nav class="bottom-nav">
-    <button class="nav-btn active" data-tab="home">
-      <span class="nav-icon">🏠</span>
-      <span>হোম</span>
+    <button class="active" onclick="switchTab('home', this)">
+      <span>🎁</span><span>পুরস্কার</span>
     </button>
-    <button class="nav-btn" data-tab="history">
-      <span class="nav-icon">📊</span>
-      <span>হিস্ট্রি</span>
+    <button onclick="switchTab('tickets', this)">
+      <span>🎫</span><span>আমার টিকিট</span>
     </button>
-    <button class="nav-btn" data-tab="rules">
-      <span class="nav-icon">📖</span>
-      <span>নিয়ম</span>
+    <button onclick="switchTab('winners', this)">
+      <span>🏆</span><span>বিজয়ী</span>
     </button>
   </nav>
 
+  <!-- টিকিট কেনার কনফার্মেশন মডাল -->
+  <div id="buyModal" class="modal-backdrop">
+    <div class="modal">
+      <h3 id="modalTitle">টিকিট নিশ্চিত করুন</h3>
+      <p id="modalDesc"></p>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeModal()">বাতিল</button>
+        <button class="btn" id="confirmBuyBtn">পেমেন্ট ও নিশ্চিত</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- টিকিট ডিটেইলস ভিউ মডাল -->
+  <div id="ticketDetailModal" class="modal-backdrop" onclick="handleDetailBackdropClick(event)">
+    <div class="modal">
+      <div class="row-between" style="margin-bottom: 10px;">
+        <h3 style="margin: 0;">টিকিটের বিস্তারিত</h3>
+        <span id="detailStatusBadge" class="status-pill status-pending">অপেক্ষমাণ</span>
+      </div>
+
+      <div class="detail-hero">
+        <div id="detailPrizeIcon" class="prize-icon" style="background: #ffffff;">🎁</div>
+        <div>
+          <div id="detailPrizeName" class="prize-title">পুরস্কার</div>
+          <div id="detailMarketValue" class="prize-meta">বাজারমূল্য: —</div>
+        </div>
+      </div>
+
+      <div class="detail-number-box">
+        <div class="label">ইউনিক ১০ সংখ্যার টিকিট নম্বর</div>
+        <div id="detailTicketNumber" class="value">0000000000</div>
+      </div>
+
+      <div>
+        <div class="detail-row">
+          <span class="k">টিকিট মূল্য</span>
+          <span id="detailPrice" class="v">—</span>
+        </div>
+        <div class="detail-row">
+          <span class="k">কেনার তারিখ ও সময়</span>
+          <span id="detailPurchasedAt" class="v">—</span>
+        </div>
+        <div class="detail-row">
+          <span class="k">ড্রয়ের তারিখ ও সময়</span>
+          <span id="detailDrawTime" class="v">—</span>
+        </div>
+        <div class="detail-row">
+          <span class="k">ফলাফলের অবস্থা</span>
+          <span id="detailResultText" class="v">—</span>
+        </div>
+      </div>
+
+      <!-- বিজয়ী হলে এই অংশটি দেখাবে -->
+      <div id="detailWinnerSection" class="winner-box" style="display: none;">
+        <h4>অভিনন্দন! বিজয়ীর তথ্য</h4>
+        <div style="display: flex; gap: 12px; align-items: center;">
+          <div class="winner-photo-placeholder" id="detailWinnerPhoto">👤</div>
+          <div style="font-size: 13px; color: var(--text);">
+            <div>নাম: <strong id="detailWinnerName">—</strong></div>
+            <div>জেলা ও থানা: <strong id="detailWinnerLocation">—</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeTicketDetail()">বন্ধ করুন</button>
+      </div>
+    </div>
+  </div>
+
   <script>
-    /* ============================================================
-       ০. অফলাইন সাউন্ড ইফেক্ট (Web Audio API)
-       ============================================================ */
-    const SoundFX = {
-      ctx: null,
-      ensure() {
-        if (!this.ctx) {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (AudioCtx) this.ctx = new AudioCtx();
-        }
-        if (this.ctx && this.ctx.state === "suspended") this.ctx.resume().catch(() => {});
+    // ১. ডেমো ক্যাম্পেইন ডেটা (পরে এটি Firestore থেকে আসবে)
+    const CAMPAIGNS = [
+      {
+        id: "cmp_bike_01",
+        name: "মোটরসাইকেল",
+        icon: "🏍️",
+        marketValue: "১,৩৫,০০০ টাকা",
+        ticketPrice: 50,
+        minSales: 4000,
+        soldCount: 2850,
+        prizeCount: 1,
+        drawTime: Date.now() + 1000 * 60 * 60 * 28 // ২৮ ঘণ্টা পর
       },
-      tone(freq, duration, type = "sine", vol = 0.08, delay = 0) {
-        if (!state.profile.sound) return;
-        this.ensure();
-        if (!this.ctx) return;
-        const now = this.ctx.currentTime + delay;
-        const osc = this.ctx.createOscillator();
-        const gain = this.ctx.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, now);
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.exponentialRampToValueAtTime(vol, now + 0.01);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
-        osc.connect(gain);
-        gain.connect(this.ctx.destination);
-        osc.start(now);
-        osc.stop(now + duration + 0.02);
+      {
+        id: "cmp_ecycle_01",
+        name: "ইলেকট্রিক সাইকেল",
+        icon: "🚲",
+        marketValue: "২৮,০০০ টাকা",
+        ticketPrice: 20,
+        minSales: 1500,
+        soldCount: 1520,
+        prizeCount: 1,
+        drawTime: Date.now() + 1000 * 60 * 60 * 6 // ৬ ঘণ্টা পর
       },
-      click() { this.tone(520, 0.05, "triangle", 0.05); },
-      card() { this.tone(280, 0.06, "triangle", 0.08); },
-      alert() { this.tone(220, 0.14, "sawtooth", 0.07); this.tone(180, 0.18, "sawtooth", 0.07, 0.12); },
-      deal() {
-        this.tone(260, 0.05, "triangle", 0.05, 0);
-        this.tone(330, 0.05, "triangle", 0.05, 0.06);
-        this.tone(410, 0.06, "triangle", 0.05, 0.12);
-      },
-      win() {
-        this.tone(523, 0.12, "sine", 0.07, 0);
-        this.tone(659, 0.16, "sine", 0.07, 0.09);
-      },
-      matchWin() {
-        this.tone(523, 0.12, "sine", 0.08, 0);
-        this.tone(659, 0.12, "sine", 0.08, 0.1);
-        this.tone(784, 0.24, "sine", 0.08, 0.2);
+      {
+        id: "cmp_fridge_01",
+        name: "রেফ্রিজারেটর",
+        icon: "🧊",
+        marketValue: "৪২,০০০ টাকা",
+        ticketPrice: 30,
+        minSales: 2000,
+        soldCount: 940,
+        prizeCount: 2,
+        drawTime: Date.now() + 1000 * 60 * 60 * 72 // ৭২ ঘণ্টা পর
       }
-    };
+    ];
 
-    const AdBridge = {
-      onMatchEnd(gameName) {
-        console.log(`[AdBridge] ${gameName} ম্যাচ শেষ — বিজ্ঞাপন দেখানোর নিরাপদ সময়।`);
+    // ২. ডেমো বিজয়ীদের হিস্ট্রি
+    const DEFAULT_WINNERS = [
+      {
+        drawId: "DRW-2026-101",
+        prizeName: "স্মার্টফোন",
+        ticketNumber: "1133225566",
+        winnerName: "মোঃ করিম হোসেন",
+        location: "রাজশাহী, বোয়ালিয়া",
+        drawDate: "২০২৬-১২-২০"
+      },
+      {
+        drawId: "DRW-2026-102",
+        prizeName: "এলইডি টিভি",
+        ticketNumber: "4488112299",
+        winnerName: "সুমাইয়া আক্তার",
+        location: "ঢাকা, মিরপুর",
+        drawDate: "২০২৬-১২-২৫"
       }
-    };
+    ];
 
-    /* ============================================================
-       ১. কমন ৫২-কার্ড ইঞ্জিন
-       ============================================================ */
-    const CardEngine = {
-      suits: [
-        { code: "S", symbol: "♠", name: "ইস্কাবন", color: "black", order: 0 },
-        { code: "H", symbol: "♥", name: "হরতন",   color: "red",   order: 1 },
-        { code: "C", symbol: "♣", name: "চিড়িতন", color: "black", order: 2 },
-        { code: "D", symbol: "♦", name: "রুইতন",  color: "red",   order: 3 }
-      ],
-      ranks: [
-        { label: "2", value: 2 },  { label: "3", value: 3 },
-        { label: "4", value: 4 },  { label: "5", value: 5 },
-        { label: "6", value: 6 },  { label: "7", value: 7 },
-        { label: "8", value: 8 },  { label: "9", value: 9 },
-        { label: "10", value: 10 }, { label: "J", value: 11 },
-        { label: "Q", value: 12 }, { label: "K", value: 13 },
-        { label: "A", value: 14 }
-      ],
-      suitByCode(code) { return this.suits.find(s => s.code === code) || this.suits[0]; },
-      createDeck() {
-        const deck = [];
-        for (const suit of this.suits) {
-          for (const rank of this.ranks) {
-            deck.push({
-              id: `${rank.label}${suit.code}`,
-              suit: suit.code, symbol: suit.symbol, color: suit.color,
-              suitOrder: suit.order, label: rank.label, value: rank.value
-            });
-          }
-        }
-        return deck;
-      },
-      shuffle(deck) {
-        const copy = [...deck];
-        for (let i = copy.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [copy[i], copy[j]] = [copy[j], copy[i]];
-        }
-        return copy;
-      },
-      dealToPlayers(deck, playerCount = 4) {
-        const hands = Array.from({ length: playerCount }, () => []);
-        deck.forEach((card, index) => hands[index % playerCount].push(card));
-        return hands;
-      },
-      sortHand(hand) {
-        return [...hand].sort((a, b) => {
-          if (a.suitOrder !== b.suitOrder) return a.suitOrder - b.suitOrder;
-          return b.value - a.value;
-        });
-      }
-    };
+    const STORAGE_TICKETS = "ld_my_tickets_v1";
+    const STORAGE_WINNERS = "ld_winners_cache_v1";
 
-    /* ============================================================
-       ২. হাজারি (Hazari) ইঞ্জিন
-       ============================================================ */
-    const HazariEngine = {
-      SET_LIMITS: [3, 3, 3, 4],
-      TARGET_SCORE: 1000,
-      cardPoints(card) { return card.value >= 10 ? 10 : 5; },
-      setPoints(cards) { return cards.reduce((sum, c) => sum + this.cardPoints(c), 0); },
-      evalThree(cards) {
-        const vals = cards.map(c => c.value).sort((a, b) => b - a);
-        const suits = cards.map(c => c.suit);
-        const sameSuit = suits[0] === suits[1] && suits[1] === suits[2];
-        if (vals[0] === vals[1] && vals[1] === vals[2]) return { tier: 6, name: "ট্রয় (Troy)", key: [vals[0], vals[1], vals[2]] };
-        let isRun = false, runHigh = vals[0];
-        if (vals[0] - vals[1] === 1 && vals[1] - vals[2] === 1) { isRun = true; runHigh = vals[0]; }
-        else if (vals[0] === 14 && vals[1] === 3 && vals[2] === 2) { isRun = true; runHigh = 3; }
-        if (sameSuit && isRun) return { tier: 5, name: "কালার রান", key: [runHigh] };
-        if (isRun) return { tier: 4, name: "রান", key: [runHigh] };
-        if (sameSuit) return { tier: 3, name: "কালার", key: vals };
-        if (vals[0] === vals[1] || vals[1] === vals[2]) {
-          const pairVal = vals[1], kicker = vals[0] === vals[1] ? vals[2] : vals[0];
-          return { tier: 2, name: "পেয়ার", key: [pairVal, kicker] };
-        }
-        return { tier: 1, name: "হাই কার্ড", key: vals };
-      },
-      compareRank(a, b) {
-        if (a.tier !== b.tier) return a.tier - b.tier;
-        for (let i = 0; i < Math.max(a.key.length, b.key.length); i++) {
-          const av = a.key[i] || 0, bv = b.key[i] || 0;
-          if (av !== bv) return av - bv;
-        }
-        return 0;
-      },
-      evaluateSet(cards) {
-        if (cards.length < 3) return null;
-        if (cards.length === 3) return { ...this.evalThree(cards), points: this.setPoints(cards) };
-        let best = null;
-        for (let skip = 0; skip < cards.length; skip++) {
-          const res = this.evalThree(cards.filter((_, idx) => idx !== skip));
-          if (!best || this.compareRank(res, best) > 0) best = res;
-        }
-        return { ...best, name: `${best.name} (৪ কার্ড)`, points: this.setPoints(cards) };
-      },
-      buildBestSets(hand) {
-        let remaining = [...hand];
-        const sets = [];
-        for (let s = 0; s < 3; s++) {
-          let bestCombo = null, bestRank = null;
-          const n = remaining.length;
-          for (let i = 0; i < n - 2; i++) {
-            for (let j = i + 1; j < n - 1; j++) {
-              for (let k = j + 1; k < n; k++) {
-                const combo = [remaining[i], remaining[j], remaining[k]];
-                const rank = this.evalThree(combo);
-                if (!bestRank || this.compareRank(rank, bestRank) > 0) { bestRank = rank; bestCombo = combo; }
-              }
-            }
-          }
-          sets.push(bestCombo);
-          const usedIds = new Set(bestCombo.map(c => c.id));
-          remaining = remaining.filter(c => !usedIds.has(c.id));
-        }
-        sets.push(remaining);
-        return sets;
-      }
-    };
+    let selectedCampaign = null;
 
-    /* ============================================================
-       ৩. লোকাল স্টোরেজ ও অ্যাপ স্টেট
-       ============================================================ */
-    const STORAGE_KEY = "card_hub_offline_v2";
-    const TOTAL_ROUNDS = 5;
-
-    const state = {
-      profile: { name: "প্লেয়ার ১", sound: true, theme: "light" },
-      history: [],
-      activeGame: null,
-      hands: [[], [], [], []],
-      isSorted: true,
-      cb: {
-        phase: "idle", round: 1, calls: [0, 0, 0, 0], wins: [0, 0, 0, 0],
-        totalScores: [0, 0, 0, 0], roundHistory: [], turn: 0, trick: [], trickCount: 0
-      },
-      hz: {
-        phase: "arrange", round: 1, totalScores: [0, 0, 0, 0], roundScores: [0, 0, 0, 0],
-        sets: [[], [], [], []], activeSet: 0, compareDetails: []
-      },
-      c8: {
-        phase: "play", drawPile: [], discard: [], activeSuit: "S", turn: 0, winner: null, lastMsg: ""
-      },
-      bf: {
-        phase: "play", // "play" | "reveal" | "match_end"
-        pile: [],
-        declaredRank: null,
-        lastPlay: null, // { player, cards, claimedRank }
-        passCount: 0,
-        turn: 0,
-        selectedIds: [],
-        pickRank: "A",
-        revealCards: [],
-        winner: null,
-        lastMsg: ""
-      },
-      savedCbMatch: null
-    };
-
-    let botTimer = null;
-    function clearBotTimer() { if (botTimer) { clearTimeout(botTimer); botTimer = null; } }
-    function playerLabel(idx) { return idx === 0 ? state.profile.name : `বট ${idx}`; }
-    function round1Dec(num) { return Number(num.toFixed(1)); }
-
-    function loadLocalData() {
+    function loadTickets() {
       try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        if (saved) {
-          if (saved.profile) state.profile = { name: "প্লেয়ার ১", sound: true, theme: "light", ...saved.profile };
-          if (Array.isArray(saved.history)) state.history = saved.history;
-          if (saved.savedCbMatch && saved.savedCbMatch.cb && saved.savedCbMatch.cb.phase !== "match_end") {
-            state.savedCbMatch = saved.savedCbMatch;
-          }
-        }
-      } catch (e) { console.warn("লোকাল ডেটা লোড হয়নি:", e); }
-    }
-
-    function persistAll() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({
-        profile: state.profile,
-        history: state.history.slice(0, 20),
-        savedCbMatch: state.savedCbMatch
-      }));
-    }
-
-    function saveActiveCbMatch() {
-      if (state.cb.phase === "idle" || state.cb.phase === "match_end") state.savedCbMatch = null;
-      else state.savedCbMatch = { hands: state.hands, cb: { ...state.cb } };
-      persistAll();
-      updateResumeBanner();
-    }
-
-    function updateResumeBanner() {
-      const banner = document.getElementById("resumeBanner");
-      const text = document.getElementById("resumeText");
-      if (state.savedCbMatch) {
-        text.textContent = `অসমাপ্ত কলব্রেক ম্যাচ: রাউন্ড ${state.savedCbMatch.cb.round}/${TOTAL_ROUNDS} (হাত ${state.savedCbMatch.cb.trickCount}/13)।`;
-        banner.classList.add("visible");
-      } else banner.classList.remove("visible");
-    }
-
-    /* ============================================================
-       ৪. কলব্রেক লজিক
-       ============================================================ */
-    function estimateBotCall(hand) {
-      let score = 0;
-      const spades = hand.filter(c => c.suit === "S").length;
-      hand.forEach(c => {
-        if (c.value === 14) score += 1.0;
-        else if (c.value === 13) score += 0.65;
-        else if (c.value === 12) score += 0.3;
-      });
-      if (spades >= 4) score += (spades - 3) * 0.7;
-      return Math.max(1, Math.min(8, Math.round(score)));
-    }
-    function getWinningPlay(trick) {
-      let winner = trick[0], leadSuit = trick[0].card.suit;
-      for (let i = 1; i < trick.length; i++) {
-        const curr = trick[i], wCard = winner.card, cCard = curr.card;
-        const currIsTrump = cCard.suit === "S", winIsTrump = wCard.suit === "S";
-        if (currIsTrump && !winIsTrump) winner = curr;
-        else if (currIsTrump && winIsTrump && cCard.value > wCard.value) winner = curr;
-        else if (!currIsTrump && !winIsTrump && cCard.suit === leadSuit && cCard.value > wCard.value) winner = curr;
-      }
-      return winner;
-    }
-    function getValidCards(hand, trick) {
-      if (trick.length === 0) return hand;
-      const leadSuit = trick[0].card.suit;
-      const sameSuit = hand.filter(c => c.suit === leadSuit);
-      const currentWinner = getWinningPlay(trick).card;
-      if (sameSuit.length > 0) {
-        if (currentWinner.suit === leadSuit) {
-          const higher = sameSuit.filter(c => c.value > currentWinner.value);
-          if (higher.length > 0) return higher;
-        }
-        return sameSuit;
-      }
-      const spades = hand.filter(c => c.suit === "S");
-      if (spades.length > 0) {
-        if (currentWinner.suit === "S") {
-          const higherSpades = spades.filter(c => c.value > currentWinner.value);
-          if (higherSpades.length > 0) return higherSpades;
-        }
-        return spades;
-      }
-      return hand;
-    }
-    function chooseBotCard(hand, trick) {
-      const valid = getValidCards(hand, trick);
-      const sortedAsc = [...valid].sort((a, b) => a.value - b.value);
-      if (trick.length === 0) {
-        const nonSpade = sortedAsc.filter(c => c.suit !== "S");
-        return nonSpade.length ? nonSpade[nonSpade.length - 1] : sortedAsc[0];
-      }
-      const winnerCard = getWinningPlay(trick).card, leadSuit = trick[0].card.suit;
-      const winningOptions = sortedAsc.filter(c => {
-        if (c.suit === "S" && winnerCard.suit !== "S") return true;
-        if (c.suit === winnerCard.suit && c.value > winnerCard.value) return true;
-        if (winnerCard.suit !== "S" && c.suit === leadSuit && c.value > winnerCard.value) return true;
-        return false;
-      });
-      return winningOptions.length ? winningOptions[0] : sortedAsc[0];
-    }
-    function calcRoundScore(call, win) { return win >= call ? round1Dec(call + (win - call) * 0.1) : -call; }
-
-    function startNewCallBridgeMatch() {
-      clearBotTimer();
-      state.cb = { phase: "bid", round: 1, calls: [0, 0, 0, 0], wins: [0, 0, 0, 0], totalScores: [0, 0, 0, 0], roundHistory: [], turn: 0, trick: [], trickCount: 0 };
-      dealCallBridgeRound();
-    }
-    function dealCallBridgeRound() {
-      clearBotTimer(); SoundFX.deal();
-      state.hands = CardEngine.dealToPlayers(CardEngine.shuffle(CardEngine.createDeck()), 4);
-      state.cb.phase = "bid";
-      state.cb.calls = [0, estimateBotCall(state.hands[1]), estimateBotCall(state.hands[2]), estimateBotCall(state.hands[3])];
-      state.cb.wins = [0, 0, 0, 0]; state.cb.turn = (state.cb.round - 1) % 4; state.cb.trick = []; state.cb.trickCount = 0;
-      saveActiveCbMatch(); renderTable();
-    }
-    function resumeCallBridgeMatch() {
-      if (!state.savedCbMatch) return;
-      SoundFX.click(); clearBotTimer();
-      state.activeGame = "callbridge"; state.hands = state.savedCbMatch.hands; state.cb = state.savedCbMatch.cb;
-      showScreen("table"); renderTable();
-      if (state.cb.phase === "play" && state.cb.turn !== 0) scheduleBotTurn();
-      else if (state.cb.phase === "trick_end") {
-        state.cb.trick = []; state.cb.phase = state.cb.trickCount >= 13 ? "round_end" : "play"; renderTable();
-        if (state.cb.phase === "play" && state.cb.turn !== 0) scheduleBotTurn();
+        return JSON.parse(localStorage.getItem(STORAGE_TICKETS)) || [];
+      } catch {
+        return [];
       }
     }
-    function submitPlayerCall(callVal) {
-      SoundFX.click(); state.cb.calls[0] = callVal; state.cb.phase = "play"; saveActiveCbMatch(); renderTable();
-      if (state.cb.turn !== 0) scheduleBotTurn();
-    }
-    function playCard(playerIdx, cardId) {
-      const hand = state.hands[playerIdx], idx = hand.findIndex(c => c.id === cardId);
-      if (idx === -1) return;
-      const [card] = hand.splice(idx, 1);
-      state.cb.trick.push({ player: playerIdx, card }); SoundFX.card();
-      if (state.cb.trick.length === 4) {
-        const winner = getWinningPlay(state.cb.trick);
-        state.cb.wins[winner.player] += 1; state.cb.trickCount += 1; state.cb.phase = "trick_end"; state.cb.turn = winner.player;
-        if (winner.player === 0) SoundFX.win();
-        saveActiveCbMatch();
-        renderTable(`হাত ${state.cb.trickCount}/13 জিতেছে: ${playerLabel(winner.player)} (${winner.card.label}${winner.card.symbol})`);
-        botTimer = setTimeout(() => {
-          state.cb.trick = [];
-          if (state.cb.trickCount >= 13) finishCallBridgeRound();
-          else { state.cb.phase = "play"; saveActiveCbMatch(); renderTable(); if (state.cb.turn !== 0) scheduleBotTurn(); }
-        }, 1100);
-      } else {
-        state.cb.turn = (playerIdx + 1) % 4; saveActiveCbMatch(); renderTable();
-        if (state.cb.turn !== 0) scheduleBotTurn();
-      }
-    }
-    function scheduleBotTurn() {
-      clearBotTimer();
-      botTimer = setTimeout(() => {
-        if (state.activeGame !== "callbridge" || state.cb.phase !== "play" || state.cb.turn === 0) return;
-        const p = state.cb.turn; playCard(p, chooseBotCard(state.hands[p], state.cb.trick).id);
-      }, 450);
-    }
-    function finishCallBridgeRound() {
-      const rScores = [0, 1, 2, 3].map(i => calcRoundScore(state.cb.calls[i], state.cb.wins[i]));
-      state.cb.totalScores = state.cb.totalScores.map((prev, i) => round1Dec(prev + rScores[i]));
-      state.cb.roundHistory.push({ round: state.cb.round, calls: [...state.cb.calls], wins: [...state.cb.wins], scores: rScores });
-      if (state.cb.round >= TOTAL_ROUNDS) {
-        state.cb.phase = "match_end";
-        const maxScore = Math.max(...state.cb.totalScores), winnerIdx = state.cb.totalScores.indexOf(maxScore);
-        SoundFX.matchWin();
-        state.history.unshift({
-          gameName: "কলব্রেক (৫ রাউন্ড)",
-          note: `বিজয়ী: ${playerLabel(winnerIdx)} (${maxScore}) • আপনার পয়েন্ট: ${state.cb.totalScores[0]}`,
-          time: new Date().toLocaleTimeString("bn-BD", { hour: "2-digit", minute: "2-digit" })
-        });
-        saveActiveCbMatch(); AdBridge.onMatchEnd("Call Bridge");
-        renderTable(`🏆 ৫ রাউন্ড শেষ! বিজয়ী: ${playerLabel(winnerIdx)} (${maxScore} পয়েন্ট)`);
-      } else {
-        state.cb.phase = "round_end"; SoundFX.win(); saveActiveCbMatch();
-        renderTable(`রাউন্ড ${state.cb.round}/${TOTAL_ROUNDS} সম্পন্ন হয়েছে!`);
-      }
-    }
-    function startNextRound() { state.cb.round += 1; dealCallBridgeRound(); }
 
-    /* ============================================================
-       ৫. হাজারি লজিক
-       ============================================================ */
-    function startNewHazariMatch() {
-      clearBotTimer();
-      state.hz = { phase: "arrange", round: 1, totalScores: [0, 0, 0, 0], roundScores: [0, 0, 0, 0], sets: [[], [], [], []], activeSet: 0, compareDetails: [] };
-      dealHazariRound();
-    }
-    function dealHazariRound() {
-      clearBotTimer(); SoundFX.deal();
-      state.hands = CardEngine.dealToPlayers(CardEngine.shuffle(CardEngine.createDeck()), 4);
-      state.hz.phase = "arrange"; state.hz.sets = [[], [], [], []]; state.hz.activeSet = 0; state.hz.roundScores = [0, 0, 0, 0]; state.hz.compareDetails = [];
-      renderTable();
-    }
-    function moveCardToActiveSet(cardId) {
-      if (state.hz.phase !== "arrange") return;
-      let target = state.hz.activeSet;
-      if (state.hz.sets[target].length >= HazariEngine.SET_LIMITS[target]) {
-        const nextOpen = state.hz.sets.findIndex((arr, i) => arr.length < HazariEngine.SET_LIMITS[i]);
-        if (nextOpen === -1) return;
-        target = nextOpen; state.hz.activeSet = nextOpen;
-      }
-      const idx = state.hands[0].findIndex(c => c.id === cardId);
-      if (idx === -1) return;
-      const [card] = state.hands[0].splice(idx, 1); state.hz.sets[target].push(card); SoundFX.card();
-      if (state.hz.sets[target].length >= HazariEngine.SET_LIMITS[target]) {
-        const nextOpen = state.hz.sets.findIndex((arr, i) => arr.length < HazariEngine.SET_LIMITS[i]);
-        if (nextOpen !== -1) state.hz.activeSet = nextOpen;
-      }
-      renderTable();
-    }
-    function returnCardFromSet(setIdx, cardId) {
-      if (state.hz.phase !== "arrange") return;
-      const idx = state.hz.sets[setIdx].findIndex(c => c.id === cardId);
-      if (idx === -1) return;
-      const [card] = state.hz.sets[setIdx].splice(idx, 1); state.hands[0].push(card); state.hz.activeSet = setIdx;
-      SoundFX.click(); renderTable();
-    }
-    function resetHazariSets() {
-      if (state.hz.phase !== "arrange") return;
-      SoundFX.click();
-      for (let i = 0; i < 4; i++) { state.hands[0].push(...state.hz.sets[i]); state.hz.sets[i] = []; }
-      state.hz.activeSet = 0; renderTable();
-    }
-    function autoArrangeHazari() {
-      if (state.hz.phase !== "arrange") return;
-      SoundFX.deal();
-      for (let i = 0; i < 4; i++) { state.hands[0].push(...state.hz.sets[i]); state.hz.sets[i] = []; }
-      state.hz.sets = HazariEngine.buildBestSets(state.hands[0]);
-      state.hands[0] = []; state.hz.activeSet = 0; renderTable();
-    }
-    function submitHazariShow() {
-      if (!state.hz.sets.every((arr, i) => arr.length === HazariEngine.SET_LIMITS[i])) return;
-      const allPlayerSets = [state.hz.sets, HazariEngine.buildBestSets(state.hands[1]), HazariEngine.buildBestSets(state.hands[2]), HazariEngine.buildBestSets(state.hands[3])];
-      const roundScores = [0, 0, 0, 0], compareDetails = [];
-      for (let s = 0; s < 4; s++) {
-        const evals = allPlayerSets.map((pSets, pIdx) => ({ player: pIdx, ...HazariEngine.evaluateSet(pSets[s]) }));
-        const poolPoints = evals.reduce((sum, e) => sum + e.points, 0);
-        let best = evals[0];
-        for (let p = 1; p < 4; p++) if (HazariEngine.compareRank(evals[p], best) > 0) best = evals[p];
-        const winners = evals.filter(e => HazariEngine.compareRank(e, best) === 0);
-        const share = Math.round(poolPoints / winners.length);
-        winners.forEach(w => { roundScores[w.player] += share; });
-        compareDetails.push({ setIndex: s, evals, poolPoints, winnerNames: winners.map(w => playerLabel(w.player)).join(", "), share });
-      }
-      state.hz.roundScores = roundScores;
-      state.hz.totalScores = state.hz.totalScores.map((prev, i) => prev + roundScores[i]);
-      state.hz.compareDetails = compareDetails;
-      const maxTotal = Math.max(...state.hz.totalScores);
-      if (maxTotal >= HazariEngine.TARGET_SCORE) {
-        state.hz.phase = "match_end";
-        const winIdx = state.hz.totalScores.indexOf(maxTotal);
-        SoundFX.matchWin();
-        state.history.unshift({
-          gameName: "হাজারি (১০০০ পয়েন্ট)",
-          note: `বিজয়ী: ${playerLabel(winIdx)} (${maxTotal}) • আপনার পয়েন্ট: ${state.hz.totalScores[0]}`,
-          time: new Date().toLocaleTimeString("bn-BD", { hour: "2-digit", minute: "2-digit" })
-        });
-        persistAll(); AdBridge.onMatchEnd("Hazari");
-      } else { state.hz.phase = "compare"; SoundFX.win(); }
-      renderTable();
-    }
-    function startNextHazariRound() { state.hz.round += 1; dealHazariRound(); }
-
-    /* ============================================================
-       ৬. ক্রেজি এইটস লজিক
-       ============================================================ */
-    function startNewCrazyEights() {
-      clearBotTimer(); SoundFX.deal();
-      const deck = CardEngine.shuffle(CardEngine.createDeck());
-      state.hands = [[], [], [], []];
-      for (let i = 0; i < 7; i++) for (let p = 0; p < 4; p++) state.hands[p].push(deck.pop());
-      const firstCard = deck.pop();
-      state.c8 = {
-        phase: "play", drawPile: deck, discard: [firstCard], activeSuit: firstCard.suit, turn: 0, winner: null,
-        lastMsg: "আপনার পালা! রং বা নম্বর মিলিয়ে তাস ফেলুন (8 যে কোনো সময় চলে)।"
-      };
-      renderTable();
-    }
-    function c8TopCard() { return state.c8.discard[state.c8.discard.length - 1]; }
-    function c8IsValid(card) { const top = c8TopCard(); return card.label === "8" || card.suit === state.c8.activeSuit || card.label === top.label; }
-    function c8RefillDrawIfEmpty() {
-      if (state.c8.drawPile.length > 0 || state.c8.discard.length <= 1) return;
-      const top = state.c8.discard.pop(); state.c8.drawPile = CardEngine.shuffle(state.c8.discard); state.c8.discard = [top];
-    }
-    function c8FinishMatch(winnerIdx) {
-      state.c8.phase = "match_end"; state.c8.winner = winnerIdx; SoundFX.matchWin();
-      state.history.unshift({
-        gameName: "ক্রেজি এইটস (Crazy Eights)",
-        note: `বিজয়ী: ${playerLabel(winnerIdx)} • আপনার হাতে বাকি: ${state.hands[0].length} কার্ড`,
-        time: new Date().toLocaleTimeString("bn-BD", { hour: "2-digit", minute: "2-digit" })
-      });
-      persistAll(); AdBridge.onMatchEnd("Crazy Eights");
-      state.c8.lastMsg = `🏆 খেলা শেষ! বিজয়ী: ${playerLabel(winnerIdx)}`; renderTable();
-    }
-    function c8AdvanceTurn(msg) {
-      state.c8.turn = (state.c8.turn + 1) % 4; state.c8.lastMsg = msg; renderTable();
-      if (state.c8.turn !== 0) scheduleC8BotTurn();
-    }
-    function c8PlayCard(playerIdx, cardId) {
-      if (state.c8.phase !== "play" || state.c8.turn !== playerIdx) return;
-      const hand = state.hands[playerIdx], idx = hand.findIndex(c => c.id === cardId);
-      if (idx === -1) return;
-      const card = hand[idx];
-      if (!c8IsValid(card)) return;
-      hand.splice(idx, 1); state.c8.discard.push(card); SoundFX.card();
-      if (hand.length === 0) { c8FinishMatch(playerIdx); return; }
-      if (card.label === "8") {
-        if (playerIdx === 0) { state.c8.phase = "pick_suit"; state.c8.lastMsg = "আপনি 8 খেলেছেন! পরের স্যুট (রং) বেছে নিন:"; renderTable(); return; }
-        const counts = { S: 0, H: 0, C: 0, D: 0 };
-        hand.forEach(c => { counts[c.suit] += 1; });
-        const bestSuit = Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0];
-        state.c8.activeSuit = bestSuit; const sObj = CardEngine.suitByCode(bestSuit);
-        c8AdvanceTurn(`${playerLabel(playerIdx)} 8 খেলে নতুন স্যুট দিয়েছে: ${sObj.name} (${sObj.symbol})`);
-        return;
-      }
-      state.c8.activeSuit = card.suit;
-      c8AdvanceTurn(`${playerLabel(playerIdx)} খেলেছে ${card.label}${card.symbol}`);
-    }
-    function c8PlayerPickSuit(suitCode) {
-      SoundFX.click(); state.c8.activeSuit = suitCode; state.c8.phase = "play";
-      const sObj = CardEngine.suitByCode(suitCode);
-      c8AdvanceTurn(`আপনি নতুন স্যুট দিয়েছেন: ${sObj.name} (${sObj.symbol})`);
-    }
-    function c8DrawCard(playerIdx) {
-      if (state.c8.phase !== "play" || state.c8.turn !== playerIdx) return;
-      c8RefillDrawIfEmpty();
-      if (state.c8.drawPile.length === 0) { c8AdvanceTurn(`${playerLabel(playerIdx)} পাস করেছে (ড্র-পাইল খালি)।`); return; }
-      const drawn = state.c8.drawPile.pop(); state.hands[playerIdx].push(drawn); SoundFX.card();
-      if (playerIdx === 0) {
-        if (c8IsValid(drawn)) { state.c8.lastMsg = `আপনি ${drawn.label}${drawn.symbol} তুলেছেন — চাইলে এখন খেলতে পারেন!`; renderTable(); }
-        else c8AdvanceTurn(`আপনি ${drawn.label}${drawn.symbol} তুলেছেন (মিললো না, পাস)।`);
-      } else {
-        if (c8IsValid(drawn)) c8PlayCard(playerIdx, drawn.id);
-        else c8AdvanceTurn(`${playerLabel(playerIdx)} ১টি তাস তুলেছে।`);
-      }
-    }
-    function scheduleC8BotTurn() {
-      clearBotTimer();
-      botTimer = setTimeout(() => {
-        if (state.activeGame !== "crazyeights" || state.c8.phase !== "play" || state.c8.turn === 0) return;
-        const p = state.c8.turn, valid = state.hands[p].filter(c8IsValid);
-        if (valid.length > 0) {
-          const nonEight = valid.filter(c => c.label !== "8");
-          c8PlayCard(p, (nonEight.length ? nonEight[0] : valid[0]).id);
-        } else c8DrawCard(p);
-      }, 600);
+    function saveTickets(tickets) {
+      localStorage.setItem(STORAGE_TICKETS, JSON.stringify(tickets));
     }
 
-    /* ============================================================
-       ৭. ব্লাফ / চিটিং (Bluff) লজিক
-       ============================================================ */
-    function startNewBluffMatch() {
-      clearBotTimer(); SoundFX.deal();
-      state.hands = CardEngine.dealToPlayers(CardEngine.shuffle(CardEngine.createDeck()), 4);
-      state.bf = {
-        phase: "play",
-        pile: [],
-        declaredRank: null,
-        lastPlay: null,
-        passCount: 0,
-        turn: 0,
-        selectedIds: [],
-        pickRank: state.hands[0][0] ? state.hands[0][0].label : "A",
-        revealCards: [],
-        winner: null,
-        lastMsg: "নতুন পাইল! ১–৪টি তাস সিলেক্ট করে র‍্যাংক ঘোষণা দিয়ে উল্টে ফেলুন।"
-      };
-      renderTable();
+    function loadWinners() {
+      try {
+        const cached = JSON.parse(localStorage.getItem(STORAGE_WINNERS));
+        if (cached && cached.length) return cached;
+      } catch {}
+      localStorage.setItem(STORAGE_WINNERS, JSON.stringify(DEFAULT_WINNERS));
+      return DEFAULT_WINNERS;
     }
 
-    function bfFinishMatch(winnerIdx) {
-      state.bf.phase = "match_end";
-      state.bf.winner = winnerIdx;
-      SoundFX.matchWin();
-      state.history.unshift({
-        gameName: "ব্লাফ / চিটিং (Bluff)",
-        note: `বিজয়ী: ${playerLabel(winnerIdx)} • আপনার হাতে বাকি: ${state.hands[0].length} কার্ড`,
-        time: new Date().toLocaleTimeString("bn-BD", { hour: "2-digit", minute: "2-digit" })
-      });
-      persistAll();
-      AdBridge.onMatchEnd("Bluff");
-      state.bf.lastMsg = `🏆 খেলা শেষ! বিজয়ী: ${playerLabel(winnerIdx)}`;
-      renderTable();
+    function generateUnique10DigitTicket(existingTickets) {
+      const used = new Set(existingTickets.map(t => t.ticketNumber));
+      let num;
+      do {
+        num = String(Math.floor(1000000000 + Math.random() * 9000000000));
+      } while (used.has(num));
+      return num;
     }
 
-    function bfToggleSelect(cardId) {
-      if (state.bf.phase !== "play" || state.bf.turn !== 0) return;
-      const idx = state.bf.selectedIds.indexOf(cardId);
-      if (idx >= 0) {
-        state.bf.selectedIds.splice(idx, 1);
-      } else if (state.bf.selectedIds.length < 4) {
-        state.bf.selectedIds.push(cardId);
-        if (!state.bf.declaredRank && state.bf.selectedIds.length === 1) {
-          const card = state.hands[0].find(c => c.id === cardId);
-          if (card) state.bf.pickRank = card.label;
-        }
-      }
-      SoundFX.click();
-      renderTable();
+    function formatCountdown(targetMs) {
+      const diff = targetMs - Date.now();
+      if (diff <= 0) return "ড্রয়ের সময় হয়েছে";
+      const hrs = Math.floor(diff / (1000 * 60 * 60));
+      const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const secs = Math.floor((diff % (1000 * 60)) / 1000);
+      return `${hrs}ঘ ${mins}মি ${secs}সে`;
     }
 
-    function bfPlaySelected(playerIdx, cardIds, claimedRank) {
-      if (state.bf.phase !== "play" || state.bf.turn !== playerIdx || cardIds.length === 0) return;
-      const hand = state.hands[playerIdx];
-      const playedCards = [];
-      cardIds.forEach(id => {
-        const i = hand.findIndex(c => c.id === id);
-        if (i !== -1) playedCards.push(hand.splice(i, 1)[0]);
-      });
-      if (playedCards.length === 0) return;
-
-      const rank = state.bf.declaredRank || claimedRank;
-      state.bf.declaredRank = rank;
-      state.bf.pile.push(...playedCards);
-      state.bf.lastPlay = { player: playerIdx, cards: playedCards, claimedRank: rank };
-      state.bf.passCount = 0;
-      state.bf.selectedIds = [];
-      SoundFX.card();
-
-      state.bf.turn = (playerIdx + 1) % 4;
-      state.bf.lastMsg = `${playerLabel(playerIdx)} উল্টে দিয়েছে ${playedCards.length}টি "${rank}"।`;
-      renderTable();
-
-      if (state.bf.turn !== 0) scheduleBfBotTurn();
+    function getStatusClass(status) {
+      if (status === "বিজয়ী") return "status-won";
+      if (status === "বিজয়ী নয়") return "status-lost";
+      return "status-pending";
     }
 
-    function bfPass(playerIdx) {
-      if (state.bf.phase !== "play" || state.bf.turn !== playerIdx || !state.bf.lastPlay) return;
-      SoundFX.click();
-      state.bf.passCount += 1;
-      state.bf.selectedIds = [];
+    // পুরস্কারের তালিকা (বিক্রি সংখ্যা ও প্রগ্রেস বার বাদ দেওয়া হয়েছে)
+    function renderPrizes() {
+      const container = document.getElementById("prizeList");
+      container.innerHTML = CAMPAIGNS.map(c => {
+        return `
+          <div class="card">
+            <div class="prize-header">
+              <div style="display:flex; gap:12px; align-items:center;">
+                <div class="prize-icon">${c.icon}</div>
+                <div>
+                  <div class="prize-title">${c.name} (${c.prizeCount}টি)</div>
+                  <div class="prize-meta">বাজারমূল্য: ${c.marketValue}</div>
+                  <div class="prize-meta">টিকিট মূল্য: <strong>${c.ticketPrice} টাকা</strong></div>
+                </div>
+              </div>
+              <span class="countdown" data-time="${c.drawTime}">${formatCountdown(c.drawTime)}</span>
+            </div>
 
-      // যদি আগের খেলোয়াড়ের পর বাকি ৩ জনই পাস করে
-      if (state.bf.passCount >= 3) {
-        const lastP = state.bf.lastPlay.player;
-        if (state.hands[lastP].length === 0) {
-          bfFinishMatch(lastP);
-          return;
-        }
-        state.bf.pile = [];
-        state.bf.declaredRank = null;
-        state.bf.lastPlay = null;
-        state.bf.passCount = 0;
-        state.bf.turn = lastP;
-        state.bf.lastMsg = `সবাই পাস করেছে! পাইল সাফ — ${playerLabel(lastP)} নতুন করে শুরু করবে।`;
-        renderTable();
-        if (state.bf.turn !== 0) scheduleBfBotTurn();
+            <button class="btn" onclick="openBuyModal('${c.id}')">টিকিট কিনুন (${c.ticketPrice} টাকা)</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderTickets() {
+      const container = document.getElementById("ticketList");
+      const tickets = loadTickets();
+      if (!tickets.length) {
+        container.innerHTML = `<div class="empty-state">আপনি এখনো কোনো টিকিট কেনেননি।<br>পুরস্কার ট্যাব থেকে প্রথম টিকিটটি কিনুন।</div>`;
         return;
       }
 
-      state.bf.turn = (playerIdx + 1) % 4;
-      state.bf.lastMsg = `${playerLabel(playerIdx)} পাস করেছে।`;
-      renderTable();
-      if (state.bf.turn !== 0) scheduleBfBotTurn();
+      container.innerHTML = tickets.map(t => {
+        const statusClass = getStatusClass(t.status);
+        return `
+          <div class="card ticket-card" onclick="openTicketDetail('${t.ticketNumber}')">
+            <div class="row-between">
+              <span class="ticket-num">${t.ticketNumber}</span>
+              <span class="status-pill ${statusClass}">${t.status}</span>
+            </div>
+            <div class="prize-meta" style="margin-top:6px;">
+              পুরস্কার: <strong>${t.prizeName}</strong> | মূল্য: ${t.price} টাকা
+            </div>
+            <div class="prize-meta">কেনার সময়: ${t.purchasedAt}</div>
+            <span class="tap-hint">বিস্তারিত দেখুন →</span>
+          </div>
+        `;
+      }).join("");
     }
 
-    function bfCallBluff(challengerIdx) {
-      if (state.bf.phase !== "play" || !state.bf.lastPlay || state.bf.lastPlay.player === challengerIdx) return;
-      clearBotTimer();
-      SoundFX.alert();
-      const lp = state.bf.lastPlay;
-      const isTruth = lp.cards.every(c => c.label === lp.claimedRank);
-      const loserIdx = isTruth ? challengerIdx : lp.player;
-      const nextTurn = isTruth ? lp.player : challengerIdx;
+    function openTicketDetail(ticketNumber) {
+      const tickets = loadTickets();
+      const ticket = tickets.find(t => t.ticketNumber === ticketNumber);
+      if (!ticket) return;
 
-      state.bf.phase = "reveal";
-      state.bf.revealCards = lp.cards;
-      state.bf.selectedIds = [];
-      state.bf.lastMsg = isTruth
-        ? `${playerLabel(challengerIdx)} ব্লাফ ডেকেছিল — কিন্তু ${playerLabel(lp.player)} সত্যি বলেছিল! ${playerLabel(loserIdx)} পুরো পাইল (${state.bf.pile.length} কার্ড) তুলছে।`
-        : `🎯 ধরা পড়েছে! ${playerLabel(lp.player)} মিথ্যা বলেছিল! ${playerLabel(loserIdx)} পুরো পাইল (${state.bf.pile.length} কার্ড) তুলছে।`;
-      renderTable();
+      const campaign = CAMPAIGNS.find(c => c.id === ticket.campaignId);
+      const statusBadge = document.getElementById("detailStatusBadge");
+      statusBadge.textContent = ticket.status;
+      statusBadge.className = "status-pill " + getStatusClass(ticket.status);
 
-      botTimer = setTimeout(() => {
-        state.hands[loserIdx].push(...state.bf.pile);
-        state.bf.pile = [];
-        state.bf.declaredRank = null;
-        state.bf.lastPlay = null;
-        state.bf.passCount = 0;
-        state.bf.revealCards = [];
-        state.bf.phase = "play";
+      document.getElementById("detailPrizeIcon").textContent =
+        ticket.prizeIcon || (campaign ? campaign.icon : "🎁");
+      document.getElementById("detailPrizeName").textContent = ticket.prizeName;
+      document.getElementById("detailMarketValue").textContent =
+        "বাজারমূল্য: " + (ticket.marketValue || (campaign ? campaign.marketValue : "উল্লেখ নেই"));
+      document.getElementById("detailTicketNumber").textContent = ticket.ticketNumber;
+      document.getElementById("detailPrice").textContent = ticket.price + " টাকা";
+      document.getElementById("detailPurchasedAt").textContent = ticket.purchasedAt;
+      document.getElementById("detailDrawTime").textContent =
+        ticket.drawDateText || (campaign ? new Date(campaign.drawTime).toLocaleString("bn-BD") : "নির্ধারিত হয়নি");
 
-        // যদি কারো হাত সত্যিই খালি হয়ে থাকে, সে জয়ী!
-        const emptyIdx = state.hands.findIndex(h => h.length === 0);
-        if (emptyIdx !== -1) {
-          bfFinishMatch(emptyIdx);
-          return;
-        }
+      const resultText =
+        ticket.status === "বিজয়ী"
+          ? "অভিনন্দন, আপনি বিজয়ী হয়েছেন!"
+          : ticket.status === "বিজয়ী নয়"
+          ? "এই ড্রতে বিজয়ী হয়নি"
+          : "ড্রয়ের ফলাফল অপেক্ষমাণ";
+      document.getElementById("detailResultText").textContent = resultText;
 
-        state.bf.turn = nextTurn;
-        state.bf.lastMsg = `${playerLabel(nextTurn)} এখন নতুন পাইল শুরু করবে।`;
-        renderTable();
-        if (state.bf.turn !== 0) scheduleBfBotTurn();
-      }, 2200);
-    }
-
-    function scheduleBfBotTurn() {
-      clearBotTimer();
-      botTimer = setTimeout(() => {
-        if (state.activeGame !== "bluff" || state.bf.phase !== "play" || state.bf.turn === 0) return;
-        const p = state.bf.turn;
-        const hand = state.hands[p];
-
-        // ১) আগের খেলোয়াড়ের ওপর ব্লাফ ডাকার সিদ্ধান্ত
-        if (state.bf.lastPlay) {
-          const lp = state.bf.lastPlay;
-          const ownMatchCount = hand.filter(c => c.label === lp.claimedRank).length;
-          const impossible = (ownMatchCount + lp.cards.length) > 4;
-          const lastPlayerEmpty = state.hands[lp.player].length === 0;
-          const suspectChance = lastPlayerEmpty ? 0.65 : (lp.cards.length >= 3 ? 0.35 : 0.16);
-          if (impossible || Math.random() < suspectChance) {
-            bfCallBluff(p);
-            return;
-          }
-        }
-
-        // ২) যদি আগের খেলোয়াড়ের হাত ০ থাকে এবং বট ব্লাফ না ডাকে, তবে সে জিতে যায়
-        if (state.bf.lastPlay && state.hands[state.bf.lastPlay.player].length === 0) {
-          bfFinishMatch(state.bf.lastPlay.player);
-          return;
-        }
-
-        // ৩) নতুন পাইল শুরু হলে সবচেয়ে বেশি থাকা র‍্যাংক সত্যি হিসেবে খেলবে
-        if (!state.bf.declaredRank) {
-          const counts = {};
-          hand.forEach(c => { counts[c.label] = (counts[c.label] || 0) + 1; });
-          const bestRank = Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0];
-          const playIds = hand.filter(c => c.label === bestRank).slice(0, 4).map(c => c.id);
-          bfPlaySelected(p, playIds, bestRank);
-          return;
-        }
-
-        // ৪) চলমান র‍্যাংক থাকলে: মিললে সত্যি খেলবে, না মিললে ব্লাফ বা পাস
-        const matching = hand.filter(c => c.label === state.bf.declaredRank);
-        if (matching.length > 0) {
-          bfPlaySelected(p, matching.slice(0, 4).map(c => c.id), state.bf.declaredRank);
-        } else if (Math.random() < 0.48) {
-          bfPass(p);
-        } else {
-          const sortedLow = [...hand].sort((a, b) => a.value - b.value);
-          const bluffCount = Math.min(sortedLow.length, Math.random() < 0.7 ? 1 : 2);
-          bfPlaySelected(p, sortedLow.slice(0, bluffCount).map(c => c.id), state.bf.declaredRank);
-        }
-      }, 750);
-    }
-
-    /* ============================================================
-       ৮. UI রেন্ডার, থিম ও নেভিগেশন
-       ============================================================ */
-    function updateProfileUI() {
-      document.documentElement.setAttribute("data-theme", state.profile.theme === "dark" ? "dark" : "light");
-      document.getElementById("themeToggleBtn").textContent = state.profile.theme === "dark" ? "☀️" : "🌙";
-      document.getElementById("soundToggleBtn").textContent = state.profile.sound ? "🔊" : "🔇";
-      document.getElementById("playerNameDisplay").textContent = state.profile.name;
-      document.getElementById("playerAvatar").textContent = state.profile.name.trim().charAt(0) || "প";
-    }
-
-    function showScreen(screenId) {
-      if (screenId !== "table") clearBotTimer();
-      document.querySelectorAll(".screen").forEach(el => el.classList.remove("active"));
-      document.getElementById(`screen-${screenId}`).classList.add("active");
-      document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.tab === screenId));
-      if (screenId === "history") renderHistory();
-      if (screenId === "home") updateResumeBanner();
-    }
-
-    function renderHistory() {
-      const container = document.getElementById("historyList");
-      if (state.history.length === 0) {
-        container.innerHTML = `<div class="info-card">এখনও কোনো সম্পূর্ণ ম্যাচের রেকর্ড নেই। যেকোনো ম্যাচ শেষ করলে এখানে দেখা যাবে।</div>`;
-        return;
+      const winnerSection = document.getElementById("detailWinnerSection");
+      if (ticket.status === "বিজয়ী" && ticket.winnerInfo) {
+        winnerSection.style.display = "block";
+        document.getElementById("detailWinnerName").textContent = ticket.winnerInfo.name || "—";
+        document.getElementById("detailWinnerLocation").textContent = ticket.winnerInfo.location || "—";
+      } else {
+        winnerSection.style.display = "none";
       }
-      container.innerHTML = state.history.map(item => `
-        <div class="info-card">
-          <strong>${item.gameName}</strong> — ${item.note}<br/>
-          <span style="font-size:12px; color:var(--muted);">${item.time}</span>
+
+      document.getElementById("ticketDetailModal").classList.add("open");
+    }
+
+    function closeTicketDetail() {
+      document.getElementById("ticketDetailModal").classList.remove("open");
+    }
+
+    function handleDetailBackdropClick(event) {
+      if (event.target.id === "ticketDetailModal") {
+        closeTicketDetail();
+      }
+    }
+
+    function renderWinners() {
+      const container = document.getElementById("winnerList");
+      const winners = loadWinners();
+      container.innerHTML = winners.map(w => `
+        <div class="card">
+          <div class="row-between">
+            <strong style="font-size:15px;">${w.prizeName}</strong>
+            <span class="status-pill status-won">টিকিট: ${w.ticketNumber}</span>
+          </div>
+          <div class="prize-meta" style="margin-top:6px;">বিজয়ী: <strong>${w.winnerName}</strong></div>
+          <div class="prize-meta">এলাকা: ${w.location}</div>
+          <div class="prize-meta">ড্র তারিখ: ${w.drawDate} | ড্র আইডি: ${w.drawId}</div>
         </div>
       `).join("");
     }
 
-    function cardHTML(card, extraClass = "") {
-      return `
-        <div class="playing-card ${card.color} ${extraClass}">
-          <div class="card-top">${card.label}</div>
-          <div class="card-center">${card.symbol}</div>
-          <div class="card-bottom">${card.label}${card.symbol}</div>
-        </div>
-      `;
+    function switchTab(tabName, btn) {
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      document.getElementById("tab-" + tabName).classList.add("active");
+      document.querySelectorAll("nav.bottom-nav button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+
+      if (tabName === "tickets") renderTickets();
+      if (tabName === "winners") renderWinners();
     }
 
-    function buildCbScoreTable(isFinal) {
-      const lastRound = state.cb.roundHistory[state.cb.roundHistory.length - 1];
-      const maxTotal = Math.max(...state.cb.totalScores);
-      const rows = [0, 1, 2, 3].map(i => {
-        const isWin = isFinal && state.cb.totalScores[i] === maxTotal;
-        return `<tr class="${isWin ? "winner-row" : ""}">
-          <td>${isWin ? "🏆 " : ""}${playerLabel(i)}</td>
-          <td>${lastRound ? `${lastRound.calls[i]}/${lastRound.wins[i]}` : "-"}</td>
-          <td>${lastRound ? lastRound.scores[i] : "-"}</td>
-          <td><strong>${state.cb.totalScores[i]}</strong></td>
-        </tr>`;
-      }).join("");
-      return `<table class="summary-table"><thead><tr><th>খেলোয়াড়</th><th>কল/জয়</th><th>রাউন্ড</th><th>মোট</th></tr></thead><tbody>${rows}</tbody></table>`;
-    }
-
-    function renderHazariCenter(statusEl, centerEl, scoreStatEl) {
-      const setNames = ["সেট ১ (৩)", "সেট ২ (৩)", "সেট ৩ (৩)", "সেট ৪ (৪)"];
-      if (state.hz.phase === "compare" || state.hz.phase === "match_end") {
-        const isFinal = state.hz.phase === "match_end";
-        const maxTotal = Math.max(...state.hz.totalScores), winIdx = state.hz.totalScores.indexOf(maxTotal);
-        statusEl.textContent = isFinal ? `🏆 ১০০০ পয়েন্ট পূর্ণ! বিজয়ী: ${playerLabel(winIdx)} (${maxTotal} পয়েন্ট)` : `রাউন্ড ${state.hz.round} শো সম্পন্ন!`;
-        const compDiv = document.createElement("div"); compDiv.className = "hz-compare-list";
-        compDiv.innerHTML = state.hz.compareDetails.map(d => `<div class="hz-compare-row"><div class="hz-compare-title"><span>${setNames[d.setIndex]}</span><span>জয়ী: ${d.winnerNames} (+${d.share})</span></div><div>${d.evals.map(e => `${playerLabel(e.player)}: ${e.name}`).join(" • ")}</div></div>`).join("");
-        centerEl.appendChild(compDiv);
-        const rows = [0, 1, 2, 3].map(i => `<tr class="${isFinal && state.hz.totalScores[i] === maxTotal ? "winner-row" : ""}"><td>${isFinal && state.hz.totalScores[i] === maxTotal ? "🏆 " : ""}${playerLabel(i)}</td><td>+${state.hz.roundScores[i]}</td><td><strong>${state.hz.totalScores[i]}</strong></td></tr>`).join("");
-        centerEl.insertAdjacentHTML("beforeend", `<table class="summary-table"><thead><tr><th>খেলোয়াড়</th><th>এই রাউন্ড</th><th>মোট পয়েন্ট</th></tr></thead><tbody>${rows}</tbody></table>`);
-        const actionWrap = document.createElement("div"); actionWrap.className = "next-action-wrap";
-        const nextBtn = document.createElement("button"); nextBtn.className = "btn-primary inline";
-        if (isFinal) { nextBtn.textContent = "নতুন ১০০০-পয়েন্ট ম্যাচ"; nextBtn.addEventListener("click", startNewHazariMatch); }
-        else { nextBtn.textContent = `পরবর্তী রাউন্ড (${state.hz.round + 1}) →`; nextBtn.addEventListener("click", startNextHazariRound); }
-        actionWrap.appendChild(nextBtn); centerEl.appendChild(actionWrap);
-        scoreStatEl.textContent = `মোট পয়েন্ট: ${state.hz.totalScores[0]}`;
+    function openBuyModal(campaignId) {
+      if (!navigator.onLine) {
+        alert("টিকিট কেনার জন্য ইন্টারনেট সংযোগ প্রয়োজন। তবে আপনার আগের হিস্ট্রি অফলাইনে দেখতে পারবেন।");
         return;
       }
-
-      const allFull = state.hz.sets.every((arr, i) => arr.length === HazariEngine.SET_LIMITS[i]);
-      let totalPts = 0;
-      const grid = document.createElement("div"); grid.className = "hz-grid";
-      state.hz.sets.forEach((cards, setIdx) => {
-        const limit = HazariEngine.SET_LIMITS[setIdx], info = HazariEngine.evaluateSet(cards);
-        if (info) totalPts += info.points;
-        const box = document.createElement("div");
-        box.className = `hz-set-box${state.hz.activeSet === setIdx ? " active-target" : ""}`;
-        box.addEventListener("click", () => { SoundFX.click(); state.hz.activeSet = setIdx; renderTable(); });
-        box.innerHTML = `<div class="hz-set-head"><span>${setNames[setIdx]} • ${cards.length}/${limit}</span><span class="hz-set-rank">${info ? `${info.name} • ${info.points} পঃ` : "অসম্পূর্ণ"}</span></div>`;
-        const cardsWrap = document.createElement("div"); cardsWrap.className = "hz-set-cards";
-        if (cards.length === 0) cardsWrap.innerHTML = `<span class="hz-empty">তাস দিতে নিচে ট্যাপ করুন</span>`;
-        else cards.forEach(c => {
-          const cEl = document.createElement("div"); cEl.className = `playing-card mini ${c.color}`;
-          cEl.innerHTML = `<div class="card-top">${c.label}</div><div class="card-center">${c.symbol}</div><div class="card-bottom">${c.label}${c.symbol}</div>`;
-          cEl.addEventListener("click", (e) => { e.stopPropagation(); returnCardFromSet(setIdx, c.id); });
-          cardsWrap.appendChild(cEl);
-        });
-        box.appendChild(cardsWrap); grid.appendChild(box);
-      });
-      centerEl.appendChild(grid);
-      scoreStatEl.textContent = `মোট: ${state.hz.totalScores[0]} | সেট পয়েন্ট: ${totalPts}`;
-      if (allFull) {
-        const evals = state.hz.sets.map(s => HazariEngine.evaluateSet(s));
-        const orderOk = HazariEngine.compareRank(evals[0], evals[1]) >= 0 && HazariEngine.compareRank(evals[1], evals[2]) >= 0;
-        statusEl.innerHTML = orderOk ? `<span class="hz-order-ok">✅ ৪টি সেটই প্রস্তুত ও ক্রম ঠিক আছে!</span>` : `<span class="hz-order-warn">⚠️ সেট ১ ≥ সেট ২ ≥ সেট ৩ ক্রমে সাজানো ভালো।</span>`;
-        const showWrap = document.createElement("div"); showWrap.className = "next-action-wrap";
-        const showBtn = document.createElement("button"); showBtn.className = "btn-primary inline"; showBtn.textContent = "🎴 সেট শো করুন";
-        showBtn.addEventListener("click", submitHazariShow); showWrap.appendChild(showBtn); centerEl.appendChild(showWrap);
-      } else statusEl.textContent = "হাইলাইট করা সেটে তাস দিতে নিচের তাসে ট্যাপ করুন (অথবা 'অটো-সাজান' চাপুন)।";
+      selectedCampaign = CAMPAIGNS.find(c => c.id === campaignId);
+      if (!selectedCampaign) return;
+      document.getElementById("modalTitle").textContent = selectedCampaign.name + " — টিকিট কিনুন";
+      document.getElementById("modalDesc").textContent =
+        `টিকিট মূল্য ${selectedCampaign.ticketPrice} টাকা। নিশ্চিত করলে আপনার নামে ১০ সংখ্যার একটি ইউনিক টিকিট নম্বর তৈরি হবে।`;
+      document.getElementById("buyModal").classList.add("open");
     }
 
-    function renderCrazyEightsCenter(statusEl, centerEl, scoreStatEl) {
-      const top = c8TopCard(), sObj = CardEngine.suitByCode(state.c8.activeSuit);
-      statusEl.textContent = state.c8.lastMsg;
-      scoreStatEl.textContent = `বাকি ড্র-পাইল: ${state.c8.drawPile.length}`;
-      const board = document.createElement("div"); board.className = "c8-board";
-      const drawPileWrap = document.createElement("div"); drawPileWrap.className = "c8-pile";
-      const drawBtn = document.createElement("button"); drawBtn.className = "draw-back"; drawBtn.textContent = "তুলুন";
-      drawBtn.disabled = !(state.c8.phase === "play" && state.c8.turn === 0);
-      drawBtn.addEventListener("click", () => c8DrawCard(0));
-      drawPileWrap.appendChild(drawBtn);
-      drawPileWrap.insertAdjacentHTML("beforeend", `<span>ড্র (${state.c8.drawPile.length})</span>`);
-      const discardWrap = document.createElement("div"); discardWrap.className = "c8-pile";
-      discardWrap.innerHTML = `${cardHTML(top, "featured")}<span class="suit-badge ${sObj.color === "red" ? "red" : ""}">চলমান: ${sObj.symbol} ${sObj.name}</span>`;
-      board.appendChild(drawPileWrap); board.appendChild(discardWrap); centerEl.appendChild(board);
-      if (state.c8.phase === "pick_suit") {
-        const picker = document.createElement("div"); picker.className = "suit-picker";
-        CardEngine.suits.forEach(s => {
-          const btn = document.createElement("button"); btn.className = `suit-btn ${s.color}`; btn.textContent = `${s.symbol} ${s.name}`;
-          btn.addEventListener("click", () => c8PlayerPickSuit(s.code)); picker.appendChild(btn);
-        });
-        centerEl.appendChild(picker);
-      } else if (state.c8.phase === "match_end") {
-        const wrap = document.createElement("div"); wrap.className = "next-action-wrap";
-        const btn = document.createElement("button"); btn.className = "btn-primary inline"; btn.textContent = "নতুন ক্রেজি এইটস ম্যাচ";
-        btn.addEventListener("click", startNewCrazyEights); wrap.appendChild(btn); centerEl.appendChild(wrap);
-      }
+    function closeModal() {
+      document.getElementById("buyModal").classList.remove("open");
+      selectedCampaign = null;
     }
 
-    function renderBluffCenter(statusEl, centerEl, scoreStatEl) {
-      statusEl.textContent = state.bf.lastMsg;
-      scoreStatEl.textContent = `সিলেক্ট: ${state.bf.selectedIds.length}/4`;
+    document.getElementById("confirmBuyBtn").addEventListener("click", () => {
+      if (!selectedCampaign) return;
+      const tickets = loadTickets();
+      const ticketNumber = generateUnique10DigitTicket(tickets);
 
-      const info = document.createElement("div");
-      info.className = "bluff-info";
-      info.innerHTML = `
-        <span class="suit-badge">পাইল: ${state.bf.pile.length} কার্ড</span>
-        <span class="suit-badge">${state.bf.declaredRank ? `ঘোষিত র‍্যাংক: ${state.bf.declaredRank}` : "র‍্যাংক: আপনি বেছে নিন"}</span>
-      `;
-      centerEl.appendChild(info);
-
-      if (state.bf.phase === "reveal" && state.bf.revealCards.length > 0) {
-        const rev = document.createElement("div");
-        rev.className = "bluff-pile-box";
-        rev.innerHTML = state.bf.revealCards.map(c => cardHTML(c, "mini")).join("");
-        centerEl.appendChild(rev);
-        return;
-      }
-
-      if (state.bf.phase === "match_end") {
-        const wrap = document.createElement("div"); wrap.className = "next-action-wrap";
-        const btn = document.createElement("button"); btn.className = "btn-primary inline"; btn.textContent = "নতুন ব্লাফ ম্যাচ";
-        btn.addEventListener("click", startNewBluffMatch); wrap.appendChild(btn); centerEl.appendChild(wrap);
-        return;
-      }
-
-      // খেলোয়াড়ের কন্ট্রোল বাটন
-      if (state.bf.turn === 0) {
-        const controls = document.createElement("div");
-        controls.className = "bluff-controls";
-
-        if (!state.bf.declaredRank) {
-          const sel = document.createElement("select");
-          sel.className = "bluff-rank-select";
-          CardEngine.ranks.forEach(r => {
-            const opt = document.createElement("option");
-            opt.value = r.label;
-            opt.textContent = `দাবি: ${r.label}`;
-            if (state.bf.pickRank === r.label) opt.selected = true;
-            sel.appendChild(opt);
-          });
-          sel.addEventListener("change", (e) => { state.bf.pickRank = e.target.value; });
-          controls.appendChild(sel);
-        }
-
-        const playBtn = document.createElement("button");
-        playBtn.className = "btn-primary inline";
-        playBtn.textContent = `উল্টে ফেলুন (${state.bf.selectedIds.length})`;
-        playBtn.disabled = state.bf.selectedIds.length === 0;
-        playBtn.addEventListener("click", () => {
-          bfPlaySelected(0, [...state.bf.selectedIds], state.bf.declaredRank || state.bf.pickRank);
-        });
-        controls.appendChild(playBtn);
-
-        if (state.bf.lastPlay && state.bf.lastPlay.player !== 0) {
-          const bluffBtn = document.createElement("button");
-          bluffBtn.className = "btn-danger";
-          bluffBtn.textContent = "🎭 ব্লাফ! (ধরুন)";
-          bluffBtn.addEventListener("click", () => bfCallBluff(0));
-          controls.appendChild(bluffBtn);
-
-          const passBtn = document.createElement("button");
-          passBtn.className = "btn-secondary";
-          passBtn.textContent = "পাস";
-          passBtn.addEventListener("click", () => bfPass(0));
-          controls.appendChild(passBtn);
-        }
-
-        centerEl.appendChild(controls);
-      }
-    }
-
-    function renderTable(customStatus = "") {
-      const game = state.activeGame;
-      const isCB = game === "callbridge", isHZ = game === "hazari", isC8 = game === "crazyeights", isBF = game === "bluff";
-
-      document.getElementById("activeGameTitle").textContent = isCB ? "কলব্রেক" : isHZ ? "হাজারি (Hazari)" : isC8 ? "ক্রেজি এইটস" : "ব্লাফ (চিটিং)";
-      document.getElementById("hzAutoBtn").style.display = isHZ && state.hz.phase === "arrange" ? "inline-block" : "none";
-      document.getElementById("hzResetBtn").style.display = isHZ && state.hz.phase === "arrange" ? "inline-block" : "none";
-
-      const roundBadge = document.getElementById("roundBadge");
-      roundBadge.style.display = "inline-block";
-      roundBadge.textContent = isCB ? `রাউন্ড ${state.cb.round}/${TOTAL_ROUNDS}` : isHZ ? `রাউন্ড ${state.hz.round} • ১০০০ টার্গেট` : "প্রথম শূন্য হাত জয়ী";
-
-      for (let i = 1; i <= 3; i++) {
-        const seatEl = document.getElementById(`seat-${i}`), statEl = document.getElementById(`bot${i}Stat`), totalEl = document.getElementById(`bot${i}Total`);
-        const isActive =
-          (isCB && state.cb.phase === "play" && state.cb.turn === i) ||
-          (isC8 && state.c8.phase === "play" && state.c8.turn === i) ||
-          (isBF && state.bf.phase === "play" && state.bf.turn === i);
-        seatEl.classList.toggle("active-turn", isActive);
-        if (isCB) {
-          statEl.textContent = `কল: ${state.cb.phase === "bid" ? "?" : state.cb.calls[i]} | জয়: ${state.cb.wins[i]}`;
-          totalEl.textContent = `মোট: ${state.cb.totalScores[i]}`;
-        } else if (isHZ) {
-          statEl.textContent = state.hz.phase === "arrange" ? "সেট সাজাচ্ছে..." : `এই রাউন্ড: +${state.hz.roundScores[i]}`;
-          totalEl.textContent = `মোট: ${state.hz.totalScores[i]}`;
-        } else {
-          statEl.textContent = `${state.hands[i].length} কার্ড`;
-          totalEl.textContent = isActive ? "ভাবছে..." : "";
-        }
-      }
-
-      const statusEl = document.getElementById("tableStatus"), centerEl = document.getElementById("dynamicCenter"), scoreStatEl = document.getElementById("playerScoreStat");
-      centerEl.innerHTML = "";
-
-      if (isCB) {
-        scoreStatEl.textContent = `কল: ${state.cb.calls[0] || "?"} | জয়: ${state.cb.wins[0]} | মোট: ${state.cb.totalScores[0]}`;
-        if (state.cb.phase === "bid") {
-          statusEl.textContent = `রাউন্ড ${state.cb.round}: আপনার তাস দেখে ১–৮ পর্যন্ত কল বেছে নিন:`;
-          const bidDiv = document.createElement("div"); bidDiv.className = "bid-panel";
-          const btnWrap = document.createElement("div"); btnWrap.className = "bid-buttons";
-          for (let b = 1; b <= 8; b++) {
-            const btn = document.createElement("button"); btn.className = "bid-btn"; btn.textContent = b;
-            btn.addEventListener("click", () => submitPlayerCall(b)); btnWrap.appendChild(btn);
-          }
-          bidDiv.appendChild(btnWrap); centerEl.appendChild(bidDiv);
-        } else if (state.cb.phase === "round_end" || state.cb.phase === "match_end") {
-          const isFinal = state.cb.phase === "match_end";
-          statusEl.textContent = customStatus || (isFinal ? "৫ রাউন্ড সম্পন্ন!" : `রাউন্ড ${state.cb.round} শেষ!`);
-          centerEl.innerHTML = buildCbScoreTable(isFinal);
-          const actionWrap = document.createElement("div"); actionWrap.className = "next-action-wrap";
-          const nextBtn = document.createElement("button"); nextBtn.className = "btn-primary inline";
-          if (isFinal) { nextBtn.textContent = "নতুন ৫-রাউন্ড ম্যাচ"; nextBtn.addEventListener("click", startNewCallBridgeMatch); }
-          else { nextBtn.textContent = `পরবর্তী রাউন্ড (${state.cb.round + 1}/${TOTAL_ROUNDS}) →`; nextBtn.addEventListener("click", startNextRound); }
-          actionWrap.appendChild(nextBtn); centerEl.appendChild(actionWrap);
-        } else {
-          statusEl.textContent = customStatus || (state.cb.turn === 0 ? `হাত ${state.cb.trickCount + 1}/13 — আপনার পালা!` : `হাত ${state.cb.trickCount + 1}/13 — ${playerLabel(state.cb.turn)} তাস ফেলছে...`);
-          if (state.cb.trick.length > 0) {
-            const cardsWrap = document.createElement("div"); cardsWrap.className = "trick-cards";
-            cardsWrap.innerHTML = state.cb.trick.map(t => `<div class="trick-slot">${cardHTML(t.card, "mini")}<span>${playerLabel(t.player)}</span></div>`).join("");
-            centerEl.appendChild(cardsWrap);
-          }
-        }
-      } else if (isHZ) renderHazariCenter(statusEl, centerEl, scoreStatEl);
-      else if (isC8) renderCrazyEightsCenter(statusEl, centerEl, scoreStatEl);
-      else renderBluffCenter(statusEl, centerEl, scoreStatEl);
-
-      const rawHand = state.hands[0];
-      const displayHand = state.isSorted ? CardEngine.sortHand(rawHand) : rawHand;
-      const handContainer = document.getElementById("playerHand");
-      handContainer.innerHTML = "";
-
-      const validIds = new Set();
-      if (isCB && state.cb.phase === "play" && state.cb.turn === 0) getValidCards(rawHand, state.cb.trick).forEach(c => validIds.add(c.id));
-      if (isC8 && state.c8.phase === "play" && state.c8.turn === 0) rawHand.filter(c8IsValid).forEach(c => validIds.add(c.id));
-
-      displayHand.forEach(card => {
-        const el = document.createElement("div");
-        let cls = `playing-card ${card.color}`;
-        if ((isCB && state.cb.phase === "play" && state.cb.turn === 0) || (isC8 && state.c8.phase === "play" && state.c8.turn === 0)) {
-          cls += validIds.has(card.id) ? " valid" : " disabled";
-        }
-        if (isBF && state.bf.selectedIds.includes(card.id)) cls += " selected";
-        el.className = cls;
-        el.innerHTML = `<div class="card-top">${card.label}</div><div class="card-center">${card.symbol}</div><div class="card-bottom">${card.label}${card.symbol}</div>`;
-        el.addEventListener("click", () => {
-          if (isCB && state.cb.phase === "play" && state.cb.turn === 0 && validIds.has(card.id)) playCard(0, card.id);
-          else if (isHZ) moveCardToActiveSet(card.id);
-          else if (isC8 && state.c8.phase === "play" && state.c8.turn === 0 && validIds.has(card.id)) c8PlayCard(0, card.id);
-          else if (isBF) bfToggleSelect(card.id);
-        });
-        handContainer.appendChild(el);
+      tickets.unshift({
+        ticketNumber,
+        campaignId: selectedCampaign.id,
+        prizeName: selectedCampaign.name,
+        prizeIcon: selectedCampaign.icon,
+        marketValue: selectedCampaign.marketValue,
+        price: selectedCampaign.ticketPrice,
+        purchasedAt: new Date().toLocaleString("bn-BD"),
+        drawDateText: new Date(selectedCampaign.drawTime).toLocaleString("bn-BD"),
+        status: "অপেক্ষমাণ"
       });
 
-      document.getElementById("playerHandLabel").textContent = isHZ ? `হাতে বাকি (${displayHand.length} কার্ড)` : `আপনার হাত (${displayHand.length} কার্ড)`;
+      selectedCampaign.soldCount += 1;
+      saveTickets(tickets);
+      closeModal();
+      renderPrizes();
+      alert(`সফল! আপনার ১০ সংখ্যার টিকিট নম্বর: ${ticketNumber}`);
+    });
+
+    function updateNetworkBadge() {
+      const badge = document.getElementById("netStatus");
+      if (navigator.onLine) {
+        badge.textContent = "অনলাইন";
+        badge.classList.remove("offline");
+      } else {
+        badge.textContent = "অফলাইন (হিস্ট্রি)";
+        badge.classList.add("offline");
+      }
     }
 
-    /* ============================================================
-       ৯. ইভেন্ট লিসেনার
-       ============================================================ */
-    document.getElementById("editNameBtn").addEventListener("click", () => {
-      SoundFX.click();
-      const next = prompt("আপনার নাম লিখুন:", state.profile.name);
-      if (next && next.trim()) { state.profile.name = next.trim().slice(0, 20); persistAll(); updateProfileUI(); if (state.activeGame) renderTable(); }
-    });
-    document.getElementById("themeToggleBtn").addEventListener("click", () => {
-      SoundFX.click(); state.profile.theme = state.profile.theme === "dark" ? "light" : "dark"; persistAll(); updateProfileUI();
-    });
-    document.getElementById("soundToggleBtn").addEventListener("click", () => {
-      state.profile.sound = !state.profile.sound; if (state.profile.sound) SoundFX.click(); persistAll(); updateProfileUI();
-    });
-    document.getElementById("resumeGameBtn").addEventListener("click", resumeCallBridgeMatch);
+    window.addEventListener("online", updateNetworkBadge);
+    window.addEventListener("offline", updateNetworkBadge);
 
-    document.querySelectorAll("[data-start-game]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        SoundFX.click(); state.activeGame = btn.dataset.startGame; state.isSorted = true; showScreen("table");
-        if (state.activeGame === "callbridge") startNewCallBridgeMatch();
-        else if (state.activeGame === "hazari") startNewHazariMatch();
-        else if (state.activeGame === "crazyeights") startNewCrazyEights();
-        else startNewBluffMatch();
+    setInterval(() => {
+      document.querySelectorAll(".countdown").forEach(el => {
+        el.textContent = formatCountdown(Number(el.dataset.time));
       });
-    });
+    }, 1000);
 
-    document.getElementById("backHomeBtn").addEventListener("click", () => { SoundFX.click(); showScreen("home"); });
-    document.getElementById("dealAgainBtn").addEventListener("click", () => {
-      SoundFX.click();
-      if (state.activeGame === "callbridge") { if (state.cb.phase === "match_end" || confirm("বর্তমান কলব্রেক ম্যাচ বাদ দিয়ে নতুন ম্যাচ শুরু করবেন?")) startNewCallBridgeMatch(); }
-      else if (state.activeGame === "hazari") { if (state.hz.phase === "match_end" || confirm("বর্তমান হাজারি ম্যাচ বাদ দিয়ে নতুন ম্যাচ শুরু করবেন?")) startNewHazariMatch(); }
-      else if (state.activeGame === "crazyeights") { if (state.c8.phase === "match_end" || confirm("বর্তমান ক্রেজি এইটস ম্যাচ বাদ দিয়ে নতুন ম্যাচ শুরু করবেন?")) startNewCrazyEights(); }
-      else { if (state.bf.phase === "match_end" || confirm("বর্তমান ব্লাফ ম্যাচ বাদ দিয়ে নতুন ম্যাচ শুরু করবেন?")) startNewBluffMatch(); }
-    });
-    document.getElementById("toggleSortBtn").addEventListener("click", () => { SoundFX.click(); state.isSorted = !state.isSorted; renderTable(); });
-    document.getElementById("hzAutoBtn").addEventListener("click", autoArrangeHazari);
-    document.getElementById("hzResetBtn").addEventListener("click", resetHazariSets);
-    document.querySelectorAll(".nav-btn").forEach(btn => btn.addEventListener("click", () => { SoundFX.click(); showScreen(btn.dataset.tab); }));
-
-    loadLocalData();
-    updateProfileUI();
-    updateResumeBanner();
+    updateNetworkBadge();
+    renderPrizes();
+    renderTickets();
+    renderWinners();
   </script>
 </body>
 </html>
