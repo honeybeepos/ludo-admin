@@ -2988,7 +2988,7 @@
   line(6,1,0,1,5); line(5,6,-1,0,6); line(0,7,0,0,1); line(0,8,1,0,6); line(6,9,0,1,6); line(7,14,0,0,1); line(8,14,0,-1,6);
   line(9,8,1,0,6); line(14,7,0,0,1); line(14,6,-1,0,6); line(8,5,0,-1,6); line(7,0,0,0,1); line(6,0,0,0,1);
   const Y = (r, c) => [[r,c],[r,c+3],[r+3,c],[r+3,c+3]];
-  let seats = [0,1,2,3], humans = [3], partnerMode = false;
+  let seats = [0,1,2,3], humans = [3], partnerMode = false, first = -1;
   let muted = false;
   const labels = [];
   let names = {}, editing = 0, COLORS;
@@ -3140,7 +3140,7 @@
   function next(again) {
     moving = -1;
     if (!again) sixes = 0;
-    if (!again) do turn = (turn + 1) % 4; while (!seats.includes(turn));
+    if (!again) do turn = (turn + 1) % 4; while (!seats.includes(turn) || turn === first);
     roll = 0; moves = []; draw();
     say(online ? turnText() : '');
     if (!online && !human()) timer = setTimeout(throwDie, 700);
@@ -3268,6 +3268,11 @@
         ? (pos[p].every(x => x === 56) && pos[partnerOf(p)].every(x => x === 56))
         : pos[p].every(x => x === 56);
       if (won) {
+        if (!partnerMode && first < 0 && seats.length === 4) {
+          first = p; next(false);
+          say(`🥇 ${P[p].name} প্রথম হয়েছে! দ্বিতীয় বিজয়ী ঠিক হলে খেলা শেষ।`);
+          return;
+        }
         finish(p); return;
       }
       next(again);
@@ -3277,16 +3282,17 @@
   function finish(p) {
     over = true; roll = 0; moves = []; moving = -1;
     const total = stake ? stake.fee * stake.size : 0;
-    const prize = total && p === stake.seat ? total : 0;
+    const second = first >= 0 && first !== p;
+    const prize = total && (p === stake.seat || (second && first === stake.seat)) ? (second ? total / 2 : total) : 0;
     if (total) { flyPot(p, total); timer = setTimeout(() => party(p), 2000); } else party(p);
     stake = null; if (prize) window.mouPoints.add(prize);
-  if (!online && humans.length === 1 && humans[0] === p) window.mouEvent?.("ludo");
+  if (!online && humans.length === 1 && (humans[0] === p || humans[0] === first)) window.mouEvent?.("ludo");
     beep([523,659,784,1047,784,1047], .15);
-    say(`${partnerMode ? teamName(p) : P[p].name} জিতেছে! 🎉${prize ? ` আপনি পেলেন ${bn(prize)} টাকা।` : ''} ছক্কায় চাপলে খেলোয়াড় বাছুন।`);
+    say(`${second ? '🥇 ' + P[first].name + ' • 🥈 ' : ''}${partnerMode ? teamName(p) : P[p].name} জিতেছে! 🎉${prize ? ` আপনি পেলেন ${bn(prize)} টাকা।` : ''} ছক্কায় চাপলে খেলোয়াড় বাছুন।`);
     draw();
   }
   function surrender(p) {
-    if (over || !seats.includes(p)) return;
+    if (over || !seats.includes(p) || p === first) return;
     const name = P[p].name;
     if (partnerMode) { clearTimeout(timer); $('lu-die').classList.remove('rolling'); finish(seats.find(q => teamOf(q) !== teamOf(p))); return; }
     const mine = p === turn;
@@ -3294,7 +3300,8 @@
     seats = seats.filter(q => q !== p);
     if (!online && humans.length === 1 && p === humans[0]) { clearTimeout(timer); $('lu-die').classList.remove('rolling'); over = true; roll = 0; moves = []; draw(); say(`${name} হার মেনেছেন। কম্পিউটার জিতেছে। ছক্কায় চাপুন।`); return; }
     humans = humans.filter(q => q !== p);
-    if (seats.length === 1) { clearTimeout(timer); $('lu-die').classList.remove('rolling'); finish(seats[0]); return; }
+    const left = seats.filter(q => q !== first);
+    if (left.length === 1) { clearTimeout(timer); $('lu-die').classList.remove('rolling'); finish(left[0]); return; }
     if (mine) next(false); else draw();
     say(`${name} হার মেনেছেন। ` + turnText());
   }
@@ -3334,7 +3341,7 @@
     sixes = 0;
     moving = -1;
     clearTimeout(timer);
-    pos = P.map(() => [-1,-1,-1,-1]); turn = 3; roll = 0; moves = []; over = false;
+    pos = P.map(() => [-1,-1,-1,-1]); turn = 3; roll = 0; moves = []; over = false; first = -1;
     $('lu-die').classList.remove('rolling');
     say(''); $('lu-pick').hidden = true; $('lu-namebox').hidden = true; $('lu-allnames').hidden = true; draw();
   }
